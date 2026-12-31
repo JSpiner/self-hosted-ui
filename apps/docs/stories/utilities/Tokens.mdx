@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="유틸리티/토큰과 훅" />
+
+# 토큰과 훅
+
+## 코드에서 토큰 쓰기
+
+토큰은 CSS 변수이면서, 같은 값이 자바스크립트로도 제공돼요.
+
+```ts
+import { breakpoints, cssVar, palette, springs } from '@jspiner/self-hosted-ui/tokens';
+```
+
+### cssVar
+
+토큰 이름을 CSS 변수 참조로 바꿔요. 인라인 스타일에서 오타를 줄여 줘요.
+
+```tsx
+<div style={{ color: cssVar('color-label-normal'), padding: cssVar('space-16') }} />
+```
+
+### breakpoints
+
+미디어 쿼리는 CSS 변수를 읽을 수 없어서, 브레이크포인트는 값으로 가져와요.
+
+```ts
+const isWide = window.matchMedia(`(min-width: ${breakpoints.md}px)`).matches;
+```
+
+### palette, semanticColors, typographyPx, space, radius, duration, springs
+
+토큰의 원본 값이에요. 차트 라이브러리처럼 CSS 변수를 받지 못하는 곳에 값을 넘길 때 써요. `palette.blue.light[500]`처럼 테마별 값이 들어 있어요.
+
+## usePrefersReducedMotion
+
+사용자가 시스템에서 "움직임 줄이기"를 켰는지 알려 주는 훅이에요. 컴포넌트는 이미 이 설정을 따르고, 직접 만든 자바스크립트 애니메이션에서 써요.
+
+```tsx
+import { usePrefersReducedMotion } from '@jspiner/self-hosted-ui';
+
+function Confetti() {
+  const reduced = usePrefersReducedMotion();
+  if (reduced) return null;
+  return <ConfettiAnimation />;
+}
+```
+
+## useFieldControl
+
+직접 만든 입력 컨트롤을 `Field`와 연결할 때 써요. `Field`가 정한 `id`, 비활성, 필수, 오류 상태와 도움말 연결을 돌려줘요.
+
+```tsx
+import { useFieldControl } from '@jspiner/self-hosted-ui';
+
+function DateInput(props: { id?: string; disabled?: boolean; invalid?: boolean }) {
+  const { invalid, ...control } = useFieldControl(props);
+  return <input type="date" {...control} data-invalid={invalid ? '' : undefined} />;
+}
+```

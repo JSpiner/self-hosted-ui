@@ -18,6 +18,8 @@
     "tokens": "npm run tokens -w @jspiner/self-hosted-ui",
     "docs": "npm run dev -w docs",
     "docs:build": "npm run build -w docs",
+    "admin": "npm run dev -w admin",
+    "admin:build": "npm run build -w admin",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "bash scripts/publish-dist.sh"

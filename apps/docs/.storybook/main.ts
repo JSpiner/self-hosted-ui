@@ -6,6 +6,21 @@ const ui = (path: string) => fileURLToPath(new URL(`../../../packages/ui/src/${p
 
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
+  // The sidebar order. In this Storybook version it is set here, not in preview parameters.
+  storySorts: [
+    {
+      order: [
+        '소개',
+        '시작하기',
+        '파운데이션',
+        ['Colors', 'Typography', 'Spacing', 'Radius', 'Shadow', 'Motion'],
+        '컴포넌트',
+        '유틸리티',
+        '가이드',
+        ['디자인 원칙', '컴포넌트 고르기', '색상 쓰는 법', '타이포그래피', '간격과 레이아웃', '모션', '접근성'],
+      ],
+    },
+  ],
   core: { disableTelemetry: true },
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(ts|tsx)'],
   addons: [

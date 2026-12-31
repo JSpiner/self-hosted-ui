@@ -1,11 +1,23 @@
 import { cssVar, typographyPx } from '@jspiner/self-hosted-ui/tokens';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const meta = { title: 'Foundation/Typography' } satisfies Meta;
+const meta = {
+  title: '파운데이션/Typography',
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          '글자 크기는 t1(가장 큼)부터 t7까지 일곱 단계가 기본이에요. st1부터 st13은 그 사이의 단계예요. `Text` 컴포넌트의 `level`이나 `--shu-typo-{단계}-size`, `--shu-typo-{단계}-line-height` 변수로 써요.',
+      },
+    },
+  },
+} satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Scale: Story = {
+  name: '전체 보기',
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {Object.entries(typographyPx).map(([level, [size, lineHeight]]) => (

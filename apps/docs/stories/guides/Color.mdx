@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="가이드/색상 쓰는 법" />
+
+# 색상 쓰는 법
+
+색상 토큰은 두 층입니다. **팔레트**는 `blue-500`처럼 색 자체의 이름이고, **시맨틱**은 `primary-normal`처럼 쓰임새의 이름입니다. 화면과 컴포넌트에서는 시맨틱만 씁니다.
+
+모든 변수는 `--shu-color-` 로 시작합니다. 아래 표에서는 그 뒤만 적습니다.
+
+## 글자와 아이콘
+
+| 토큰 | 쓰는 곳 |
+| --- | --- |
+| `label-strong` | 제목, 가장 중요한 숫자 |
+| `label-normal` | 본문 |
+| `label-neutral` | 본문보다 한 단계 약한 글, 입력 라벨 |
+| `label-alternative` | 보조 설명 |
+| `label-assistive` | 캡션, 플레이스홀더 |
+| `label-disable` | 비활성 글자 |
+
+작은 글자(t7 이하)에 `label-assistive`보다 옅은 색을 쓰면 읽기 어렵습니다.
+
+## 배경
+
+| 토큰 | 쓰는 곳 |
+| --- | --- |
+| `background-normal` | 화면의 기본 배경 |
+| `background-alternative` | 화면을 섹션으로 나누는 회색 배경 |
+| `background-elevated` | 모달, 바텀시트처럼 화면 위에 뜬 면 |
+| `background-floating` | 메뉴, 팝오버처럼 작게 뜬 면 |
+
+다크모드에서는 위에 뜬 면일수록 밝아집니다. 그래서 뜬 면에 `background-normal`을 쓰면 다크모드에서 바닥과 구분되지 않습니다.
+
+## 채움과 선
+
+| 토큰 | 쓰는 곳 |
+| --- | --- |
+| `fill-normal` | 입력창, 약한 버튼처럼 어떤 배경 위에도 놓이는 컨트롤의 바탕 |
+| `fill-strong` | 그보다 진한 바탕. 트랙, 스켈레톤의 반짝임 |
+| `line-normal` | 기본 구분선과 테두리 |
+| `line-alternative` | 더 옅은 구분선 |
+| `line-strong` | 체크박스 테두리처럼 눈에 띄어야 하는 선 |
+
+`fill-*`은 반투명이라 어떤 배경 위에서도 자연스럽습니다. 불투명한 회색이 필요하면 `background-alternative`를 씁니다.
+
+## 브랜드와 상태
+
+| 토큰 | 쓰는 곳 |
+| --- | --- |
+| `primary-normal` | 주요 버튼, 선택된 상태, 링크 |
+| `primary-subtle` / `primary-subtle-label` | 약한 강조의 바탕과 그 위의 글자 |
+| `status-positive` | 성공, 증가 |
+| `status-cautionary` | 주의 |
+| `status-negative` | 오류, 삭제, 감소 |
+| `accent-{색}-background` / `-foreground` | 배지, 카테고리처럼 여러 색으로 구분해야 할 때 |
+
+상태를 색만으로 전하지 않습니다. 오류에는 문구를, 증감에는 부호나 화살표를 함께 씁니다.
+
+## 그 밖
+
+| 토큰 | 쓰는 곳 |
+| --- | --- |
+| `inverse-background` / `inverse-label` | 토스트, 툴팁처럼 화면과 반대 밝기의 면 |
+| `static-white` / `static-black` | 테마가 바뀌어도 그대로여야 하는 색. 사진 위의 글자 등 |
+| `material-dimmer` | 모달 뒤의 어두운 막 |
+
+## 팔레트를 직접 써도 되는 때
+
+차트의 계열 색처럼 시맨틱 토큰으로 표현할 수 없는 경우뿐입니다. 팔레트도 테마에 따라 값이 바뀌므로 다크모드는 그대로 동작합니다.

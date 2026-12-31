@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="가이드/컴포넌트 고르기" />
+
+# 컴포넌트 고르기
+
+비슷해 보이는 컴포넌트 사이에서 무엇을 쓸지 정하는 기준입니다.
+
+## 행동
+
+| 상황 | 컴포넌트 |
+| --- | --- |
+| 화면의 가장 중요한 행동 | `Button` (fill, primary). 화면에 하나 |
+| 그 옆의 덜 중요한 행동 | `Button` (weak) |
+| 되돌릴 수 없는 행동 | `Button` (color danger) + `ConfirmDialog` |
+| 글 사이나 목록 끝의 가벼운 행동 | `TextButton` |
+| 아이콘만으로 충분히 알 수 있는 행동 | `IconButton` + `Tooltip` |
+| 화면 아래에 고정되는 주요 행동 | `BottomCTA` 안의 `Button size="xl"` |
+| 여러 행동을 하나의 버튼 뒤에 | `Menu` |
+
+## 선택
+
+| 상황 | 컴포넌트 |
+| --- | --- |
+| 켜고 끄며 바로 적용됨 | `Switch` |
+| 폼과 함께 제출되는 동의나 여러 개 선택 | `Checkbox` |
+| 두세 개에서 다섯 개 중 하나, 모두 보여 줌 | `RadioGroup` |
+| 두 개에서 다섯 개 중 하나, 고르면 바로 화면이 바뀜 | `SegmentedControl` |
+| 여섯 개 이상 중 하나 | `Select` |
+| 범위 안의 숫자 | `Slider` |
+| 같은 화면 안에서 내용을 바꿔 봄 | `Tabs` |
+
+`Tabs`와 `SegmentedControl`의 차이: 탭은 서로 다른 내용으로 이동하는 것이고, 세그먼트는 같은 내용을 보는 방식을 바꾸는 것입니다(기간, 정렬, 보기 형태).
+
+## 입력
+
+| 상황 | 컴포넌트 |
+| --- | --- |
+| 한 줄 글 | `Field` + `TextInput` |
+| 여러 줄 글 | `Field` + `TextArea` |
+| 한 화면에 질문 하나만 크게 | `TextInput variant="line"` |
+| 단위나 아이콘이 붙는 입력 | `TextInput`의 `leading`, `trailing` |
+
+## 위에 뜨는 것
+
+| 상황 | 컴포넌트 |
+| --- | --- |
+| 작업을 멈추고 내용을 입력하거나 읽어야 함 (넓은 화면) | `Modal` |
+| 같은 일을 모바일에서 | `BottomSheet` |
+| 예 또는 아니오로 답해야 함 | `ConfirmDialog` |
+| 반드시 확인해야 하는 알림 | `AlertDialog` |
+| 방금 한 일의 결과를 가볍게 알림 | `useToast` |
+| 버튼 옆에 추가 설명이나 작은 설정 | `Popover` |
+| 아이콘이 무엇인지 알려 줌 | `Tooltip` |
+
+막는 정도가 약한 것부터 고릅니다. 토스트로 충분하면 다이얼로그를 쓰지 않고, 화면 안에 쓸 수 있으면 토스트도 쓰지 않습니다.
+
+## 상태 보여 주기
+
+| 상황 | 컴포넌트 |
+| --- | --- |
+| 내용의 모양을 아는 채로 불러오는 중 | `Skeleton` |
+| 모양을 모르거나 짧게 기다림 | `Spinner` |
+| 얼마나 진행됐는지 앎 | `ProgressBar` |
+| 버튼을 누른 뒤 처리 중 | `Button loading` |
+| 항목의 상태나 분류 | `Badge` |
+| 바뀌는 금액이나 수치 | `AnimatedNumber` |
+
+## 구조
+
+| 상황 | 컴포넌트 |
+| --- | --- |
+| 화면 맨 위 | `TopBar` |
+| 섹션의 제목 | `SectionHeader` |
+| 설정, 메뉴, 검색 결과의 한 줄 | `ListRow` |
+| 항목 사이의 선, 섹션 사이의 띠 | `Divider` |
+| 행과 열로 비교하는 자료 | `Table` |
+| 옆으로 넘겨 보는 카드 | `Carousel` |
+| 접었다 펴는 내용 | `Collapse` |

@@ -1,0 +1,214 @@
+/*
+ * Layout only. Every colour, space, radius and type size is a design-system token;
+ * nothing here invents a value of its own.
+ */
+body {
+  margin: 0;
+  background: var(--shu-color-background-alternative);
+}
+
+.admin {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.admin-side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  padding: var(--shu-space-20) var(--shu-space-12);
+  background: var(--shu-color-background-normal);
+  border-right: 1px solid var(--shu-color-line-alternative);
+}
+
+.admin-brand {
+  padding: 0 var(--shu-space-12) var(--shu-space-16);
+}
+
+.admin-nav {
+  display: grid;
+  gap: var(--shu-space-2);
+}
+
+.admin-nav a {
+  padding: var(--shu-space-10) var(--shu-space-12);
+  border-radius: var(--shu-radius-md);
+  color: var(--shu-color-label-neutral);
+  font-size: var(--shu-typo-t6-size);
+  font-weight: var(--shu-font-weight-medium);
+  line-height: var(--shu-typo-t6-line-height);
+  text-decoration: none;
+}
+
+.admin-nav a:hover {
+  background: var(--shu-color-fill-alternative);
+}
+
+.admin-nav a:focus-visible {
+  outline: 2px solid var(--shu-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.admin-nav a[aria-current="page"] {
+  background: var(--shu-color-primary-subtle);
+  color: var(--shu-color-primary-normal);
+  font-weight: var(--shu-font-weight-semibold);
+}
+
+.admin-main {
+  min-width: 0;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-16);
+  padding: var(--shu-space-20) var(--shu-space-32) 0;
+}
+
+.admin-header h1 {
+  margin: 0;
+}
+
+.admin-header-actions,
+.admin-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
+}
+
+.admin-content {
+  display: grid;
+  gap: var(--shu-space-16);
+  max-width: 1120px;
+  padding: var(--shu-space-20) var(--shu-space-32) var(--shu-space-48);
+}
+
+.admin-card {
+  display: grid;
+  gap: var(--shu-space-12);
+  min-width: 0;
+  padding: var(--shu-space-20);
+  background: var(--shu-color-background-normal);
+  border-radius: var(--shu-radius-xl);
+}
+
+.admin-card h2,
+.admin-card p {
+  margin: 0;
+}
+
+/* Inside a card the card's own padding already insets the header. */
+.admin-card .admin-section {
+  padding: 0;
+}
+
+/* Cells stay on one line; on a narrow screen the table scrolls sideways instead of squeezing. */
+.admin-card th,
+.admin-card td {
+  white-space: nowrap;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--shu-space-16);
+}
+
+.admin-stats .admin-card {
+  justify-items: start;
+  gap: var(--shu-space-6);
+}
+
+.admin-bars {
+  display: grid;
+  gap: var(--shu-space-10);
+}
+
+.admin-bar-row {
+  display: grid;
+  grid-template-columns: var(--shu-space-20) minmax(0, 1fr) 7.5em;
+  align-items: center;
+  gap: var(--shu-space-12);
+}
+
+.admin-number {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-toolbar,
+.admin-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+}
+
+.admin-empty {
+  display: grid;
+  gap: var(--shu-space-4);
+  justify-items: center;
+  padding: var(--shu-space-48) var(--shu-space-16);
+}
+
+.admin-form {
+  display: grid;
+  gap: var(--shu-space-16);
+  max-width: 480px;
+}
+
+.admin-settings {
+  gap: var(--shu-space-16);
+}
+
+.admin-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Below the md breakpoint (768px) the sidebar becomes a row of links above the page. */
+@media (max-width: 767px) {
+  .admin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-side {
+    position: static;
+    height: auto;
+    padding: var(--shu-space-12) var(--shu-space-16);
+    border-right: 0;
+    border-bottom: 1px solid var(--shu-color-line-alternative);
+  }
+
+  .admin-brand {
+    padding: 0 0 var(--shu-space-8);
+  }
+
+  .admin-nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .admin-nav a {
+    white-space: nowrap;
+  }
+
+  .admin-header,
+  .admin-content {
+    padding-inline: var(--shu-space-16);
+  }
+}

@@ -29,6 +29,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run docs:build
+      # The sample admin is served next to the docs, at /admin/.
+      - run: npm run admin:build
+      - run: cp -R apps/admin/dist apps/docs/storybook-static/admin
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

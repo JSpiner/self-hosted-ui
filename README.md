@@ -77,6 +77,13 @@ const style = { color: cssVar('color-label-normal'), padding: cssVar('space-16')
 
 Use semantic colours, not palette steps, in app code. That is what keeps dark mode correct without per-screen work.
 
+## Sample admin
+
+`apps/admin` is a small admin app built only from this library: a dashboard, an orders table with filters, selection and row actions, member management with an invite form, and a settings form. The data is made up and it runs without a server. Copy it as a starting point.
+
+- Live: https://jspiner.github.io/self-hosted-ui/admin/
+- Source: [apps/admin](apps/admin)
+
 ## Develop
 
 Requires Node 22 or later.
