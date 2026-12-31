@@ -1,6 +1,5 @@
 import {
   AnimatedNumber,
-  Badge,
   Button,
   ProgressBar,
   SectionHeader,
@@ -9,7 +8,8 @@ import {
   TextButton,
 } from '@jspiner/self-hosted-ui';
 import { useState } from 'react';
-import { initialOrders, orderStatusColor, orderStatusLabel, weeklySales, won } from '../data';
+import { initialOrders, weeklySales, won } from '../data';
+import { OrderStatusMark } from '../OrderStatusMark';
 
 const peak = Math.max(...weeklySales.map((item) => item.value));
 
@@ -17,9 +17,9 @@ export function Dashboard() {
   const [sales, setSales] = useState(10_770_000);
 
   const stats = [
-    { label: '이번 주 매출', value: sales, suffix: '원', change: '+12.4%', tone: 'green' as const },
-    { label: '주문', value: 284, suffix: '건', change: '+8.1%', tone: 'green' as const },
-    { label: '새 구성원', value: 37, suffix: '명', change: '-2.3%', tone: 'red' as const },
+    { label: '이번 주 매출', value: sales, suffix: '원', change: '+12.4%', tone: 'positive' as const },
+    { label: '주문', value: 284, suffix: '건', change: '+8.1%', tone: 'positive' as const },
+    { label: '새 구성원', value: 37, suffix: '명', change: '-2.3%', tone: 'negative' as const },
   ];
 
   return (
@@ -34,9 +34,9 @@ export function Dashboard() {
               <AnimatedNumber value={stat.value} />
               {stat.suffix}
             </Text>
-            <Badge color={stat.tone} size="sm">
+            <Text level="t7" color={stat.tone}>
               지난주보다 {stat.change}
-            </Badge>
+            </Text>
           </section>
         ))}
       </div>
@@ -95,7 +95,7 @@ export function Dashboard() {
                 <td>{order.product}</td>
                 <td data-align="end">{won(order.amount)}</td>
                 <td>
-                  <Badge color={orderStatusColor[order.status]}>{orderStatusLabel[order.status]}</Badge>
+                  <OrderStatusMark status={order.status} />
                 </td>
               </tr>
             ))}

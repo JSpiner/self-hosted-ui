@@ -104,6 +104,47 @@ Spacing roles: 4–8 inside a group, 12–16 between related items, 20 screen si
 - Theme: `applyTheme('light' | 'dark' | 'system')` for the whole page; `<ThemeProvider theme>` for a subtree (portalled overlays follow the page theme).
 - Brand colour per project: override the `--shu-color-primary-*` and `--shu-color-focus-ring` variables for both themes after importing `styles.css`.
 
+## Do not produce a generic-looking screen
+
+Generated UI looks generated because every undecided spot gets the most common value. Before adding any element, answer: what stops working if this is removed? If the answer is "it looks empty", leave it out.
+
+Decide first, then build: the screen's purpose, its single most important action, and the real content. Use the sample admin (`apps/admin` in the source repository) as the reference for how screens are composed. After building, do a second pass that only removes things.
+
+Never:
+
+- Gradients, glows, glassmorphism, gradient text, neon on dark. The brand colour is the flat `--shu-color-primary-normal`.
+- Emoji as icons, bullets or decoration, in UI or in copy. Sparkle icons. An arrow on a button that does not navigate.
+- A card around everything, or a card inside a card. Group with spacing and a `SectionHeader` first; a card is for an object that is acted on by itself.
+- Border, shadow and background tint together on one surface. Pick one way to separate it.
+- A coloured strip on the edge of a card. Colour is for real state only.
+- A `Badge` on every row. Badges mark exceptions; when most rows share a state, show it as plain text or not at all. No status dot or "live" indicator without a state behind it.
+- Eyebrow labels above headings, decorative numbering (`01`, `02`), centred body text, monospace outside code.
+- Helper text that repeats the label. Keep a description only for what the user cannot guess (a size limit, what the value is used for).
+- Greeting banners, KPI cards nobody asked for, tabs/filters/buttons that do nothing, features that were not requested.
+- A modal opened from a modal.
+- Scroll-triggered reveals in product screens, bouncing or looping decoration. Motion only shows where something came from or that a state changed.
+- Invented statistics, testimonials, logos or "verified" marks presented as real.
+
+Always:
+
+- One thing is most important on the screen and looks it (size, weight, position). Everything else is one or two steps quieter.
+- Spacing shows grouping: 8–12 inside a group, 16–24 between groups, 32 or more between sections. Not one value everywhere.
+- Inner radius = outer radius minus the gap between them. Outer padding of a surface is at least its inner gap.
+- Build all five states of a data screen: loading (a `Skeleton` shaped like the content), empty (why, and what to do next), sparse, overflowing (long names, 1000 rows), error (what failed, how to retry, next to where it happened).
+- Sample data that looks real and uneven: names of different lengths, amounts like 12,340원 and 0원, old and new dates, one very long item.
+- Put the number a decision depends on next to the button that makes the decision.
+- Make the whole row clickable instead of a small "view" link at the end; use a `Menu` when a row has several actions.
+
+Copy (Korean, 해요체):
+
+- Buttons name what happens: "삭제", "초대하기", "주문 취소". Not "확인", "예", "시작하기".
+- Cut words that change nothing when removed: 성공적으로, 현재, 총, 간편하게, 다양한. "저장했어요", not "성공적으로 저장되었습니다".
+- No slogans, exclamation marks, greetings or praise ("멋져요!", "시작해 볼까요!"). No buzzwords (강력한, 혁신적인, 스마트한, 원활한). No "A가 아니라 B" constructions, no triplets of adjectives, no em-dashes.
+- A sentence that would still make sense on a competitor's screen says nothing. Write what this screen does, with its real numbers.
+- Errors say what is wrong and what to do, without blaming: "이메일 형식이 아니에요". Empty states say why and what next. Confirm dialogs: the title asks, the description states the consequence, the button is the action's name.
+- Numbers as digits with units: "주문 3건", "12,000원".
+- Never leave build-time wording in the UI ("샘플 데이터", "클라이언트에서 처리됩니다").
+
 ## Screen skeleton (mobile)
 
 ```tsx

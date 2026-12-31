@@ -18,14 +18,8 @@ export const orderStatusLabel: Record<OrderStatus, string> = {
   cancelled: '취소',
 };
 
-export const orderStatusColor = {
-  paid: 'blue',
-  shipping: 'orange',
-  done: 'green',
-  cancelled: 'grey',
-} as const satisfies Record<OrderStatus, string>;
-
-const customers = ['김하나', '이두리', '박세나', '최네오', '정다온', '한여름', '윤가을', '오겨울'];
+// Uneven on purpose: short and long names, a Latin one. Real data is never tidy.
+const customers = ['김하나', '이두리', '남궁세나', '최네오', 'Dana Whitfield', '한여름', '윤가을', '선우겨울'];
 const products = ['무선 키보드', '모니터 받침대', '노트북 파우치', 'USB-C 허브', '데스크 매트', '기계식 마우스'];
 const statuses: OrderStatus[] = ['paid', 'shipping', 'done', 'done', 'cancelled', 'shipping', 'done', 'paid'];
 
@@ -33,7 +27,7 @@ export const initialOrders: Order[] = Array.from({ length: 24 }, (_, i) => ({
   id: `A-${1024 - i}`,
   customer: customers[i % customers.length] as string,
   product: products[(i * 5) % products.length] as string,
-  amount: 12000 + ((i * 7919) % 23) * 4500,
+  amount: 8900 + ((i * 7919) % 23) * 4370,
   status: statuses[i % statuses.length] as OrderStatus,
   date: `12.${String(30 - Math.floor(i / 2)).padStart(2, '0')}`,
 }));

@@ -1,5 +1,4 @@
 import {
-  Badge,
   Button,
   Field,
   Modal,
@@ -62,7 +61,6 @@ export function Members() {
             <th>이름</th>
             <th>이메일</th>
             <th>역할</th>
-            <th>상태</th>
             <th data-align="end">사용</th>
           </tr>
         </thead>
@@ -81,9 +79,6 @@ export function Members() {
                     setMembers((list) => list.map((item) => (item.id === member.id ? { ...item, role: value } : item)))
                   }
                 />
-              </td>
-              <td>
-                <Badge color={member.active ? 'green' : 'grey'}>{member.active ? '사용 중' : '중지됨'}</Badge>
               </td>
               <td data-align="end">
                 <Switch

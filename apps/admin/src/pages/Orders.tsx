@@ -1,5 +1,4 @@
 import {
-  Badge,
   Button,
   Checkbox,
   ConfirmDialog,
@@ -12,7 +11,8 @@ import {
   useToast,
 } from '@jspiner/self-hosted-ui';
 import { useMemo, useState } from 'react';
-import { initialOrders, type OrderStatus, orderStatusColor, orderStatusLabel, won } from '../data';
+import { initialOrders, type OrderStatus, orderStatusLabel, won } from '../data';
+import { OrderStatusMark } from '../OrderStatusMark';
 
 const filters = [
   { value: 'all', label: '전체' },
@@ -163,7 +163,7 @@ export function Orders() {
                 <td>{order.product}</td>
                 <td data-align="end">{won(order.amount)}</td>
                 <td>
-                  <Badge color={orderStatusColor[order.status]}>{orderStatusLabel[order.status]}</Badge>
+                  <OrderStatusMark status={order.status} />
                 </td>
                 <td data-align="end">
                   <Menu.Root>

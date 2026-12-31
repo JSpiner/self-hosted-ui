@@ -53,7 +53,7 @@ export function App() {
       </aside>
       <div className="admin-main">
         <header className="admin-header">
-          <Text as="h1" level="t3" weight="bold" color="strong">
+          <Text as="h1" level="t2" weight="bold" color="strong">
             {page.label}
           </Text>
           <div className="admin-header-actions">
