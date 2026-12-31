@@ -34,11 +34,11 @@ export function PageHead({
       )}
       <div className="admin-head-row">
         <div className="admin-head-text">
-          <Text as="h1" level="t2" weight="bold" color="strong">
+          <Text as="h1" level="t3" weight="semibold" color="strong">
             {title}
           </Text>
           {description && (
-            <Text as="p" level="t5" color="neutral">
+            <Text as="p" level="t6" color="alternative">
               {description}
             </Text>
           )}
@@ -64,7 +64,7 @@ export function Section({
     <section className="admin-section">
       <div className="admin-section-head">
         <div>
-          <Text as="h2" level="t4" weight="semibold" color="strong">
+          <Text as="h2" level="t5" weight="semibold" color="strong">
             {title}
           </Text>
           {description && (
@@ -83,7 +83,7 @@ export function Section({
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="admin-empty">
-      <Text as="p" level="t5" weight="semibold" color="normal">
+      <Text as="p" level="t6" weight="medium" color="normal">
         {title}
       </Text>
       {children && (

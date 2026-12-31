@@ -8,7 +8,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '글자 크기는 t1(가장 큼)부터 t7까지 일곱 단계가 기본이에요. st1부터 st13은 그 사이의 단계예요. `Text` 컴포넌트의 `level`이나 `--shu-typo-{단계}-size`, `--shu-typo-{단계}-line-height` 변수로 써요.',
+          '글자 크기는 t1(가장 큼)부터 t7까지 일곱 단계가 기본이에요. st1부터 st11은 그 사이의 단계예요. `Text` 컴포넌트의 `level`이나 `--shu-typo-{단계}-size`, `--shu-typo-{단계}-line-height` 변수로 써요.',
       },
     },
   },

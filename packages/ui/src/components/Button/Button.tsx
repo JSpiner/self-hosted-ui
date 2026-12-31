@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import styles from './Button.module.scss';
 
-export type ButtonVariant = 'fill' | 'weak';
+export type ButtonVariant = 'fill' | 'weak' | 'outline';
 export type ButtonColor = 'primary' | 'neutral' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -21,7 +21,7 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
 export function Button({
   variant = 'fill',
   color = 'primary',
-  size = 'lg',
+  size = 'md',
   fullWidth = false,
   loading = false,
   leading,

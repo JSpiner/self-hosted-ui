@@ -3,7 +3,7 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: var(--shu-space-12);
+  gap: var(--shu-space-10);
   margin: 0;
   padding: 0;
   border: 0;
@@ -32,7 +32,7 @@
 }
 
 .control {
-  --_size: 1.5rem;
+  --_size: 1.125rem;
 
   position: relative;
   display: inline-grid;
@@ -52,7 +52,7 @@
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  border: 2px solid var(--shu-color-line-strong);
+  border: 1.5px solid var(--shu-color-interaction-inactive);
   border-radius: 50%;
   pointer-events: none;
   transition: border-color var(--shu-duration-feedback) var(--shu-easing-standard);

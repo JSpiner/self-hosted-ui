@@ -11,7 +11,7 @@
   width: 100%;
   height: 1.75rem;
   // Keeps the thumb inside the control at both ends.
-  padding: 0 0.875rem;
+  padding: 0 0.625rem;
   cursor: pointer;
   touch-action: none;
 
@@ -24,7 +24,7 @@
 .track {
   position: relative;
   width: 100%;
-  height: 0.375rem;
+  height: 0.25rem;
   border-radius: var(--shu-radius-full);
   background: var(--shu-color-fill-strong);
 }
@@ -36,12 +36,12 @@
 
 .thumb {
   box-sizing: border-box;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: var(--shu-border-width) solid var(--shu-color-line-normal);
+  width: 1.25rem;
+  height: 1.25rem;
+  border: var(--shu-border-width) solid var(--shu-color-line-strong);
   border-radius: 50%;
   background: var(--shu-color-static-white);
-  box-shadow: var(--shu-shadow-md);
+  box-shadow: var(--shu-shadow-sm);
   transition: scale var(--shu-spring-snappy-duration) var(--shu-spring-snappy);
 
   &:has(:focus-visible) {

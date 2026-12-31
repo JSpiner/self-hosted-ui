@@ -3,10 +3,10 @@
 
 .control {
   display: flex;
-  padding: var(--shu-space-12) var(--shu-space-16);
+  padding: var(--shu-space-8) var(--shu-space-10);
 
   @include control-frame;
-  @include typo(t5);
+  @include typo(t6);
 }
 
 .textarea {

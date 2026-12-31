@@ -16,20 +16,21 @@
 
   th,
   td {
-    padding: var(--shu-space-12) var(--shu-space-16);
+    padding: var(--shu-space-10) var(--shu-space-12);
     border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
     text-align: start;
     vertical-align: middle;
   }
 
   thead th {
+    // No header band: the column names are small grey text above one hairline.
+    padding-block: var(--shu-space-8);
     border-bottom-color: var(--shu-color-line-normal);
-    background: var(--shu-color-background-alternative);
     color: var(--shu-color-label-alternative);
-    font-weight: var(--shu-font-weight-medium);
+    font-weight: var(--shu-font-weight-regular);
     white-space: nowrap;
 
-    @include typo(t7);
+    @include typo(st10);
   }
 
   tbody th {
@@ -53,6 +54,6 @@
 .compact {
   th,
   td {
-    padding: var(--shu-space-8) var(--shu-space-12);
+    padding: var(--shu-space-6) var(--shu-space-12);
   }
 }

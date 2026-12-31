@@ -78,10 +78,10 @@ export function Settings() {
   };
 
   return (
-    <div className="admin-page">
+    <div className="admin-page admin-settings">
       <PageHead title="설정" />
 
-      <Section title="배송">
+      <Section title="배송" description="주문 금액과 '오늘' 화면이 이 값을 따라요.">
         <form className="admin-form" onSubmit={save} noValidate>
           <Field label="택배 수거 시각" description="'오늘' 화면에 이 시각까지 보낼 주문을 보여 줘요">
             <TextInput type="time" value={pickupTime} onChange={(event) => setPickupTime(event.target.value)} />
@@ -127,7 +127,7 @@ export function Settings() {
         title="함께 쓰는 사람"
         description="직원은 주문과 원두를 다룰 수 있고, 설정은 대표만 바꿀 수 있어요."
         action={
-          <Button size="md" variant="weak" onClick={() => setInviting(true)}>
+          <Button variant="outline" onClick={() => setInviting(true)}>
             초대하기
           </Button>
         }
@@ -151,7 +151,9 @@ export function Settings() {
                 <td>{memberRoleLabel[member.role]}</td>
                 <td data-align="end">
                   {member.role === 'owner' ? (
-                    <Text color="assistive">나</Text>
+                    <Text level="t6" color="assistive">
+                      나
+                    </Text>
                   ) : (
                     <TextButton size="sm" color="neutral" onClick={() => setLeaving(member)}>
                       내보내기
@@ -171,8 +173,8 @@ export function Settings() {
           size="sm"
           footer={
             <>
-              <Modal.Close render={<Button size="md" variant="weak" color="neutral" />}>닫기</Modal.Close>
-              <Button size="md" type="submit" form="invite-form">
+              <Modal.Close render={<Button variant="outline" />}>닫기</Modal.Close>
+              <Button type="submit" form="invite-form">
                 초대 메일 보내기
               </Button>
             </>

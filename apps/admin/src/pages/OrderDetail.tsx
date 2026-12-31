@@ -63,7 +63,6 @@ export function OrderDetail({ id }: { id: string }) {
   const action =
     order.status === 'paid' ? (
       <Button
-        size="lg"
         onClick={() => {
           accept([order.id]);
           toast.show({ title: '준비를 시작했어요', type: 'success' });
@@ -72,13 +71,10 @@ export function OrderDetail({ id }: { id: string }) {
         준비 시작
       </Button>
     ) : order.status === 'preparing' ? (
-      <Button size="lg" onClick={() => setShipping(true)}>
-        송장 번호 입력
-      </Button>
+      <Button onClick={() => setShipping(true)}>송장 번호 입력</Button>
     ) : order.status === 'shipping' ? (
       <Button
-        size="lg"
-        variant="weak"
+        variant="outline"
         onClick={() => {
           complete(order.id);
           toast.show({ title: '배송 완료로 바꿨어요', type: 'success' });
@@ -126,7 +122,7 @@ export function OrderDetail({ id }: { id: string }) {
       <div className="admin-detail">
         <div className="admin-detail-main">
           <section>
-            <Text as="h2" level="t4" weight="semibold" color="strong">
+            <Text as="h2" level="t5" weight="semibold" color="strong">
               상품
             </Text>
             <Table>
@@ -171,7 +167,7 @@ export function OrderDetail({ id }: { id: string }) {
           </section>
 
           <section>
-            <Text as="h2" level="t4" weight="semibold" color="strong">
+            <Text as="h2" level="t5" weight="semibold" color="strong">
               진행 기록
             </Text>
             <ol className="admin-history">
@@ -180,7 +176,7 @@ export function OrderDetail({ id }: { id: string }) {
                   <Text level="t6" color="alternative" className="admin-history-at">
                     {entry.at}
                   </Text>
-                  <Text level="t5" color="normal">
+                  <Text level="t6" color="normal">
                     {entry.text}
                   </Text>
                 </li>
@@ -226,7 +222,6 @@ export function OrderDetail({ id }: { id: string }) {
               <div className="admin-actions">
                 <Button
                   size="sm"
-                  variant="weak"
                   onClick={() => {
                     setMemo(order.id, memo);
                     toast.show({ title: '메모를 저장했어요', type: 'success' });
@@ -234,7 +229,7 @@ export function OrderDetail({ id }: { id: string }) {
                 >
                   메모 저장
                 </Button>
-                <Button size="sm" variant="weak" color="neutral" onClick={() => setMemoDraft(order.memo)}>
+                <Button size="sm" variant="outline" onClick={() => setMemoDraft(order.memo)}>
                   되돌리기
                 </Button>
               </div>
@@ -256,8 +251,8 @@ export function OrderDetail({ id }: { id: string }) {
           size="sm"
           footer={
             <>
-              <Modal.Close render={<Button size="md" variant="weak" color="neutral" />}>닫기</Modal.Close>
-              <Button size="md" type="submit" form="ship-form">
+              <Modal.Close render={<Button variant="outline" />}>닫기</Modal.Close>
+              <Button type="submit" form="ship-form">
                 발송 처리
               </Button>
             </>

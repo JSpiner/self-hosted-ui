@@ -34,129 +34,137 @@ export function Today() {
         title={`오늘 보낼 주문 ${open.length}건`}
         description={`${date} · 택배 기사님이 ${settings.pickupTime}에 와요`}
         action={
-          fresh.length > 0 && (
-            <Button size="lg" onClick={() => go('#/orders?tab=paid')}>
-              새 주문 {fresh.length}건 확인
-            </Button>
-          )
+          fresh.length > 0 && <Button onClick={() => go('#/orders?tab=paid')}>새 주문 {fresh.length}건 확인</Button>
         }
       />
 
-      {(short.length > 0 || late.length > 0 || low.length > 0) && (
-        <Section title="먼저 볼 것">
-          <ul className="admin-notes">
-            {short.map((line) => (
-              <li key={line.bean.id}>
-                <a href="#/beans">
-                  <Text level="t5" color="normal">
-                    {line.bean.name} 생두가 <Text color="negative">{kg(line.short)} 모자라요</Text>
-                  </Text>
-                  <Text level="t6" color="alternative">
-                    주문 {line.orders}건을 못 보내요. 남은 생두 {kg(line.bean.greenGrams)}, 볶을 때 드는 생두{' '}
-                    {kg(line.green)}
-                  </Text>
-                </a>
-              </li>
-            ))}
-            {late.map((order) => (
-              <li key={order.id}>
-                <a href={`#/orders/${order.id}`}>
-                  <Text level="t5" color="normal">
-                    {order.name} 님 주문이 결제하고 {waitingLabel(order)}예요
-                  </Text>
-                  <Text level="t6" color="alternative">
-                    주문 {order.id} · {describeItems(order, beans)}
-                    {order.memo && ` · 메모: ${order.memo}`}
-                  </Text>
-                </a>
-              </li>
-            ))}
-            {low.map((bean) => (
-              <li key={bean.id}>
-                <a href="#/beans">
-                  <Text level="t5" color="normal">
-                    {bean.name} 생두가 {kg(bean.greenGrams)} 남았어요
-                  </Text>
-                  <Text level="t6" color="alternative">
-                    {settings.lowStockKg}kg 아래로 내려가면 알려 드려요
-                  </Text>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <div className="admin-split">
+        <div className="admin-stack">
+          {(short.length > 0 || late.length > 0 || low.length > 0) && (
+            <Section title="먼저 볼 것">
+              <ul className="admin-notes">
+                {short.map((line) => (
+                  <li key={line.bean.id}>
+                    <a href="#/beans">
+                      <Text level="t6" color="normal">
+                        {line.bean.name} 생두가{' '}
+                        <Text level="t6" color="negative">
+                          {kg(line.short)} 모자라요
+                        </Text>
+                      </Text>
+                      <Text level="st10" color="alternative">
+                        주문 {line.orders}건을 못 보내요. 남은 생두 {kg(line.bean.greenGrams)}, 볶을 때 드는 생두{' '}
+                        {kg(line.green)}
+                      </Text>
+                    </a>
+                  </li>
+                ))}
+                {late.map((order) => (
+                  <li key={order.id}>
+                    <a href={`#/orders/${order.id}`}>
+                      <Text level="t6" color="normal">
+                        {order.name} 님 주문이 결제하고 {waitingLabel(order)}예요
+                      </Text>
+                      <Text level="st10" color="alternative">
+                        주문 {order.id} · {describeItems(order, beans)}
+                        {order.memo && ` · 메모: ${order.memo}`}
+                      </Text>
+                    </a>
+                  </li>
+                ))}
+                {low.map((bean) => (
+                  <li key={bean.id}>
+                    <a href="#/beans">
+                      <Text level="t6" color="normal">
+                        {bean.name} 생두가 {kg(bean.greenGrams)} 남았어요
+                      </Text>
+                      <Text level="st10" color="alternative">
+                        {settings.lowStockKg}kg 아래로 내려가면 알려 드려요
+                      </Text>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
 
-      <Section
-        title="볶을 원두"
-        description="아직 보내지 않은 주문을 모두 더한 양이에요. 생두는 볶으면 15%쯤 가벼워져요."
-      >
-        <Table>
-          <thead>
-            <tr>
-              <th>원두</th>
-              <th data-align="end">주문</th>
-              <th data-align="end">볶은 뒤 무게</th>
-              <th data-align="end">넣을 생두</th>
-              <th data-align="end">남은 생두</th>
-            </tr>
-          </thead>
-          <tbody>
-            {plan.map((line) => (
-              <tr key={line.bean.id}>
-                <th scope="row">{line.bean.name}</th>
-                <td data-align="end">{line.orders}건</td>
-                <td data-align="end">{kg(line.roasted)}</td>
-                <td data-align="end">
-                  <Text weight="semibold" color="strong">
-                    {kg(line.green)}
-                  </Text>
-                </td>
-                <td data-align="end">
-                  {line.short > 0 ? (
-                    <Text color="negative">
-                      {kg(line.bean.greenGrams)} ({kg(line.short)} 부족)
+          <Section title="보낼 주문" description="오래 기다린 주문부터예요.">
+            <Table>
+              <thead>
+                <tr>
+                  <th>주문 번호</th>
+                  <th>받는 분</th>
+                  <th>상품</th>
+                  <th>결제한 날</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody>
+                {open.map((order) => (
+                  <tr key={order.id} className="admin-row" onClick={() => go(`#/orders/${order.id}`)}>
+                    <th scope="row">
+                      <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
+                        {order.id}
+                      </a>
+                    </th>
+                    <td>{order.name}</td>
+                    <td>{describeItems(order, beans)}</td>
+                    <td>
+                      {isLate(order) ? (
+                        <Text level="t6" color="negative">
+                          {waitingLabel(order)}
+                        </Text>
+                      ) : (
+                        waitingLabel(order)
+                      )}
+                    </td>
+                    <td>
+                      <StatusText status={order.status} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </Section>
+        </div>
+        <Section
+          title="볶을 원두"
+          description="보낼 주문을 모두 더한 양이에요. 볶으면 15%쯤 가벼워지는 만큼 더 넣어요."
+        >
+          <Table>
+            <thead>
+              <tr>
+                <th>원두</th>
+                <th data-align="end">주문</th>
+                <th data-align="end">넣을 생두</th>
+                <th data-align="end">남은 생두</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plan.map((line) => (
+                <tr key={line.bean.id}>
+                  <th scope="row">{line.bean.name}</th>
+                  <td data-align="end">{line.orders}건</td>
+                  <td data-align="end">
+                    <Text level="t6" weight="semibold" color="strong">
+                      {kg(line.green)}
                     </Text>
-                  ) : (
-                    kg(line.bean.greenGrams)
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </Section>
-
-      <Section title="보낼 주문" description="오래 기다린 주문부터예요.">
-        <Table>
-          <thead>
-            <tr>
-              <th>주문 번호</th>
-              <th>받는 분</th>
-              <th>상품</th>
-              <th>결제한 날</th>
-              <th>상태</th>
-            </tr>
-          </thead>
-          <tbody>
-            {open.map((order) => (
-              <tr key={order.id} className="admin-row" onClick={() => go(`#/orders/${order.id}`)}>
-                <th scope="row">
-                  <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
-                    {order.id}
-                  </a>
-                </th>
-                <td>{order.name}</td>
-                <td>{describeItems(order, beans)}</td>
-                <td>{isLate(order) ? <Text color="negative">{waitingLabel(order)}</Text> : waitingLabel(order)}</td>
-                <td>
-                  <StatusText status={order.status} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      </Section>
+                  </td>
+                  <td data-align="end">
+                    {line.short > 0 ? (
+                      <Text level="t6" color="negative">
+                        {kg(line.bean.greenGrams)}, {kg(line.short)} 부족
+                      </Text>
+                    ) : (
+                      kg(line.bean.greenGrams)
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Section>
+      </div>
     </div>
   );
 }

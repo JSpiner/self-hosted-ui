@@ -1,17 +1,19 @@
 /*
  * Layout only. Every colour, space, radius and type size is a design-system token.
  *
- * There are no cards here on purpose. A page is one white surface; sections are separated by space and
- * a heading, tables by their own header row. The only filled surface is the sidebar.
+ * The shell is a tool, not a page: a quiet sidebar, and a work area that uses the whole window.
+ * There are no cards. Sections are separated by space and a heading, tables by one hairline.
  */
 body {
   margin: 0;
   background: var(--shu-color-background-normal);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
 }
 
 .admin {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-columns: 232px minmax(0, 1fr);
   min-height: 100dvh;
 }
 
@@ -24,12 +26,13 @@ body {
   flex-direction: column;
   box-sizing: border-box;
   height: 100dvh;
-  padding: var(--shu-space-24) var(--shu-space-12) var(--shu-space-16);
+  padding: var(--shu-space-12) var(--shu-space-8);
+  border-right: 1px solid var(--shu-color-line-alternative);
   background: var(--shu-color-background-alternative);
 }
 
 .admin-brand {
-  padding: 0 var(--shu-space-12) var(--shu-space-20);
+  padding: var(--shu-space-6) var(--shu-space-8) var(--shu-space-16);
 }
 
 .admin-nav {
@@ -40,47 +43,59 @@ body {
 .admin-nav a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--shu-space-8) var(--shu-space-12);
-  border-radius: var(--shu-radius-md);
+  gap: var(--shu-space-8);
+  height: var(--shu-space-32);
+  padding: 0 var(--shu-space-8);
+  border-radius: var(--shu-radius-sm);
   color: var(--shu-color-label-neutral);
-  font-size: var(--shu-typo-t5-size);
-  font-weight: var(--shu-font-weight-medium);
-  line-height: var(--shu-typo-t5-line-height);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
   text-decoration: none;
 }
 
 .admin-nav a:hover {
-  background: var(--shu-color-fill-alternative);
+  background: var(--shu-color-fill-normal);
 }
 
 .admin-nav a[aria-current="page"] {
-  background: var(--shu-color-fill-normal);
+  background: var(--shu-color-fill-strong);
   color: var(--shu-color-label-strong);
-  font-weight: var(--shu-font-weight-semibold);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.admin-nav svg {
+  flex: none;
+}
+
+.admin-nav-label {
+  flex: 1;
 }
 
 .admin-nav-count {
-  color: var(--shu-color-primary-normal);
-  font-size: var(--shu-typo-t6-size);
-  font-weight: var(--shu-font-weight-semibold);
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
   font-variant-numeric: tabular-nums;
 }
 
 .admin-side-foot {
   display: grid;
-  gap: var(--shu-space-12);
+  gap: var(--shu-space-10);
   margin-top: auto;
 }
 
 .admin-side-foot a {
-  padding: 0 var(--shu-space-4);
+  padding: 0 var(--shu-space-8);
   color: var(--shu-color-label-alternative);
   font-size: var(--shu-typo-t7-size);
   line-height: var(--shu-typo-t7-line-height);
+  text-decoration: none;
 }
 
-/* Page */
+.admin-side-foot a:hover {
+  color: var(--shu-color-label-normal);
+}
+
+/* Page: full width. Text columns limit themselves; tables take what there is. */
 
 .admin-main {
   min-width: 0;
@@ -88,9 +103,8 @@ body {
 
 .admin-page {
   display: grid;
-  gap: var(--shu-space-40);
-  max-width: 1040px;
-  padding: var(--shu-space-40) var(--shu-space-40) var(--shu-space-64);
+  gap: var(--shu-space-32);
+  padding: var(--shu-space-24) var(--shu-space-32) var(--shu-space-64);
 }
 
 .admin-page h1,
@@ -118,20 +132,21 @@ body {
 
 .admin-head {
   display: grid;
-  gap: var(--shu-space-12);
+  gap: var(--shu-space-8);
 }
 
 .admin-head-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--shu-space-16);
+  min-height: var(--shu-space-40);
 }
 
 .admin-head-text {
   display: grid;
-  gap: var(--shu-space-6);
+  gap: var(--shu-space-2);
 }
 
 .admin-page a.admin-back {
@@ -140,8 +155,8 @@ body {
   gap: var(--shu-space-2);
   justify-self: start;
   color: var(--shu-color-label-alternative);
-  font-size: var(--shu-typo-t6-size);
-  line-height: var(--shu-typo-t6-line-height);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
   text-decoration: none;
 }
 
@@ -157,7 +172,8 @@ body {
 
 .admin-section {
   display: grid;
-  gap: var(--shu-space-16);
+  align-content: start;
+  gap: var(--shu-space-12);
   min-width: 0;
 }
 
@@ -170,7 +186,29 @@ body {
 
 .admin-section-head > div {
   display: grid;
-  gap: var(--shu-space-4);
+  gap: var(--shu-space-2);
+}
+
+/* Two work areas side by side when the window has room for both. */
+
+.admin-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--shu-space-32);
+  align-items: start;
+}
+
+.admin-stack {
+  display: grid;
+  gap: var(--shu-space-32);
+  min-width: 0;
+}
+
+@media (min-width: 1200px) {
+  .admin-split {
+    grid-template-columns: minmax(0, 3fr) minmax(400px, 2fr);
+    gap: var(--shu-space-48);
+  }
 }
 
 /* Tables: one line per cell; a narrow screen scrolls the table sideways instead of squeezing it. */
@@ -180,12 +218,17 @@ body {
   white-space: nowrap;
 }
 
-.admin-row {
-  cursor: pointer;
+/* Table text starts on the same line as the headings above it. */
+.admin-page :is(th, td):first-child {
+  padding-inline-start: 0;
 }
 
-.admin-row:hover > * {
-  background: var(--shu-color-fill-alternative);
+.admin-page :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.admin-row {
+  cursor: pointer;
 }
 
 .admin-row th a {
@@ -197,7 +240,7 @@ body {
 }
 
 .admin-page .admin-check.admin-check {
-  width: var(--shu-space-20);
+  width: var(--shu-space-16);
   padding-inline-end: 0;
 }
 
@@ -212,22 +255,20 @@ body {
 .admin-notes a {
   display: grid;
   gap: var(--shu-space-2);
-  padding: var(--shu-space-12) var(--shu-space-4);
+  padding: var(--shu-space-10) 0;
   border-bottom: 1px solid var(--shu-color-line-alternative);
   text-decoration: none;
 }
 
-.admin-notes a:hover {
-  background: var(--shu-color-fill-alternative);
+.admin-notes a:hover span:first-child {
+  text-decoration: underline;
 }
 
 .admin-page .admin-alert {
-  padding: var(--shu-space-12) var(--shu-space-16);
+  padding: var(--shu-space-10) var(--shu-space-12);
   border-radius: var(--shu-radius-md);
   background: var(--shu-color-status-negative-subtle);
   color: var(--shu-color-label-normal);
-  font-size: var(--shu-typo-t6-size);
-  line-height: var(--shu-typo-t6-line-height);
 }
 
 /* Orders */
@@ -235,13 +276,14 @@ body {
 .admin-tab-count {
   margin-inline-start: var(--shu-space-6);
   color: var(--shu-color-label-alternative);
+  font-weight: var(--shu-font-weight-regular);
   font-variant-numeric: tabular-nums;
 }
 
 .admin-panel {
   display: grid;
-  gap: var(--shu-space-16);
-  padding-top: var(--shu-space-20);
+  gap: var(--shu-space-12);
+  padding-top: var(--shu-space-16);
 }
 
 .admin-toolbar {
@@ -263,20 +305,25 @@ body {
   padding: var(--shu-space-48) 0;
 }
 
-/* Order detail: what was bought on the left, who gets it on the right. */
+/* Order detail: what was bought takes the room; who gets it sits in a fixed column. */
 
 .admin-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: var(--shu-space-48);
-  align-items: start;
 }
 
 .admin-detail-main,
 .admin-detail-side {
   display: grid;
-  gap: var(--shu-space-40);
+  align-content: start;
+  gap: var(--shu-space-32);
   min-width: 0;
+}
+
+.admin-detail-side {
+  padding-inline-start: var(--shu-space-32);
+  border-inline-start: 1px solid var(--shu-color-line-alternative);
 }
 
 .admin-detail section {
@@ -290,10 +337,8 @@ body {
   grid-template-columns: auto auto;
   justify-content: end;
   gap: var(--shu-space-6) var(--shu-space-32);
-  padding: var(--shu-space-4) var(--shu-space-16) 0;
+  padding-top: var(--shu-space-4);
   color: var(--shu-color-label-neutral);
-  font-size: var(--shu-typo-t6-size);
-  line-height: var(--shu-typo-t6-line-height);
   font-variant-numeric: tabular-nums;
 }
 
@@ -304,20 +349,18 @@ body {
 .admin-sum .admin-sum-total {
   padding-top: var(--shu-space-6);
   color: var(--shu-color-label-strong);
-  font-size: var(--shu-typo-t5-size);
   font-weight: var(--shu-font-weight-semibold);
-  line-height: var(--shu-typo-t5-line-height);
 }
 
 .admin-history {
   display: grid;
-  gap: var(--shu-space-10);
+  gap: var(--shu-space-8);
   list-style: none;
 }
 
 .admin-history li {
   display: grid;
-  grid-template-columns: 7em minmax(0, 1fr);
+  grid-template-columns: 6.5em minmax(0, 1fr);
   gap: var(--shu-space-12);
   align-items: baseline;
 }
@@ -330,8 +373,6 @@ body {
   display: grid;
   grid-template-columns: 5em minmax(0, 1fr);
   gap: var(--shu-space-8) var(--shu-space-12);
-  font-size: var(--shu-typo-t6-size);
-  line-height: var(--shu-typo-t6-line-height);
 }
 
 .admin-facts dt {
@@ -345,8 +386,23 @@ body {
 
 .admin-form {
   display: grid;
-  gap: var(--shu-space-20);
-  max-width: 400px;
+  gap: var(--shu-space-16);
+  max-width: 420px;
+}
+
+/* Settings: the section's name on the left, its controls on the right, across the full width. */
+
+.admin-settings .admin-section {
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--shu-space-16) var(--shu-space-48);
+  padding-top: var(--shu-space-24);
+  border-top: 1px solid var(--shu-color-line-alternative);
+}
+
+.admin-settings .admin-section-head {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .admin-sr-only {
@@ -358,11 +414,19 @@ body {
   white-space: nowrap;
 }
 
-/* Below lg the detail columns stack. */
 @media (max-width: 1023px) {
   .admin-detail {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--shu-space-40);
+    gap: var(--shu-space-32);
+  }
+
+  .admin-detail-side {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .admin-settings .admin-section {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -376,14 +440,16 @@ body {
     position: static;
     flex-direction: row;
     align-items: center;
-    gap: var(--shu-space-12);
+    gap: var(--shu-space-8);
     height: auto;
-    padding: var(--shu-space-8) var(--shu-space-16);
+    padding: var(--shu-space-6) var(--shu-space-12);
+    border-right: 0;
+    border-bottom: 1px solid var(--shu-color-line-alternative);
     overflow-x: auto;
   }
 
   .admin-brand {
-    padding: 0;
+    padding: 0 var(--shu-space-4);
     white-space: nowrap;
   }
 
@@ -392,16 +458,16 @@ body {
   }
 
   .admin-nav a {
-    gap: var(--shu-space-6);
     white-space: nowrap;
   }
 
+  .admin-nav svg,
   .admin-side-foot {
     display: none;
   }
 
   .admin-page {
-    gap: var(--shu-space-32);
-    padding: var(--shu-space-24) var(--shu-space-20) var(--shu-space-48);
+    gap: var(--shu-space-24);
+    padding: var(--shu-space-16) var(--shu-space-16) var(--shu-space-48);
   }
 }

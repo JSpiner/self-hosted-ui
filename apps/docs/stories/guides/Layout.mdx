@@ -44,11 +44,11 @@ import { Meta } from '@storybook/addon-docs/blocks';
 | 토큰 | 쓰는 곳 |
 | --- | --- |
 | `radius-xs`, `radius-sm` | 배지, 체크박스 |
-| `radius-md` | 작은 버튼, 목록 항목의 강조 배경 |
-| `radius-lg` | 버튼, 입력창, 메뉴 |
-| `radius-xl` | 카드, 큰 버튼 |
-| `radius-2xl` | 모달, 바텀시트 |
-| `radius-full` | 아이콘 버튼, 스위치, 알약 모양 |
+| `radius-md` (8) | 버튼, 입력창, 아이콘 버튼 |
+| `radius-lg` (10) | 큰 버튼과 입력창, 메뉴, 팝오버 |
+| `radius-xl` (14) | 모달, 다이얼로그, 화면 아래 큰 버튼 |
+| `radius-2xl` (20) | 바텀시트 |
+| `radius-full` | 스위치, 진행 막대 |
 
 큰 면일수록 큰 반경을 씁니다. 둥근 면 안에 둥근 요소를 넣을 때 안쪽 반경은 바깥 반경에서 그 사이의 여백을 뺀 값이 자연스럽습니다.
 
@@ -66,4 +66,4 @@ const isWide = window.matchMedia(`(min-width: ${breakpoints.md}px)`).matches;
 
 ## 터치 영역
 
-누를 수 있는 것은 가로세로 44px 이상이어야 합니다(`--shu-touch-target-min`). 아이콘이 작아도 `IconButton`의 `md` 크기는 40px이므로, 손가락으로 주로 쓰는 화면에서는 `lg`를 씁니다.
+누를 수 있는 것은 가로세로 44px 이상이어야 합니다(`--shu-touch-target-min`). 컨트롤의 기본 크기 `md`(36px)는 마우스로 쓰는 촘촘한 화면에 맞춘 것이므로, 손가락으로 주로 쓰는 화면에서는 `Button`, `TextInput`, `Select`, `IconButton`에 `lg`(44px)를, 화면 아래 주요 버튼에는 `xl`(52px)을 씁니다.

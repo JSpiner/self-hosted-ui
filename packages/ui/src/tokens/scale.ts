@@ -11,29 +11,27 @@ export const fontWeight = { light: 300, regular: 400, medium: 500, semibold: 600
 
 /**
  * Type scale in px as [font size, line height].
- * t1–t7 are the main levels; st1–st13 are the in-between steps.
+ * t1–t7 are the main levels, on a 2px/4px ladder; st1–st11 are the odd sizes in between.
  */
 export const typographyPx = {
-  t1: [30, 40],
-  st1: [29, 38],
-  st2: [28, 37],
-  st3: [27, 36],
-  t2: [26, 35],
-  st4: [25, 34],
-  st5: [24, 33],
-  st6: [23, 32],
-  t3: [22, 31],
-  st7: [21, 30],
-  t4: [20, 29],
-  st8: [19, 28],
-  st9: [18, 27],
-  t5: [17, 25.5],
-  st10: [16, 24],
-  t6: [15, 22.5],
-  st11: [14, 21],
-  t7: [13, 19.5],
-  st12: [12, 18],
-  st13: [11, 16.5],
+  t1: [28, 36],
+  st1: [27, 35],
+  st2: [26, 34],
+  st3: [25, 33],
+  t2: [24, 32],
+  st4: [23, 31],
+  st5: [22, 30],
+  st6: [21, 29],
+  t3: [20, 28],
+  st7: [19, 27],
+  t4: [18, 26],
+  st8: [17, 25],
+  t5: [16, 24],
+  st9: [15, 22],
+  t6: [14, 20],
+  st10: [13, 18],
+  t7: [12, 16],
+  st11: [11, 14],
 } as const satisfies Record<string, readonly [size: number, lineHeight: number]>;
 
 export type TypographyLevel = keyof typeof typographyPx;
@@ -46,9 +44,9 @@ export const radius = {
   xs: rem(4),
   sm: rem(6),
   md: rem(8),
-  lg: rem(12),
-  xl: rem(16),
-  '2xl': rem(24),
+  lg: rem(10),
+  xl: rem(14),
+  '2xl': rem(20),
   full: '9999px',
 } as const;
 

@@ -23,7 +23,7 @@ Wrap the app in `<ToastProvider>` if anything calls `useToast()`. Requires React
 2. Use semantic colours (`--shu-color-label-*`, `-background-*`, `-fill-*`, `-line-*`, `-primary-*`, `-status-*`), not palette steps (`--shu-color-blue-500`). Palette steps are only for charts.
 3. Use an existing component before writing a new one. Do not restyle a component's internals; pass `className` for layout only (margin, width, grid placement).
 4. Every control needs an accessible name. Wrap inputs in `<Field label="…">`; give `aria-label` to `IconButton`, `Slider`, `ProgressBar`, `Carousel`, `SegmentedControl`, `RadioGroup` and unlabelled inputs.
-5. One `fill` `primary` `Button` per screen. Other actions are `variant="weak"` or `TextButton`.
+5. One `fill` `Button` per screen. The second action next to it is `variant="outline"`; several low-key actions in a row are `variant="weak"` or `TextButton`.
 6. Do not add a dark-mode branch. Tokens change with the theme; if something looks wrong in dark mode, the wrong token was used.
 7. Animate only `transform` and `opacity`, with `--shu-duration-*` / `--shu-easing-*` or a `--shu-spring-{name}` + `--shu-spring-{name}-duration` pair. Respect `prefers-reduced-motion`.
 8. UI copy is Korean in 해요체 ("저장했어요"). Button labels name the action ("삭제", not "확인").
@@ -46,10 +46,19 @@ Wrap the app in `<ToastProvider>` if anything calls `useToast()`. Requires React
 | Shadow                                     | `--shu-shadow-{sm,md,lg,xl}`                                                            |
 | Layer                                      | `--shu-z-{base,raised,overlay,modal,toast}`                                             |
 
-Type roles: t1 key number, t2 screen title, t3–t4 section title, t5 body, t6 secondary, t7 caption.
+Type sizes: t1 28, t2 24, t3 20, t4 18, t5 16, t6 14, t7 12 (px).
+Type roles on desktop: t3 screen title, t5 section title, t6 body and controls, t7 caption. On mobile: t2 screen title, t4 section title, t5 body, t6 secondary, t7 caption. Titles are `semibold`, never larger than the role says.
 Spacing roles: 4–8 inside a group, 12–16 between related items, 20 screen side padding, 24 card padding, 32+ between sections.
 
 `import { breakpoints, cssVar, palette } from '@jspiner/self-hosted-ui/tokens'` gives the same values in JS. Breakpoints: sm 480, md 768, lg 1280, xl 1600.
+
+## The look
+
+- Ink on paper. Greys have no hue. `primary` is ink (black in light, near-white in dark), not a brand hue; colour appears only for status (`status-*`), a new-item `Badge`, links (`--shu-color-link`) and the focus ring.
+- Lines, not fills. Inputs, tables and floating surfaces are separated by a hairline (`line-*`), not a tinted box. Shadows only on things that float (menu, modal, toast).
+- Dense by default. Control sizes: `sm` 28px, `md` 36px (default, desktop), `lg` 44px (mobile forms), `xl` 52px (`BottomCTA`). Pass `size="lg"` to `Button`, `TextInput`, `Select`, `IconButton` on touch-first screens.
+- Use the full width of a desktop window. Do not centre a narrow column with empty space beside it; cap only text columns and forms (about 420px), and let tables and lists take the rest.
+- No cards for layout. A page is one surface; a sidebar may sit on `background-alternative`.
 
 ## Which component
 

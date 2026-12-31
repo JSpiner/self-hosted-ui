@@ -181,7 +181,9 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
                         `${order.carrier} ${order.tracking}`
                       ) : tab === 'paid' || tab === 'preparing' ? (
                         isLate(order) ? (
-                          <Text color="negative">{waitingLabel(order)}</Text>
+                          <Text level="t6" color="negative">
+                            {waitingLabel(order)}
+                          </Text>
                         ) : (
                           waitingLabel(order)
                         )

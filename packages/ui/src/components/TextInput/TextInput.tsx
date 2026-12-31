@@ -21,7 +21,7 @@ export interface TextInputProps extends Omit<ComponentPropsWithRef<'input'>, 'si
 /** A single-line text input. Give it a label with `Field`, or `aria-label`. */
 export function TextInput({
   variant = 'box',
-  size = 'lg',
+  size = 'md',
   invalid,
   leading,
   trailing,

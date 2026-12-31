@@ -42,7 +42,7 @@ function DialogFrame({
           )}
           <div className={styles.actions}>
             {cancelLabel != null && (
-              <BaseAlertDialog.Close render={<Button variant="weak" color="neutral" />} onClick={onCancel}>
+              <BaseAlertDialog.Close render={<Button variant="outline" />} onClick={onCancel}>
                 {cancelLabel}
               </BaseAlertDialog.Close>
             )}

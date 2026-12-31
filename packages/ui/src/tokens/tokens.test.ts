@@ -11,8 +11,8 @@ test('tokens.css is up to date with the token sources (run `npm run tokens`)', (
 
 test('palette anchors', () => {
   expect(palette.blue.light[500]).toBe('#3182f6');
-  expect(palette.grey.light[900]).toBe('#191f28');
-  expect(palette.grey.dark[900]).toBe('#ffffff');
+  expect(palette.grey.light[900]).toBe('#0d0d0d');
+  expect(palette.grey.dark[900]).toBe('#fafafa');
 });
 
 test('every semantic palette reference points at a variable the stylesheet declares', () => {
@@ -34,5 +34,5 @@ test('light and dark declare the same variables', () => {
 });
 
 test('type scale is in rem', () => {
-  expect(typography.t5).toEqual({ fontSize: '1.0625rem', lineHeight: '1.59375rem' });
+  expect(typography.t5).toEqual({ fontSize: '1rem', lineHeight: '1.5rem' });
 });

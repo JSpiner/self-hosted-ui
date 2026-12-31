@@ -15,9 +15,8 @@
 
   &:focus-visible,
   &[data-popup-open] {
-    border-color: var(--shu-color-primary-normal);
-    background: var(--shu-color-background-normal);
-    box-shadow: 0 0 0 1px var(--shu-color-primary-normal);
+    border-color: var(--shu-color-label-neutral);
+    box-shadow: 0 0 0 3px var(--shu-color-fill-normal);
   }
 
   &:disabled {
@@ -27,17 +26,18 @@
 }
 
 .md {
-  height: 2.75rem;
-  padding: 0 var(--shu-space-12);
+  height: 2.25rem;
+  padding: 0 var(--shu-space-8) 0 var(--shu-space-10);
 
   @include typo(t6);
 }
 
 .lg {
-  height: 3.25rem;
-  padding: 0 var(--shu-space-16);
+  height: 2.75rem;
+  padding: 0 var(--shu-space-10) 0 var(--shu-space-12);
+  border-radius: var(--shu-radius-lg);
 
-  @include typo(t5);
+  @include typo(st9);
 }
 
 .value {
@@ -54,7 +54,7 @@
   display: inline-flex;
   flex: none;
   color: var(--shu-color-label-alternative);
-  font-size: 1.25rem;
+  font-size: 1rem;
   transition: transform var(--shu-duration-disclosure) var(--shu-easing-standard);
 }
 
@@ -71,7 +71,7 @@
 
   min-width: var(--anchor-width);
   max-height: min(var(--available-height), 20rem);
-  padding: var(--shu-space-6);
+  padding: var(--shu-space-4);
   overflow-y: auto;
 }
 
@@ -81,12 +81,12 @@
   justify-content: space-between;
 
   &[data-selected] {
-    color: var(--shu-color-primary-normal);
-    font-weight: var(--shu-font-weight-semibold);
+    color: var(--shu-color-label-strong);
+    font-weight: var(--shu-font-weight-medium);
   }
 }
 
 .indicator {
   display: inline-flex;
-  font-size: 1.125rem;
+  font-size: 1rem;
 }

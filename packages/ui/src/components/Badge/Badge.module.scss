@@ -9,25 +9,25 @@
   background: var(--_bg);
   color: var(--_fg);
   font-family: var(--shu-font-family);
-  font-weight: var(--shu-font-weight-semibold);
+  font-weight: var(--shu-font-weight-medium);
   white-space: nowrap;
 }
 
 .sm {
-  padding: 0.125rem var(--shu-space-6);
+  padding: 0.0625rem var(--shu-space-6);
   border-radius: var(--shu-radius-xs);
 
-  @include typo(st13);
+  @include typo(st11);
 }
 
 .md {
-  padding: 0.1875rem var(--shu-space-8);
+  padding: 0.125rem var(--shu-space-6);
 
-  @include typo(st12);
+  @include typo(t7);
 }
 
 .lg {
-  padding: var(--shu-space-4) var(--shu-space-10);
+  padding: 0.1875rem var(--shu-space-8);
 
-  @include typo(st11);
+  @include typo(st10);
 }

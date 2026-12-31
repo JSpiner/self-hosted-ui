@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '사용자가 어떤 행동을 실행할 때 써요. 화면에서 가장 중요한 행동 하나에 `fill` `primary`를 쓰고, 나머지는 `weak`로 낮춰요.',
+          '사용자가 어떤 행동을 실행할 때 써요. 화면에서 가장 중요한 행동 하나에 `fill`을 쓰고, 나머지는 `outline`이나 `weak`로 낮춰요. 기본 크기 `md`는 데스크톱용이고, 모바일 화면에서는 `lg`와 `xl`을 써요.',
       },
     },
     accessibility: `
@@ -48,12 +48,16 @@ export const Style: Story = {
   name: '스타일',
   parameters: {
     docs: {
-      description: { story: '`fill`은 채워진 버튼으로 가장 눈에 띄고, `weak`는 옅은 바탕의 덜 강조된 버튼이에요.' },
+      description: {
+        story:
+          '`fill`은 채워진 버튼으로 가장 눈에 띄어요. `outline`은 테두리만 있는 버튼으로 `fill` 옆의 두 번째 행동에 쓰고, `weak`는 옅은 바탕으로 도구 모음처럼 여러 개가 나란히 놓일 때 써요.',
+      },
     },
   },
   render: () => (
     <Row>
       <Button variant="fill">fill</Button>
+      <Button variant="outline">outline</Button>
       <Button variant="weak">weak</Button>
     </Row>
   ),

@@ -4,30 +4,32 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # 타이포그래피
 
-글자 크기는 t1(가장 큼)부터 t7까지 일곱 단계가 기본입니다. 사이 단계인 st1부터 st13은 기본 단계로 맞지 않을 때만 씁니다. `Text` 컴포넌트의 `level`로 지정합니다.
+글자 크기는 t1(가장 큼)부터 t7까지 일곱 단계가 기본입니다. 사이 단계인 st1부터 st11은 기본 단계로 맞지 않을 때만 씁니다. `Text` 컴포넌트의 `level`로 지정합니다.
 
 ## 어디에 무엇을 쓰나
 
 | 단계 | 크기 | 쓰는 곳 | 굵기 |
 | --- | --- | --- | --- |
-| t1 | 30 | 화면의 핵심 숫자나 한 줄 제목 | bold |
-| t2 | 26 | 화면 제목 | bold |
-| t3 | 22 | 큰 섹션 제목 | bold |
-| t4 | 20 | 섹션 제목, 모달 제목 | bold |
-| t5 | 17 | 본문, 목록의 제목, 버튼 | regular, medium |
-| t6 | 15 | 보조 본문, 설명 | regular |
-| t7 | 13 | 캡션, 도움말, 오류 문구 | regular |
+| t1 | 28 | 화면의 핵심 숫자나 한 줄 제목 | semibold |
+| t2 | 24 | 모바일 화면 제목 | semibold |
+| t3 | 20 | 데스크톱 화면 제목, 큰 섹션 제목 | semibold |
+| t4 | 18 | 섹션 제목, 모달 제목 | semibold |
+| t5 | 16 | 모바일 본문, 목록의 제목 | regular, medium |
+| t6 | 14 | 데스크톱 본문, 버튼, 입력창, 표 | regular, medium |
+| t7 | 12 | 캡션, 도움말, 오류 문구 | regular |
 
 한 화면에는 세 단계 정도만 씁니다. 그보다 많으면 위계가 흐려집니다.
+
+제목은 크기로 누르지 않습니다. 데스크톱 도구 화면의 제목은 20px이면 충분하고, 나머지 위계는 굵기와 회색의 단계로 만듭니다.
 
 ## 굵기
 
 | 굵기 | 쓰는 곳 |
 | --- | --- |
-| bold | 제목 |
-| semibold | 버튼, 선택된 탭, 강조할 값 |
-| medium | 목록의 제목, 라벨 |
+| semibold | 제목, 강조할 값 |
+| medium | 버튼, 선택된 탭, 목록의 제목, 라벨 |
 | regular | 본문 |
+| bold | 거의 쓰지 않습니다. 숫자 하나를 크게 보여 줄 때 정도입니다 |
 
 본문 안에서 강조할 때는 크기를 키우지 않고 굵기나 색을 바꿉니다.
 
@@ -36,7 +38,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 `as`는 문서 구조를, `level`은 모양을 정합니다. 화면에서 두 번째로 중요한 제목이 작게 보여야 한다면 `as="h2" level="t5"`처럼 씁니다. 모양 때문에 제목 요소를 건너뛰지 않습니다.
 
 ```tsx
-<Text as="h2" level="t4" weight="bold" color="strong">이번 달 쓴 돈</Text>
+<Text as="h2" level="t4" weight="semibold" color="strong">이번 달 쓴 돈</Text>
 <Text as="p" level="t6" color="alternative">지난달보다 12만 원 덜 썼어요</Text>
 ```
 

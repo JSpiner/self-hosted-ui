@@ -64,7 +64,9 @@ export function Beans() {
                 <td data-align="end">{won(bean.price)}</td>
                 <td data-align="end">
                   {bean.greenGrams === 0 ? (
-                    <Text color="negative">없음</Text>
+                    <Text level="t6" color="negative">
+                      없음
+                    </Text>
                   ) : (
                     <>
                       {kg(bean.greenGrams)}
@@ -85,7 +87,9 @@ export function Beans() {
                       )}
                     </>
                   ) : (
-                    <Text color="assistive">주문 없음</Text>
+                    <Text level="t6" color="assistive">
+                      주문 없음
+                    </Text>
                   )}
                 </td>
                 <td data-align="end">
@@ -121,8 +125,8 @@ export function Beans() {
           size="sm"
           footer={
             <>
-              <Modal.Close render={<Button size="md" variant="weak" color="neutral" />}>닫기</Modal.Close>
-              <Button size="md" type="submit" form="restock-form">
+              <Modal.Close render={<Button variant="outline" />}>닫기</Modal.Close>
+              <Button type="submit" form="restock-form">
                 재고에 더하기
               </Button>
             </>

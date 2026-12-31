@@ -3,16 +3,16 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--shu-space-8);
+  gap: var(--shu-space-6);
   min-width: 0;
   font-family: var(--shu-font-family);
 }
 
 .label {
-  color: var(--shu-color-label-neutral);
+  color: var(--shu-color-label-normal);
   font-weight: var(--shu-font-weight-medium);
 
-  @include typo(st11);
+  @include typo(st10);
 }
 
 .required {

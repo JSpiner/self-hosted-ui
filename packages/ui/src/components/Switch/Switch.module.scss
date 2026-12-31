@@ -3,7 +3,7 @@
 .root {
   display: inline-flex;
   align-items: center;
-  gap: var(--shu-space-10);
+  gap: var(--shu-space-8);
   color: var(--shu-color-label-normal);
   font-family: var(--shu-font-family);
   cursor: pointer;
@@ -58,7 +58,9 @@
 .input:checked + .track {
   background: var(--shu-color-primary-normal);
 
+  // The thumb takes the label colour so it still shows when the track turns near-white in dark mode.
   &::after {
+    background: var(--shu-color-primary-label);
     transform: translateX(calc(var(--_width) - var(--_height)));
   }
 }
@@ -72,13 +74,13 @@
 }
 
 .sm {
-  --_width: 2.5rem;
-  --_height: 1.5rem;
+  --_width: 1.875rem;
+  --_height: 1.125rem;
 }
 
 .md {
-  --_width: 3.125rem;
-  --_height: 1.875rem;
+  --_width: 2.375rem;
+  --_height: 1.375rem;
 }
 
 @include reduced-motion {

@@ -23,11 +23,11 @@
 // A small surface anchored to a trigger: menus, popovers, select lists.
 @mixin floating-surface {
   box-sizing: border-box;
-  border: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  border: var(--shu-border-width) solid var(--shu-color-line-normal);
   border-radius: var(--shu-radius-lg);
   outline: 0;
   background: var(--shu-color-background-floating);
-  box-shadow: var(--shu-shadow-lg);
+  box-shadow: var(--shu-shadow-md);
   color: var(--shu-color-label-normal);
   font-family: var(--shu-font-family);
   transform-origin: var(--transform-origin);
@@ -38,7 +38,7 @@
   &[data-starting-style],
   &[data-ending-style] {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.98);
   }
 
   &[data-ending-style] {
@@ -57,9 +57,9 @@
   align-items: center;
   gap: var(--shu-space-8);
   box-sizing: border-box;
-  min-height: 2.5rem;
-  padding: var(--shu-space-8) var(--shu-space-12);
-  border-radius: var(--shu-radius-md);
+  min-height: 2rem;
+  padding: var(--shu-space-6) var(--shu-space-8);
+  border-radius: var(--shu-radius-sm);
   outline: 0;
   color: var(--shu-color-label-normal);
   cursor: default;

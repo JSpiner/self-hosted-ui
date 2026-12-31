@@ -10,7 +10,7 @@
 
   min-width: max(10rem, var(--anchor-width));
   max-height: var(--available-height);
-  padding: var(--shu-space-6);
+  padding: var(--shu-space-4);
   overflow-y: auto;
 }
 
@@ -23,15 +23,15 @@
 }
 
 .groupLabel {
-  padding: var(--shu-space-8) var(--shu-space-12) var(--shu-space-4);
+  padding: var(--shu-space-6) var(--shu-space-8) var(--shu-space-4);
   color: var(--shu-color-label-assistive);
   font-weight: var(--shu-font-weight-medium);
 
-  @include typo(st12);
+  @include typo(t7);
 }
 
 .separator {
   height: var(--shu-border-width);
-  margin: var(--shu-space-6) calc(var(--shu-space-6) * -1);
+  margin: var(--shu-space-4) calc(var(--shu-space-4) * -1);
   background: var(--shu-color-line-alternative);
 }

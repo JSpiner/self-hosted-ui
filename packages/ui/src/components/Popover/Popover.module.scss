@@ -9,7 +9,7 @@
   @include floating-surface;
 
   max-width: min(calc(100vw - 2rem), 22rem);
-  padding: var(--shu-space-16);
+  padding: var(--shu-space-12);
 
   @include typo(t6);
 }
@@ -19,5 +19,5 @@
   color: var(--shu-color-label-strong);
   font-weight: var(--shu-font-weight-semibold);
 
-  @include typo(t5);
+  @include typo(t6);
 }

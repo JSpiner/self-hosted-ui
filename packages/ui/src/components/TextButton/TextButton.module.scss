@@ -34,7 +34,7 @@
 }
 
 .sm {
-  @include typo(t7);
+  @include typo(st10);
 }
 
 .md {
@@ -46,7 +46,7 @@
 }
 
 .primary {
-  --_fg: var(--shu-color-primary-normal);
+  --_fg: var(--shu-color-label-strong);
 }
 
 .neutral {

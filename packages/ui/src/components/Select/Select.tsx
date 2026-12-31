@@ -36,7 +36,7 @@ export function Select<Value extends string = string>({
   defaultValue,
   onValueChange,
   placeholder = '선택',
-  size = 'lg',
+  size = 'md',
   invalid,
   name,
   className,

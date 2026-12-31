@@ -17,11 +17,11 @@
 .toast {
   display: flex;
   align-items: center;
-  gap: var(--shu-space-10);
+  gap: var(--shu-space-8);
   box-sizing: border-box;
   max-width: min(100%, 26rem);
-  padding: var(--shu-space-12) var(--shu-space-16);
-  border-radius: var(--shu-radius-xl);
+  padding: var(--shu-space-10) var(--shu-space-12);
+  border-radius: var(--shu-radius-lg);
   background: var(--shu-color-inverse-background);
   box-shadow: var(--shu-shadow-lg);
   color: var(--shu-color-inverse-label);
@@ -51,11 +51,11 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
   border-radius: 50%;
   color: var(--shu-color-static-white);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
 }
 
 .toast[data-type="success"] .icon {
@@ -72,7 +72,7 @@
 
 .title {
   margin: 0;
-  font-weight: var(--shu-font-weight-semibold);
+  font-weight: var(--shu-font-weight-medium);
 
   @include typo(t6);
 }

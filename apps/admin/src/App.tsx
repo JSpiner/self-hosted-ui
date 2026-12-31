@@ -8,6 +8,27 @@ import { Today } from './pages/Today';
 import { type PageId, useRoute } from './route';
 import { useStore } from './store';
 
+const icon = (path: string) => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    aria-hidden="true"
+  >
+    <path d={path} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const icons: Record<PageId, string> = {
+  today: 'M8 3v3m8-3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+  orders: 'M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Zm0 0 8 4.5m0 0 8-4.5M12 12v9',
+  beans: 'M12 3c4.5 0 7 4 7 9s-2.5 9-7 9-7-4-7-9 2.5-9 7-9Zm1.5 0c-3 3.5 1 6.5-1.5 9s1.5 5.5-1.5 9',
+  settings: 'M4 7h9m4 0h3M4 17h3m4 0h9M15 5v4M9 15v4',
+};
+
 const themes = [
   { value: 'system', label: '자동' },
   { value: 'light', label: '밝게' },
@@ -33,13 +54,14 @@ export function App() {
   return (
     <div className="admin">
       <aside className="admin-side">
-        <Text as="div" level="t5" weight="bold" color="strong" className="admin-brand">
+        <Text as="div" level="t6" weight="semibold" color="strong" className="admin-brand">
           밤골 로스터리
         </Text>
         <nav aria-label="주 메뉴" className="admin-nav">
           {nav.map((item) => (
             <a key={item.id} href={`#/${item.id}`} aria-current={item.id === route.page ? 'page' : undefined}>
-              {item.label}
+              {icon(icons[item.id])}
+              <span className="admin-nav-label">{item.label}</span>
               {item.count ? (
                 <span className="admin-nav-count">
                   {item.count}

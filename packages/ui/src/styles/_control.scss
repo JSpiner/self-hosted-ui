@@ -1,13 +1,13 @@
 @use "./mixins" as *;
 
-// The shared frame of text-entry controls.
+// The shared frame of text-entry controls: a hairline box on whatever surface it sits on.
 @mixin control-frame {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  border: var(--shu-border-width) solid transparent;
-  border-radius: var(--shu-radius-lg);
-  background: var(--shu-color-fill-normal);
+  border: var(--shu-border-width) solid var(--shu-color-line-strong);
+  border-radius: var(--shu-radius-md);
+  background: transparent;
   color: var(--shu-color-label-strong);
   font-family: var(--shu-font-family);
   transition:
@@ -15,17 +15,23 @@
     background-color var(--shu-duration-feedback) var(--shu-easing-standard),
     box-shadow var(--shu-duration-feedback) var(--shu-easing-standard);
 
+  @media (hover: hover) {
+    &:hover:not(:focus-within, [data-disabled], [data-invalid]) {
+      border-color: var(--shu-color-interaction-inactive);
+    }
+  }
+
+  // Focus is a darker edge plus a soft halo, so it reads without a coloured outline.
   &:focus-within {
-    border-color: var(--shu-color-primary-normal);
-    background: var(--shu-color-background-normal);
-    box-shadow: 0 0 0 1px var(--shu-color-primary-normal);
+    border-color: var(--shu-color-label-neutral);
+    box-shadow: 0 0 0 3px var(--shu-color-fill-normal);
   }
 
   &[data-invalid] {
     border-color: var(--shu-color-status-negative);
 
     &:focus-within {
-      box-shadow: 0 0 0 1px var(--shu-color-status-negative);
+      box-shadow: 0 0 0 3px var(--shu-color-status-negative-subtle);
     }
   }
 
@@ -35,7 +41,7 @@
   }
 }
 
-// The underline alternative to the filled frame.
+// The underline alternative to the box.
 @mixin control-frame-line {
   border-color: transparent;
   border-bottom-color: var(--shu-color-line-strong);
