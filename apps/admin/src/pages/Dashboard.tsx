@@ -1,12 +1,4 @@
-import {
-  AnimatedNumber,
-  Button,
-  ProgressBar,
-  SectionHeader,
-  Table,
-  Text,
-  TextButton,
-} from '@jspiner/self-hosted-ui';
+import { AnimatedNumber, Button, ProgressBar, SectionHeader, Table, Text, TextButton } from '@jspiner/self-hosted-ui';
 import { useState } from 'react';
 import { initialOrders, weeklySales, won } from '../data';
 import { OrderStatusMark } from '../OrderStatusMark';
