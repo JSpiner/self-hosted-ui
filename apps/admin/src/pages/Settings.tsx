@@ -1,76 +1,213 @@
 import {
   Button,
-  Divider,
+  ConfirmDialog,
   Field,
-  Radio,
-  RadioGroup,
-  SectionHeader,
-  Select,
-  Switch,
-  TextArea,
+  Modal,
+  Table,
+  Text,
+  TextButton,
   TextInput,
   useToast,
 } from '@jspiner/self-hosted-ui';
 import { type FormEvent, useState } from 'react';
+import { type Member, memberRoleLabel, won } from '../data';
+import { PageHead, Section } from '../parts';
+import { useStore } from '../store';
 
-const timezones = [
-  { value: 'Asia/Seoul', label: '서울 (UTC+9)' },
-  { value: 'Asia/Tokyo', label: '도쿄 (UTC+9)' },
-  { value: 'UTC', label: 'UTC' },
-];
+const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : Number.NaN);
 
 export function Settings() {
   const toast = useToast();
+  const { settings, saveSettings, members, invite, removeMember } = useStore();
+
+  const [pickupTime, setPickupTime] = useState(settings.pickupTime);
+  const [fee, setFee] = useState(String(settings.fee));
+  const [freeFrom, setFreeFrom] = useState(String(settings.freeFrom));
+  const [lowStockKg, setLowStockKg] = useState(String(settings.lowStockKg));
   const [saving, setSaving] = useState(false);
+
+  const feeError = Number.isNaN(toNumber(fee)) ? '숫자만 입력해 주세요' : undefined;
+  const freeFromError = Number.isNaN(toNumber(freeFrom)) ? '숫자만 입력해 주세요' : undefined;
+  const lowStockError = Number(lowStockKg) > 0 ? undefined : '0보다 큰 숫자로 입력해 주세요';
+  const invalid = Boolean(feeError || freeFromError || lowStockError);
+  const changed =
+    pickupTime !== settings.pickupTime ||
+    fee !== String(settings.fee) ||
+    freeFrom !== String(settings.freeFrom) ||
+    lowStockKg !== String(settings.lowStockKg);
 
   const save = (event: FormEvent) => {
     event.preventDefault();
+    if (invalid) return;
     setSaving(true);
-    // Stands in for a request to a server.
+    // Stands in for the request to your server.
     window.setTimeout(() => {
+      saveSettings({ pickupTime, fee: toNumber(fee), freeFrom: toNumber(freeFrom), lowStockKg: Number(lowStockKg) });
       setSaving(false);
       toast.show({ title: '설정을 저장했어요', type: 'success' });
-    }, 900);
+    }, 600);
+  };
+
+  const [inviting, setInviting] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [leaving, setLeaving] = useState<Member | null>(null);
+
+  const nameError = name.trim() === '' ? '이름을 입력해 주세요' : undefined;
+  const emailError = !/^\S+@\S+\.\S+$/.test(email)
+    ? '이메일 형식이 아니에요'
+    : members.some((member) => member.email === email)
+      ? '이미 초대한 이메일이에요'
+      : undefined;
+
+  const closeInvite = () => {
+    setInviting(false);
+    setName('');
+    setEmail('');
+    setSubmitted(false);
+  };
+
+  const submitInvite = (event: FormEvent) => {
+    event.preventDefault();
+    setSubmitted(true);
+    if (nameError || emailError) return;
+    invite({ name: name.trim(), email, role: 'staff' });
+    toast.show({ title: `${name.trim()} 님에게 초대 메일을 보냈어요`, type: 'success' });
+    closeInvite();
   };
 
   return (
-    <form className="admin-card admin-settings" onSubmit={save}>
-      <SectionHeader className="admin-section" title="가게 정보" />
-      <div className="admin-form">
-        <Field label="가게 이름" required>
-          <TextInput defaultValue="샘플 상점" />
-        </Field>
-        <Field label="소개" description="고객에게 보여 줘요">
-          <TextArea autoGrow rows={3} defaultValue="책상 위를 정리하는 물건을 팔아요." />
-        </Field>
-        <Field label="시간대">
-          <Select items={timezones} defaultValue="Asia/Seoul" />
-        </Field>
-      </div>
+    <div className="admin-page">
+      <PageHead title="설정" />
 
-      <Divider />
+      <Section title="배송">
+        <form className="admin-form" onSubmit={save} noValidate>
+          <Field label="택배 수거 시각" description="'오늘' 화면에 이 시각까지 보낼 주문을 보여 줘요">
+            <TextInput type="time" value={pickupTime} onChange={(event) => setPickupTime(event.target.value)} />
+          </Field>
+          <Field label="배송비" error={feeError}>
+            <TextInput inputMode="numeric" trailing="원" value={fee} onChange={(event) => setFee(event.target.value)} />
+          </Field>
+          <Field
+            label="무료 배송 기준"
+            description={
+              freeFromError ? undefined : `상품 금액이 ${won(toNumber(freeFrom))} 이상이면 배송비를 받지 않아요`
+            }
+            error={freeFromError}
+          >
+            <TextInput
+              inputMode="numeric"
+              trailing="원"
+              value={freeFrom}
+              onChange={(event) => setFreeFrom(event.target.value)}
+            />
+          </Field>
+          <Field
+            label="생두 부족 알림 기준"
+            description="남은 생두가 이보다 적으면 '오늘' 화면에 알려요"
+            error={lowStockError}
+          >
+            <TextInput
+              inputMode="decimal"
+              trailing="kg"
+              value={lowStockKg}
+              onChange={(event) => setLowStockKg(event.target.value)}
+            />
+          </Field>
+          <div className="admin-actions">
+            <Button type="submit" loading={saving} disabled={!changed || invalid}>
+              저장
+            </Button>
+          </div>
+        </form>
+      </Section>
 
-      <SectionHeader className="admin-section" title="알림" description="바꾸면 바로 적용돼요" />
-      <div className="admin-form">
-        <Switch defaultChecked>새 주문이 들어오면 메일 받기</Switch>
-        <Switch defaultChecked>재고가 5개 아래로 내려가면 알림 받기</Switch>
-        <Switch>주간 요약 받기</Switch>
-      </div>
+      <Section
+        title="함께 쓰는 사람"
+        description="직원은 주문과 원두를 다룰 수 있고, 설정은 대표만 바꿀 수 있어요."
+        action={
+          <Button size="md" variant="weak" onClick={() => setInviting(true)}>
+            초대하기
+          </Button>
+        }
+      >
+        <Table>
+          <thead>
+            <tr>
+              <th>이름</th>
+              <th>이메일</th>
+              <th>역할</th>
+              <th>
+                <span className="admin-sr-only">내보내기</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {members.map((member) => (
+              <tr key={member.id}>
+                <th scope="row">{member.name}</th>
+                <td>{member.email}</td>
+                <td>{memberRoleLabel[member.role]}</td>
+                <td data-align="end">
+                  {member.role === 'owner' ? (
+                    <Text color="assistive">나</Text>
+                  ) : (
+                    <TextButton size="sm" color="neutral" onClick={() => setLeaving(member)}>
+                      내보내기
+                    </TextButton>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Section>
 
-      <Divider />
+      <Modal.Root open={inviting} onOpenChange={(open) => !open && closeInvite()}>
+        <Modal.Content
+          title="직원 초대하기"
+          description="메일의 링크를 누르면 바로 들어올 수 있어요."
+          size="sm"
+          footer={
+            <>
+              <Modal.Close render={<Button size="md" variant="weak" color="neutral" />}>닫기</Modal.Close>
+              <Button size="md" type="submit" form="invite-form">
+                초대 메일 보내기
+              </Button>
+            </>
+          }
+        >
+          <form id="invite-form" className="admin-form" onSubmit={submitInvite} noValidate>
+            <Field label="이름" required error={submitted ? nameError : undefined}>
+              <TextInput value={name} onChange={(event) => setName(event.target.value)} autoComplete="off" />
+            </Field>
+            <Field label="이메일" required error={submitted ? emailError : undefined}>
+              <TextInput
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                autoComplete="off"
+              />
+            </Field>
+          </form>
+        </Modal.Content>
+      </Modal.Root>
 
-      <SectionHeader className="admin-section" title="주문 자동 확정" />
-      <RadioGroup aria-label="주문 자동 확정" defaultValue="7">
-        <Radio value="3">배송 완료 3일 뒤</Radio>
-        <Radio value="7">배송 완료 7일 뒤</Radio>
-        <Radio value="never">자동으로 확정하지 않기</Radio>
-      </RadioGroup>
-
-      <div className="admin-settings-actions">
-        <Button type="submit" loading={saving}>
-          저장
-        </Button>
-      </div>
-    </form>
+      <ConfirmDialog
+        open={leaving !== null}
+        onOpenChange={(open) => !open && setLeaving(null)}
+        title={`${leaving?.name ?? ''} 님을 내보낼까요?`}
+        description="바로 로그인할 수 없게 돼요. 다시 초대하면 돌아올 수 있어요."
+        confirmLabel="내보내기"
+        cancelLabel="닫기"
+        tone="danger"
+        onConfirm={() => {
+          if (!leaving) return;
+          removeMember(leaving.id);
+          toast.show({ title: `${leaving.name} 님을 내보냈어요` });
+        }}
+      />
+    </div>
   );
 }

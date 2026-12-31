@@ -79,7 +79,7 @@ Use semantic colours, not palette steps, in app code. That is what keeps dark mo
 
 ## Sample admin
 
-`apps/admin` is a small admin app built only from this library: a dashboard, an orders table with filters, selection and row actions, member management with an invite form, and a settings form. The data is made up and it runs without a server. Copy it as a starting point.
+`apps/admin` is a small admin app built only from this library: the back office of a made-up coffee roastery that roasts to order. It has a work queue for the day with the roast plan, orders by status with bulk accept, an order page whose main action follows the order's state, green-bean stock, and settings. The data is made up and it runs without a server. Copy it as a starting point.
 
 - Live: https://jspiner.github.io/self-hosted-ui/admin/
 - Source: [apps/admin](apps/admin)

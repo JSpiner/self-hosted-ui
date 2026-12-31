@@ -1,30 +1,35 @@
 /*
- * Layout only. Every colour, space, radius and type size is a design-system token;
- * nothing here invents a value of its own.
+ * Layout only. Every colour, space, radius and type size is a design-system token.
+ *
+ * There are no cards here on purpose. A page is one white surface; sections are separated by space and
+ * a heading, tables by their own header row. The only filled surface is the sidebar.
  */
 body {
   margin: 0;
-  background: var(--shu-color-background-alternative);
+  background: var(--shu-color-background-normal);
 }
 
 .admin {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 216px minmax(0, 1fr);
   min-height: 100dvh;
 }
+
+/* Sidebar */
 
 .admin-side {
   position: sticky;
   top: 0;
-  align-self: start;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   height: 100dvh;
-  padding: var(--shu-space-20) var(--shu-space-12);
-  background: var(--shu-color-background-normal);
-  border-right: 1px solid var(--shu-color-line-alternative);
+  padding: var(--shu-space-24) var(--shu-space-12) var(--shu-space-16);
+  background: var(--shu-color-background-alternative);
 }
 
 .admin-brand {
-  padding: 0 var(--shu-space-12) var(--shu-space-16);
+  padding: 0 var(--shu-space-12) var(--shu-space-20);
 }
 
 .admin-nav {
@@ -33,12 +38,15 @@ body {
 }
 
 .admin-nav a {
-  padding: var(--shu-space-10) var(--shu-space-12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--shu-space-8) var(--shu-space-12);
   border-radius: var(--shu-radius-md);
   color: var(--shu-color-label-neutral);
-  font-size: var(--shu-typo-t6-size);
+  font-size: var(--shu-typo-t5-size);
   font-weight: var(--shu-font-weight-medium);
-  line-height: var(--shu-typo-t6-line-height);
+  line-height: var(--shu-typo-t5-line-height);
   text-decoration: none;
 }
 
@@ -46,102 +54,197 @@ body {
   background: var(--shu-color-fill-alternative);
 }
 
-.admin-nav a:focus-visible {
-  outline: 2px solid var(--shu-color-focus-ring);
-  outline-offset: 2px;
-}
-
 .admin-nav a[aria-current="page"] {
-  background: var(--shu-color-primary-subtle);
-  color: var(--shu-color-primary-normal);
+  background: var(--shu-color-fill-normal);
+  color: var(--shu-color-label-strong);
   font-weight: var(--shu-font-weight-semibold);
 }
+
+.admin-nav-count {
+  color: var(--shu-color-primary-normal);
+  font-size: var(--shu-typo-t6-size);
+  font-weight: var(--shu-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-side-foot {
+  display: grid;
+  gap: var(--shu-space-12);
+  margin-top: auto;
+}
+
+.admin-side-foot a {
+  padding: 0 var(--shu-space-4);
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+}
+
+/* Page */
 
 .admin-main {
   min-width: 0;
 }
 
-.admin-header {
+.admin-page {
+  display: grid;
+  gap: var(--shu-space-40);
+  max-width: 1040px;
+  padding: var(--shu-space-40) var(--shu-space-40) var(--shu-space-64);
+}
+
+.admin-page h1,
+.admin-page h2,
+.admin-page p,
+.admin-page dl,
+.admin-page dd,
+.admin-page ol,
+.admin-page ul {
+  margin: 0;
+  padding: 0;
+}
+
+.admin-page a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.admin-page a:focus-visible,
+.admin-side a:focus-visible {
+  outline: 2px solid var(--shu-color-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--shu-radius-xs);
+}
+
+.admin-head {
+  display: grid;
+  gap: var(--shu-space-12);
+}
+
+.admin-head-row {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--shu-space-16);
-  padding: var(--shu-space-20) var(--shu-space-32) 0;
 }
 
-.admin-header h1 {
-  margin: 0;
+.admin-head-text {
+  display: grid;
+  gap: var(--shu-space-6);
 }
 
-.admin-header-actions,
-.admin-toolbar-end {
+.admin-page a.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--shu-space-2);
+  justify-self: start;
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+  text-decoration: none;
+}
+
+.admin-page a.admin-back:hover {
+  color: var(--shu-color-label-normal);
+}
+
+.admin-actions {
   display: flex;
   align-items: center;
   gap: var(--shu-space-8);
 }
 
-.admin-content {
+.admin-section {
   display: grid;
   gap: var(--shu-space-16);
-  max-width: 1120px;
-  padding: var(--shu-space-20) var(--shu-space-32) var(--shu-space-48);
-}
-
-.admin-card {
-  display: grid;
-  gap: var(--shu-space-12);
   min-width: 0;
-  padding: var(--shu-space-20);
-  background: var(--shu-color-background-normal);
-  border-radius: var(--shu-radius-xl);
 }
 
-.admin-card h2,
-.admin-card p {
-  margin: 0;
+.admin-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--shu-space-16);
 }
 
-/* Inside a card the card's own padding already insets the header. */
-.admin-card .admin-section {
-  padding: 0;
+.admin-section-head > div {
+  display: grid;
+  gap: var(--shu-space-4);
 }
 
-/* Cells stay on one line; on a narrow screen the table scrolls sideways instead of squeezing. */
-.admin-card th,
-.admin-card td {
+/* Tables: one line per cell; a narrow screen scrolls the table sideways instead of squeezing it. */
+
+.admin-page th,
+.admin-page td {
   white-space: nowrap;
 }
 
-.admin-stats {
+.admin-row {
+  cursor: pointer;
+}
+
+.admin-row:hover > * {
+  background: var(--shu-color-fill-alternative);
+}
+
+.admin-row th a {
+  text-decoration: none;
+}
+
+.admin-row:hover th a {
+  text-decoration: underline;
+}
+
+.admin-page .admin-check.admin-check {
+  width: var(--shu-space-20);
+  padding-inline-end: 0;
+}
+
+/* The list of things that need attention before the routine work. */
+
+.admin-notes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--shu-space-16);
+  list-style: none;
+  border-top: 1px solid var(--shu-color-line-normal);
 }
 
-.admin-stats .admin-card {
-  justify-items: start;
-  gap: var(--shu-space-6);
-}
-
-.admin-bars {
+.admin-notes a {
   display: grid;
-  gap: var(--shu-space-10);
+  gap: var(--shu-space-2);
+  padding: var(--shu-space-12) var(--shu-space-4);
+  border-bottom: 1px solid var(--shu-color-line-alternative);
+  text-decoration: none;
 }
 
-.admin-bar-row {
-  display: grid;
-  grid-template-columns: var(--shu-space-20) minmax(0, 1fr) 7.5em;
-  align-items: center;
-  gap: var(--shu-space-12);
+.admin-notes a:hover {
+  background: var(--shu-color-fill-alternative);
 }
 
-.admin-number {
-  text-align: end;
+.admin-page .admin-alert {
+  padding: var(--shu-space-12) var(--shu-space-16);
+  border-radius: var(--shu-radius-md);
+  background: var(--shu-color-status-negative-subtle);
+  color: var(--shu-color-label-normal);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+}
+
+/* Orders */
+
+.admin-tab-count {
+  margin-inline-start: var(--shu-space-6);
+  color: var(--shu-color-label-alternative);
   font-variant-numeric: tabular-nums;
 }
 
-.admin-toolbar,
-.admin-pagination {
+.admin-panel {
+  display: grid;
+  gap: var(--shu-space-16);
+  padding-top: var(--shu-space-20);
+}
+
+.admin-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -149,26 +252,101 @@ body {
   gap: var(--shu-space-12);
 }
 
+.admin-search {
+  flex: 1 1 280px;
+  max-width: 360px;
+}
+
 .admin-empty {
   display: grid;
   gap: var(--shu-space-4);
-  justify-items: center;
-  padding: var(--shu-space-48) var(--shu-space-16);
+  padding: var(--shu-space-48) 0;
+}
+
+/* Order detail: what was bought on the left, who gets it on the right. */
+
+.admin-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--shu-space-48);
+  align-items: start;
+}
+
+.admin-detail-main,
+.admin-detail-side {
+  display: grid;
+  gap: var(--shu-space-40);
+  min-width: 0;
+}
+
+.admin-detail section {
+  display: grid;
+  gap: var(--shu-space-12);
+  min-width: 0;
+}
+
+.admin-sum {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  gap: var(--shu-space-6) var(--shu-space-32);
+  padding: var(--shu-space-4) var(--shu-space-16) 0;
+  color: var(--shu-color-label-neutral);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-sum dd {
+  text-align: end;
+}
+
+.admin-sum .admin-sum-total {
+  padding-top: var(--shu-space-6);
+  color: var(--shu-color-label-strong);
+  font-size: var(--shu-typo-t5-size);
+  font-weight: var(--shu-font-weight-semibold);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.admin-history {
+  display: grid;
+  gap: var(--shu-space-10);
+  list-style: none;
+}
+
+.admin-history li {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: var(--shu-space-12);
+  align-items: baseline;
+}
+
+.admin-history-at {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-facts {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: var(--shu-space-8) var(--shu-space-12);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+}
+
+.admin-facts dt {
+  color: var(--shu-color-label-alternative);
+}
+
+.admin-facts dd {
+  color: var(--shu-color-label-normal);
+  overflow-wrap: anywhere;
 }
 
 .admin-form {
   display: grid;
-  gap: var(--shu-space-16);
-  max-width: 480px;
-}
-
-.admin-settings {
-  gap: var(--shu-space-16);
-}
-
-.admin-settings-actions {
-  display: flex;
-  justify-content: flex-end;
+  gap: var(--shu-space-20);
+  max-width: 400px;
 }
 
 .admin-sr-only {
@@ -180,7 +358,15 @@ body {
   white-space: nowrap;
 }
 
-/* Below the md breakpoint (768px) the sidebar becomes a row of links above the page. */
+/* Below lg the detail columns stack. */
+@media (max-width: 1023px) {
+  .admin-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--shu-space-40);
+  }
+}
+
+/* Below md (768px) the sidebar becomes a row of links above the page. */
 @media (max-width: 767px) {
   .admin {
     grid-template-columns: minmax(0, 1fr);
@@ -188,27 +374,34 @@ body {
 
   .admin-side {
     position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--shu-space-12);
     height: auto;
-    padding: var(--shu-space-12) var(--shu-space-16);
-    border-right: 0;
-    border-bottom: 1px solid var(--shu-color-line-alternative);
+    padding: var(--shu-space-8) var(--shu-space-16);
+    overflow-x: auto;
   }
 
   .admin-brand {
-    padding: 0 0 var(--shu-space-8);
+    padding: 0;
+    white-space: nowrap;
   }
 
   .admin-nav {
     display: flex;
-    overflow-x: auto;
   }
 
   .admin-nav a {
+    gap: var(--shu-space-6);
     white-space: nowrap;
   }
 
-  .admin-header,
-  .admin-content {
-    padding-inline: var(--shu-space-16);
+  .admin-side-foot {
+    display: none;
+  }
+
+  .admin-page {
+    gap: var(--shu-space-32);
+    padding: var(--shu-space-24) var(--shu-space-20) var(--shu-space-48);
   }
 }

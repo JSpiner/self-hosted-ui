@@ -1,87 +1,75 @@
-import { applyTheme, IconButton, SegmentedControl, Text, type Theme, Tooltip } from '@jspiner/self-hosted-ui';
+import { applyTheme, SegmentedControl, Text, type Theme } from '@jspiner/self-hosted-ui';
 import { useEffect, useState } from 'react';
-import { Dashboard } from './pages/Dashboard';
-import { Members } from './pages/Members';
+import { Beans } from './pages/Beans';
+import { OrderDetail } from './pages/OrderDetail';
 import { Orders } from './pages/Orders';
 import { Settings } from './pages/Settings';
-
-const pages = [
-  { id: 'dashboard', label: '대시보드', render: () => <Dashboard /> },
-  { id: 'orders', label: '주문', render: () => <Orders /> },
-  { id: 'members', label: '구성원', render: () => <Members /> },
-  { id: 'settings', label: '설정', render: () => <Settings /> },
-] as const;
-
-type PageId = (typeof pages)[number]['id'];
-
-// The page lives in the URL hash, so a reload or a shared link opens the same page on any static host.
-const readHash = (): PageId => pages.find((page) => `#/${page.id}` === window.location.hash)?.id ?? 'dashboard';
+import { Today } from './pages/Today';
+import { type PageId, useRoute } from './route';
+import { useStore } from './store';
 
 const themes = [
-  { value: 'system', label: '시스템' },
-  { value: 'light', label: '라이트' },
-  { value: 'dark', label: '다크' },
+  { value: 'system', label: '자동' },
+  { value: 'light', label: '밝게' },
+  { value: 'dark', label: '어둡게' },
 ] as const;
 
 export function App() {
-  const [pageId, setPageId] = useState<PageId>(readHash);
+  const route = useRoute();
+  const { orders } = useStore();
   const [theme, setTheme] = useState<Theme>('system');
-
-  useEffect(() => {
-    const onHashChange = () => setPageId(readHash());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
 
   useEffect(() => applyTheme(theme), [theme]);
 
-  const page = pages.find((item) => item.id === pageId) ?? pages[0];
+  const newOrders = orders.filter((order) => order.status === 'paid').length;
+
+  const nav: { id: PageId; label: string; count?: number }[] = [
+    { id: 'today', label: '오늘' },
+    { id: 'orders', label: '주문', count: newOrders },
+    { id: 'beans', label: '원두' },
+    { id: 'settings', label: '설정' },
+  ];
 
   return (
     <div className="admin">
       <aside className="admin-side">
         <Text as="div" level="t5" weight="bold" color="strong" className="admin-brand">
-          샘플 어드민
+          밤골 로스터리
         </Text>
         <nav aria-label="주 메뉴" className="admin-nav">
-          {pages.map((item) => (
-            <a key={item.id} href={`#/${item.id}`} aria-current={item.id === pageId ? 'page' : undefined}>
+          {nav.map((item) => (
+            <a key={item.id} href={`#/${item.id}`} aria-current={item.id === route.page ? 'page' : undefined}>
               {item.label}
+              {item.count ? (
+                <span className="admin-nav-count">
+                  {item.count}
+                  <span className="admin-sr-only">건의 새 주문</span>
+                </span>
+              ) : null}
             </a>
           ))}
         </nav>
+        <div className="admin-side-foot">
+          <SegmentedControl
+            aria-label="화면 밝기"
+            size="sm"
+            fullWidth
+            items={themes}
+            value={theme}
+            onValueChange={setTheme}
+          />
+          <a href="https://github.com/JSpiner/self-hosted-ui/tree/main/apps/admin" target="_blank" rel="noreferrer">
+            이 화면의 소스 보기
+          </a>
+        </div>
       </aside>
-      <div className="admin-main">
-        <header className="admin-header">
-          <Text as="h1" level="t2" weight="bold" color="strong">
-            {page.label}
-          </Text>
-          <div className="admin-header-actions">
-            <SegmentedControl aria-label="테마" size="sm" items={themes} value={theme} onValueChange={setTheme} />
-            <Tooltip content="소스 보기">
-              <IconButton
-                aria-label="소스 보기"
-                onClick={() =>
-                  window.open('https://github.com/JSpiner/self-hosted-ui/tree/main/apps/admin', '_blank', 'noopener')
-                }
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </IconButton>
-            </Tooltip>
-          </div>
-        </header>
-        <main className="admin-content">{page.render()}</main>
-      </div>
+      <main className="admin-main">
+        {route.page === 'today' && <Today />}
+        {route.page === 'orders' &&
+          (route.id ? <OrderDetail key={route.id} id={route.id} /> : <Orders tab={route.tab} />)}
+        {route.page === 'beans' && <Beans />}
+        {route.page === 'settings' && <Settings />}
+      </main>
     </div>
   );
 }
