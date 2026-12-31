@@ -3,7 +3,7 @@
 A React design system for building several projects with one consistent look: design tokens, light and dark themes, and components.
 
 - Package: `@jspiner/self-hosted-ui`, released to [self-hosted-ui-dist](https://github.com/JSpiner/self-hosted-ui-dist)
-- Docs: Storybook in `apps/docs`
+- Docs: https://jspiner.github.io/self-hosted-ui/ (Storybook, source in `apps/docs`, deployed by the Docs workflow on every push to `main`)
 
 ## Use it in a project
 
