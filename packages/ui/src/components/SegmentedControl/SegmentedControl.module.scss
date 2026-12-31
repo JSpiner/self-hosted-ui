@@ -1,0 +1,68 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  display: inline-flex;
+  box-sizing: border-box;
+  padding: 0.1875rem;
+  border-radius: var(--shu-radius-lg);
+  background: var(--shu-color-fill-normal);
+  font-family: var(--shu-font-family);
+}
+
+.fullWidth {
+  display: flex;
+
+  .segment {
+    flex: 1;
+  }
+}
+
+.segment {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--shu-radius-lg) - 0.1875rem);
+  color: var(--shu-color-label-alternative);
+  font-weight: var(--shu-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--shu-duration-feedback) var(--shu-easing-standard),
+    color var(--shu-duration-feedback) var(--shu-easing-standard),
+    box-shadow var(--shu-duration-feedback) var(--shu-easing-standard);
+  -webkit-tap-highlight-color: transparent;
+
+  &:has(.input:checked) {
+    background: var(--shu-color-background-floating);
+    box-shadow: var(--shu-shadow-sm);
+    color: var(--shu-color-label-strong);
+    font-weight: var(--shu-font-weight-semibold);
+  }
+
+  &:has(.input:focus-visible) {
+    @include focus-ring;
+  }
+
+  &:has(.input:disabled) {
+    color: var(--shu-color-label-disable);
+    cursor: not-allowed;
+  }
+}
+
+.input {
+  @include native-control-overlay;
+}
+
+.sm .segment {
+  min-height: 1.75rem;
+  padding: 0 var(--shu-space-12);
+
+  @include typo(t7);
+}
+
+.md .segment {
+  min-height: 2.25rem;
+  padding: 0 var(--shu-space-16);
+
+  @include typo(t6);
+}

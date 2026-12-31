@@ -1,0 +1,37 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/overlay" as *;
+
+.positioner {
+  @include positioner;
+}
+
+.popup {
+  @include floating-surface;
+
+  min-width: max(10rem, var(--anchor-width));
+  max-height: var(--available-height);
+  padding: var(--shu-space-6);
+  overflow-y: auto;
+}
+
+.item {
+  @include list-item;
+}
+
+.danger {
+  color: var(--shu-color-status-negative);
+}
+
+.groupLabel {
+  padding: var(--shu-space-8) var(--shu-space-12) var(--shu-space-4);
+  color: var(--shu-color-label-assistive);
+  font-weight: var(--shu-font-weight-medium);
+
+  @include typo(st12);
+}
+
+.separator {
+  height: var(--shu-border-width);
+  margin: var(--shu-space-6) calc(var(--shu-space-6) * -1);
+  background: var(--shu-color-line-alternative);
+}

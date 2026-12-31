@@ -1,0 +1,60 @@
+@use "../../styles/mixins" as *;
+
+.button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--shu-radius-full);
+  background: transparent;
+  color: var(--shu-color-label-neutral);
+  font-size: var(--_icon);
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  @include state-layer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  // Icons size with the button unless they set their own size.
+  & > svg:not([width]) {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+.fill {
+  background: var(--shu-color-fill-normal);
+}
+
+.border {
+  border: var(--shu-border-width) solid var(--shu-color-line-normal);
+}
+
+.sm {
+  --_size: 2rem;
+  --_icon: 1rem;
+}
+
+.md {
+  --_size: 2.5rem;
+  --_icon: 1.25rem;
+}
+
+.lg {
+  --_size: 3rem;
+  --_icon: 1.5rem;
+}

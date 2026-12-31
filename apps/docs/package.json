@@ -1,0 +1,26 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jspiner/self-hosted-ui": "*"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^11.1.2",
+    "vite": "^8.4.6"
+  }
+}

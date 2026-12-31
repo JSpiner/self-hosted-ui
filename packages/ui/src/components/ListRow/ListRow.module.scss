@@ -1,0 +1,77 @@
+@use "../../styles/mixins" as *;
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-12);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.5rem;
+  margin: 0;
+  padding: var(--shu-space-12) var(--shu-space-20);
+  border: 0;
+  background: transparent;
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  text-align: start;
+  text-decoration: none;
+}
+
+.interactive {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  @include state-layer;
+
+  &:focus-visible {
+    @include focus-ring;
+
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.leading,
+.trailing {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.trailing {
+  gap: var(--shu-space-4);
+  color: var(--shu-color-label-alternative);
+
+  @include typo(t6);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.title {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+
+  @include typo(t5);
+}
+
+.description {
+  color: var(--shu-color-label-alternative);
+
+  @include typo(t7);
+}
+
+.chevron {
+  display: inline-flex;
+  color: var(--shu-color-label-assistive);
+  font-size: 1.25rem;
+}

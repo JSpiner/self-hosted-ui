@@ -1,0 +1,42 @@
+@use "../../styles/mixins" as *;
+
+.skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: var(--_width, 100%);
+  height: var(--_height, 1em);
+  border-radius: var(--_radius, var(--shu-radius-sm));
+  background: var(--shu-color-fill-normal);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--shu-color-fill-strong), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  @include reduced-motion {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+.text {
+  // Matches the height of the glyphs, not the full line box, so stacked lines keep a gap.
+  height: 0.8em;
+  margin-block: 0.35em;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}

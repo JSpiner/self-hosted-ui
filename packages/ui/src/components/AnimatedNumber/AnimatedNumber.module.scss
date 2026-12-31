@@ -1,0 +1,33 @@
+@use "../../styles/mixins" as *;
+
+.number {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.digit {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+}
+
+// A column of 0–9; shifting it up by `--_digit` lines shows that digit.
+.column {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--_digit) * -1lh));
+  transition: transform var(--shu-spring-smooth-duration) var(--shu-spring-smooth);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.cell {
+  height: 1lh;
+}
+
+.label {
+  @include visually-hidden;
+}

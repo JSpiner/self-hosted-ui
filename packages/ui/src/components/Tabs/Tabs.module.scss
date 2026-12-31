@@ -1,0 +1,72 @@
+@use "../../styles/mixins" as *;
+
+.list {
+  position: relative;
+  display: flex;
+  gap: var(--shu-space-4);
+  border-bottom: var(--shu-border-width) solid var(--shu-color-line-normal);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fullWidth .tab {
+  flex: 1;
+}
+
+.tab {
+  flex: none;
+  margin: 0;
+  padding: var(--shu-space-12) var(--shu-space-12);
+  border: 0;
+  background: transparent;
+  color: var(--shu-color-label-assistive);
+  font-family: var(--shu-font-family);
+  font-weight: var(--shu-font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--shu-duration-feedback) var(--shu-easing-standard);
+  -webkit-tap-highlight-color: transparent;
+
+  @include typo(t5);
+
+  &[data-active] {
+    color: var(--shu-color-label-strong);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+
+    outline-offset: -2px;
+    border-radius: var(--shu-radius-sm);
+  }
+
+  &[data-disabled] {
+    color: var(--shu-color-label-disable);
+    cursor: not-allowed;
+  }
+}
+
+.indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--active-tab-width);
+  height: 2px;
+  background: var(--shu-color-label-strong);
+  transform: translateX(var(--active-tab-left));
+  transition:
+    transform var(--shu-spring-smooth-duration) var(--shu-spring-smooth),
+    width var(--shu-spring-smooth-duration) var(--shu-spring-smooth);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.panel {
+  outline: 0;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

@@ -1,0 +1,88 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--shu-space-10);
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  @include typo(t6);
+
+  &:has(.input:disabled) {
+    color: var(--shu-color-label-disable);
+    cursor: not-allowed;
+  }
+}
+
+.control {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--_width);
+  height: var(--_height);
+}
+
+.input {
+  @include native-control-overlay;
+}
+
+.track {
+  --_pad: 2px;
+  --_thumb: calc(var(--_height) - var(--_pad) * 2);
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--_pad);
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-fill-strong);
+  pointer-events: none;
+  transition: background-color var(--shu-duration-feedback) var(--shu-easing-standard);
+
+  &::after {
+    content: "";
+    display: block;
+    width: var(--_thumb);
+    height: var(--_thumb);
+    border-radius: 50%;
+    background: var(--shu-color-static-white);
+    box-shadow: var(--shu-shadow-sm);
+    transition: transform var(--shu-duration-move) var(--shu-easing-emphasized);
+  }
+}
+
+.input:checked + .track {
+  background: var(--shu-color-primary-normal);
+
+  &::after {
+    transform: translateX(calc(var(--_width) - var(--_height)));
+  }
+}
+
+.input:focus-visible + .track {
+  @include focus-ring;
+}
+
+.input:disabled + .track {
+  opacity: 0.4;
+}
+
+.sm {
+  --_width: 2.5rem;
+  --_height: 1.5rem;
+}
+
+.md {
+  --_width: 3.125rem;
+  --_height: 1.875rem;
+}
+
+@include reduced-motion {
+  .track::after {
+    transition: none;
+  }
+}

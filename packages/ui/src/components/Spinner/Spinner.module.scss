@@ -1,0 +1,23 @@
+@use "../../styles/mixins" as *;
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  border: max(2px, calc(var(--_size) / 10)) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.label {
+  @include visually-hidden;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,89 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--shu-space-8);
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  @include typo(t6);
+
+  &:has(.input:disabled) {
+    color: var(--shu-color-label-disable);
+    cursor: not-allowed;
+  }
+}
+
+.control {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  // Centres the box on the first line of the label.
+  margin-block: calc((var(--shu-typo-t6-line-height) - var(--_size)) / 2);
+}
+
+.input {
+  @include native-control-overlay;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--shu-color-line-strong);
+  border-radius: var(--shu-radius-sm);
+  color: var(--shu-color-static-white);
+  pointer-events: none;
+  transition:
+    background-color var(--shu-duration-feedback) var(--shu-easing-standard),
+    border-color var(--shu-duration-feedback) var(--shu-easing-standard);
+
+  svg {
+    width: 70%;
+    height: 70%;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity var(--shu-duration-feedback) var(--shu-easing-standard),
+      transform var(--shu-duration-feedback) var(--shu-easing-emphasized);
+  }
+}
+
+.input:checked + .box,
+.input:indeterminate + .box {
+  border-color: var(--shu-color-primary-normal);
+  background: var(--shu-color-primary-normal);
+
+  svg {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.input[aria-invalid="true"]:not(:checked, :indeterminate) + .box {
+  border-color: var(--shu-color-status-negative);
+}
+
+.input:focus-visible + .box {
+  @include focus-ring;
+}
+
+.input:disabled + .box {
+  opacity: 0.4;
+}
+
+.sm {
+  --_size: 1.25rem;
+}
+
+.md {
+  --_size: 1.5rem;
+}

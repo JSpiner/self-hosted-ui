@@ -1,0 +1,23 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/overlay" as *;
+
+.positioner {
+  @include positioner;
+}
+
+.popup {
+  @include floating-surface;
+
+  max-width: min(calc(100vw - 2rem), 22rem);
+  padding: var(--shu-space-16);
+
+  @include typo(t6);
+}
+
+.title {
+  margin: 0 0 var(--shu-space-4);
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-semibold);
+
+  @include typo(t5);
+}

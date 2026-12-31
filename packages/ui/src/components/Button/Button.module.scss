@@ -1,0 +1,178 @@
+.button {
+  --_bg: var(--shu-color-primary-normal);
+  --_fg: var(--shu-color-primary-label);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--shu-space-6);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--shu-radius-lg);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--shu-font-family);
+  font-weight: var(--shu-font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--shu-duration-feedback) var(--shu-easing-emphasized);
+
+  // Hover and press are a tint of the label colour laid over the background,
+  // so every variant gets the same feedback without its own hover colour.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--shu-duration-feedback) var(--shu-easing-standard);
+  }
+
+  &:focus-visible {
+    outline: var(--shu-focus-ring-width) solid var(--shu-color-focus-ring);
+    outline-offset: var(--shu-focus-ring-offset);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  &:disabled:not([data-loading]) {
+    opacity: 0.4;
+  }
+
+  &:not(:disabled, [aria-disabled="true"]) {
+    @media (hover: hover) {
+      &:hover::after {
+        opacity: 0.08;
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
+
+      &::after {
+        opacity: 0.16;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+// Sizes
+.sm {
+  height: 2rem;
+  padding: 0 var(--shu-space-12);
+  border-radius: var(--shu-radius-md);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+}
+
+.md {
+  height: 2.5rem;
+  padding: 0 var(--shu-space-16);
+  border-radius: var(--shu-radius-md);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+}
+
+.lg {
+  height: 3rem;
+  padding: 0 var(--shu-space-20);
+  font-size: var(--shu-typo-t5-size);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.xl {
+  height: 3.5rem;
+  padding: 0 var(--shu-space-24);
+  border-radius: var(--shu-radius-xl);
+  font-size: var(--shu-typo-t5-size);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+// Variant × colour
+.fill.primary {
+  --_bg: var(--shu-color-primary-normal);
+  --_fg: var(--shu-color-primary-label);
+}
+
+.fill.neutral {
+  --_bg: var(--shu-color-inverse-background);
+  --_fg: var(--shu-color-inverse-label);
+}
+
+.fill.danger {
+  --_bg: var(--shu-color-status-negative);
+  --_fg: var(--shu-color-static-white);
+}
+
+.weak.primary {
+  --_bg: var(--shu-color-primary-subtle);
+  --_fg: var(--shu-color-primary-subtle-label);
+}
+
+.weak.neutral {
+  --_bg: var(--shu-color-fill-normal);
+  --_fg: var(--shu-color-label-neutral);
+}
+
+.weak.danger {
+  --_bg: var(--shu-color-status-negative-subtle);
+  --_fg: var(--shu-color-status-negative-subtle-label);
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+// A loading button keeps its content in the layout so its width does not jump.
+.button[data-loading] .label,
+.button[data-loading] .icon {
+  visibility: hidden;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  width: 1.25em;
+  height: 1.25em;
+  margin: auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

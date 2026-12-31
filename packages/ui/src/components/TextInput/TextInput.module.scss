@@ -1,0 +1,46 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/control" as *;
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
+
+  @include control-frame;
+}
+
+.line {
+  @include control-frame-line;
+}
+
+.md {
+  height: 2.75rem;
+  padding: 0 var(--shu-space-12);
+
+  @include typo(t6);
+}
+
+.lg {
+  height: 3.25rem;
+  padding: 0 var(--shu-space-16);
+
+  @include typo(t5);
+}
+
+.line.md,
+.line.lg {
+  padding-inline: 0;
+}
+
+.input {
+  @include control-native;
+
+  height: 100%;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--shu-color-label-alternative);
+}

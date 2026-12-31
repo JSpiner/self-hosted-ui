@@ -1,0 +1,58 @@
+@use "../../styles/mixins" as *;
+
+.scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  font-variant-numeric: tabular-nums;
+
+  @include typo(t6);
+
+  th,
+  td {
+    padding: var(--shu-space-12) var(--shu-space-16);
+    border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  thead th {
+    border-bottom-color: var(--shu-color-line-normal);
+    background: var(--shu-color-background-alternative);
+    color: var(--shu-color-label-alternative);
+    font-weight: var(--shu-font-weight-medium);
+    white-space: nowrap;
+
+    @include typo(t7);
+  }
+
+  tbody th {
+    color: var(--shu-color-label-strong);
+    font-weight: var(--shu-font-weight-medium);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  [data-align="end"] {
+    text-align: end;
+  }
+
+  [data-align="center"] {
+    text-align: center;
+  }
+}
+
+.compact {
+  th,
+  td {
+    padding: var(--shu-space-8) var(--shu-space-12);
+  }
+}

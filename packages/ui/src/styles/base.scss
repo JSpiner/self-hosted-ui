@@ -1,0 +1,11 @@
+// Page defaults. Wrapped in :where() so they carry no specificity and any app style wins.
+:where(body) {
+  margin: 0;
+  background: var(--shu-color-background-normal);
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  font-size: var(--shu-typo-t5-size);
+  line-height: var(--shu-typo-t5-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

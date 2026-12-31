@@ -1,0 +1,37 @@
+.cta {
+  display: flex;
+  gap: var(--shu-space-8);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--shu-space-12) var(--shu-space-20) calc(var(--shu-space-16) + env(safe-area-inset-bottom, 0px));
+  background: var(--shu-color-background-normal);
+
+  & > * {
+    flex: 1;
+  }
+}
+
+.fixed {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--shu-z-raised);
+
+  // Content scrolling underneath fades out instead of being cut by a hard edge.
+  &::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: var(--shu-space-24);
+    background: linear-gradient(to top, var(--shu-color-background-normal), transparent);
+    pointer-events: none;
+  }
+}
+
+.spacer {
+  // The height of a fixed bar with one xl button, so page content can scroll clear of it.
+  height: calc(3.5rem + var(--shu-space-12) + var(--shu-space-16) + env(safe-area-inset-bottom, 0px));
+}

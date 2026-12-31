@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@jspiner/self-hosted-ui": ["../../packages/ui/src/index.ts"],
+      "@jspiner/self-hosted-ui/tokens": ["../../packages/ui/src/tokens/index.ts"]
+    }
+  },
+  "include": ["stories", ".storybook"]
+}

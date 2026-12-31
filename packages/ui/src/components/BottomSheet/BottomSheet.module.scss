@@ -1,0 +1,113 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/overlay" as *;
+
+.backdrop {
+  @include backdrop;
+
+  // Fades as the sheet is dragged away.
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+
+  &[data-swiping] {
+    transition-duration: 0s;
+  }
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--shu-z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100%, 32rem);
+  max-height: calc(100dvh - 3rem);
+  // Extends below the screen so a springy overshoot never shows a gap.
+  margin-bottom: -3rem;
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--shu-radius-2xl) var(--shu-radius-2xl) 0 0;
+  outline: 0;
+  background: var(--shu-color-background-elevated);
+  box-shadow: var(--shu-shadow-xl);
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  pointer-events: auto;
+  touch-action: none;
+  transform: translateY(var(--drawer-swipe-movement-y, 0));
+  transition: transform var(--shu-duration-sheet) var(--shu-easing-emphasized);
+
+  &[data-swiping] {
+    transition-duration: 0s;
+    user-select: none;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    transform: translateY(100%);
+  }
+
+  &[data-ending-style] {
+    transition-duration: var(--shu-duration-sheet-exit);
+  }
+}
+
+.handle {
+  flex: none;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin: var(--shu-space-10) auto var(--shu-space-6);
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-line-strong);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header {
+  padding: var(--shu-space-12) var(--shu-space-24) 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-bold);
+
+  @include typo(t4);
+}
+
+.description {
+  margin: var(--shu-space-6) 0 0;
+  color: var(--shu-color-label-alternative);
+
+  @include typo(t6);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--shu-space-16) var(--shu-space-24);
+  overflow-y: auto;
+  touch-action: pan-y;
+
+  @include typo(t6);
+}
+
+.footer {
+  display: flex;
+  gap: var(--shu-space-8);
+  padding: var(--shu-space-8) var(--shu-space-20) var(--shu-space-16);
+
+  & > * {
+    flex: 1;
+  }
+}

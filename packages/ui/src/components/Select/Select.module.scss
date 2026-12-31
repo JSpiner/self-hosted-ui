@@ -1,0 +1,92 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/overlay" as *;
+@use "../../styles/control" as *;
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-8);
+  margin: 0;
+  text-align: start;
+  cursor: pointer;
+
+  @include control-frame;
+
+  &:focus-visible,
+  &[data-popup-open] {
+    border-color: var(--shu-color-primary-normal);
+    background: var(--shu-color-background-normal);
+    box-shadow: 0 0 0 1px var(--shu-color-primary-normal);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.md {
+  height: 2.75rem;
+  padding: 0 var(--shu-space-12);
+
+  @include typo(t6);
+}
+
+.lg {
+  height: 3.25rem;
+  padding: 0 var(--shu-space-16);
+
+  @include typo(t5);
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &[data-placeholder] {
+    color: var(--shu-color-label-assistive);
+  }
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--shu-color-label-alternative);
+  font-size: 1.25rem;
+  transition: transform var(--shu-duration-disclosure) var(--shu-easing-standard);
+}
+
+.trigger[data-popup-open] .icon {
+  transform: rotate(180deg);
+}
+
+.positioner {
+  @include positioner;
+}
+
+.popup {
+  @include floating-surface;
+
+  min-width: var(--anchor-width);
+  max-height: min(var(--available-height), 20rem);
+  padding: var(--shu-space-6);
+  overflow-y: auto;
+}
+
+.item {
+  @include list-item;
+
+  justify-content: space-between;
+
+  &[data-selected] {
+    color: var(--shu-color-primary-normal);
+    font-weight: var(--shu-font-weight-semibold);
+  }
+}
+
+.indicator {
+  display: inline-flex;
+  font-size: 1.125rem;
+}

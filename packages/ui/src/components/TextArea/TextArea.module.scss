@@ -1,0 +1,23 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/control" as *;
+
+.control {
+  display: flex;
+  padding: var(--shu-space-12) var(--shu-space-16);
+
+  @include control-frame;
+  @include typo(t5);
+}
+
+.textarea {
+  @include control-native;
+
+  display: block;
+  resize: vertical;
+}
+
+.autoGrow {
+  // Grows with its content where the browser supports it; otherwise stays at `rows`.
+  field-sizing: content;
+  resize: none;
+}

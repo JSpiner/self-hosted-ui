@@ -1,0 +1,80 @@
+@use "./mixins" as *;
+
+// The shared frame of text-entry controls.
+@mixin control-frame {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: var(--shu-border-width) solid transparent;
+  border-radius: var(--shu-radius-lg);
+  background: var(--shu-color-fill-normal);
+  color: var(--shu-color-label-strong);
+  font-family: var(--shu-font-family);
+  transition:
+    border-color var(--shu-duration-feedback) var(--shu-easing-standard),
+    background-color var(--shu-duration-feedback) var(--shu-easing-standard),
+    box-shadow var(--shu-duration-feedback) var(--shu-easing-standard);
+
+  &:focus-within {
+    border-color: var(--shu-color-primary-normal);
+    background: var(--shu-color-background-normal);
+    box-shadow: 0 0 0 1px var(--shu-color-primary-normal);
+  }
+
+  &[data-invalid] {
+    border-color: var(--shu-color-status-negative);
+
+    &:focus-within {
+      box-shadow: 0 0 0 1px var(--shu-color-status-negative);
+    }
+  }
+
+  &[data-disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+// The underline alternative to the filled frame.
+@mixin control-frame-line {
+  border-color: transparent;
+  border-bottom-color: var(--shu-color-line-strong);
+  border-radius: 0;
+  background: transparent;
+
+  &:focus-within {
+    border-bottom-color: var(--shu-color-primary-normal);
+    background: transparent;
+    box-shadow: 0 1px 0 0 var(--shu-color-primary-normal);
+  }
+
+  &[data-invalid] {
+    border-color: transparent;
+    border-bottom-color: var(--shu-color-status-negative);
+
+    &:focus-within {
+      box-shadow: 0 1px 0 0 var(--shu-color-status-negative);
+    }
+  }
+}
+
+@mixin control-native {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--shu-color-label-assistive);
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}

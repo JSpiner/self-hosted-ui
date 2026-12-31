@@ -1,0 +1,29 @@
+@use "../../styles/mixins" as *;
+
+// Animating grid rows from 0fr to 1fr animates to the content's natural height
+// without measuring it.
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--shu-spring-smooth-duration) var(--shu-spring-smooth);
+
+  &[data-open] {
+    grid-template-rows: 1fr;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s var(--shu-spring-smooth-duration);
+
+  .collapse[data-open] > & {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}

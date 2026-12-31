@@ -1,0 +1,33 @@
+@use "../../styles/mixins" as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--shu-space-4);
+  box-sizing: border-box;
+  border-radius: var(--shu-radius-sm);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--shu-font-family);
+  font-weight: var(--shu-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.sm {
+  padding: 0.125rem var(--shu-space-6);
+  border-radius: var(--shu-radius-xs);
+
+  @include typo(st13);
+}
+
+.md {
+  padding: 0.1875rem var(--shu-space-8);
+
+  @include typo(st12);
+}
+
+.lg {
+  padding: var(--shu-space-4) var(--shu-space-10);
+
+  @include typo(st11);
+}

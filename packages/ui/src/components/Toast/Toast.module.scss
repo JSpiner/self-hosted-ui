@@ -1,0 +1,85 @@
+@use "../../styles/mixins" as *;
+
+.viewport {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--shu-space-24) + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: var(--shu-z-toast);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--shu-space-8);
+  padding: 0 var(--shu-space-16);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-10);
+  box-sizing: border-box;
+  max-width: min(100%, 26rem);
+  padding: var(--shu-space-12) var(--shu-space-16);
+  border-radius: var(--shu-radius-xl);
+  background: var(--shu-color-inverse-background);
+  box-shadow: var(--shu-shadow-lg);
+  color: var(--shu-color-inverse-label);
+  font-family: var(--shu-font-family);
+  pointer-events: auto;
+  transform: translateY(var(--toast-swipe-movement-y, 0));
+  transition:
+    opacity var(--shu-duration-surface) var(--shu-easing-standard),
+    transform var(--shu-duration-surface) var(--shu-easing-emphasized);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96);
+  }
+
+  &[data-limited] {
+    display: none;
+  }
+
+  @include reduced-motion {
+    transition-property: opacity;
+  }
+}
+
+.icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  color: var(--shu-color-static-white);
+  font-size: 0.875rem;
+}
+
+.toast[data-type="success"] .icon {
+  background: var(--shu-color-status-positive);
+}
+
+.toast[data-type="error"] .icon {
+  background: var(--shu-color-status-negative);
+}
+
+.text {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-weight: var(--shu-font-weight-semibold);
+
+  @include typo(t6);
+}
+
+.description {
+  margin: 0;
+  opacity: 0.72;
+
+  @include typo(t7);
+}

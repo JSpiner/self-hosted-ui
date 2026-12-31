@@ -1,0 +1,58 @@
+@use "../../styles/mixins" as *;
+
+.root {
+  width: 100%;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 1.75rem;
+  // Keeps the thumb inside the control at both ends.
+  padding: 0 0.875rem;
+  cursor: pointer;
+  touch-action: none;
+
+  &[data-disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 0.375rem;
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-fill-strong);
+}
+
+.indicator {
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-primary-normal);
+}
+
+.thumb {
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: var(--shu-border-width) solid var(--shu-color-line-normal);
+  border-radius: 50%;
+  background: var(--shu-color-static-white);
+  box-shadow: var(--shu-shadow-md);
+  transition: scale var(--shu-spring-snappy-duration) var(--shu-spring-snappy);
+
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+
+  &[data-dragging] {
+    scale: 1.12;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}

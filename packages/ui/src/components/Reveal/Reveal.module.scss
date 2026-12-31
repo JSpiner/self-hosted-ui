@@ -1,0 +1,21 @@
+@use "../../styles/mixins" as *;
+
+.reveal {
+  transition:
+    opacity var(--shu-spring-smooth-duration) var(--shu-easing-standard) var(--_delay, 0s),
+    transform var(--shu-spring-smooth-duration) var(--shu-spring-smooth) var(--_delay, 0s);
+
+  &[data-hidden] {
+    opacity: 0;
+    transform: translateY(var(--_distance, 1rem));
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &[data-hidden] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

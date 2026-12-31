@@ -1,0 +1,63 @@
+@use "../../styles/mixins" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--shu-space-4);
+  margin: 0;
+  padding: var(--shu-space-4) var(--shu-space-6);
+  border: 0;
+  border-radius: var(--shu-radius-sm);
+  background: transparent;
+  color: var(--_fg);
+  font-family: var(--shu-font-family);
+  font-weight: var(--shu-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  @include state-layer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.underline {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sm {
+  @include typo(t7);
+}
+
+.md {
+  @include typo(t6);
+}
+
+.lg {
+  @include typo(t5);
+}
+
+.primary {
+  --_fg: var(--shu-color-primary-normal);
+}
+
+.neutral {
+  --_fg: var(--shu-color-label-alternative);
+}
+
+.danger {
+  --_fg: var(--shu-color-status-negative);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}

@@ -1,0 +1,33 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--shu-space-12);
+  padding: var(--shu-space-24) var(--shu-space-20) var(--shu-space-8);
+  font-family: var(--shu-font-family);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-bold);
+
+  @include typo(t4);
+}
+
+.description {
+  margin: var(--shu-space-4) 0 0;
+  color: var(--shu-color-label-alternative);
+
+  @include typo(t6);
+}
+
+.action {
+  flex: none;
+}

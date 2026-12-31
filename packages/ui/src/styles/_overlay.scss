@@ -1,0 +1,77 @@
+@use "./mixins" as *;
+
+// The dimmed layer behind modal surfaces.
+@mixin backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--shu-z-modal);
+  background: var(--shu-color-material-dimmer);
+  transition: opacity var(--shu-duration-fade) var(--shu-easing-standard);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+
+// Wrapper that places an anchored popup. The headless layer sets its position.
+@mixin positioner {
+  z-index: var(--shu-z-overlay);
+  outline: 0;
+}
+
+// A small surface anchored to a trigger: menus, popovers, select lists.
+@mixin floating-surface {
+  box-sizing: border-box;
+  border: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  border-radius: var(--shu-radius-lg);
+  outline: 0;
+  background: var(--shu-color-background-floating);
+  box-shadow: var(--shu-shadow-lg);
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--shu-duration-disclosure) var(--shu-easing-standard),
+    transform var(--shu-duration-disclosure) var(--shu-easing-emphasized);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  &[data-ending-style] {
+    transition-duration: var(--shu-duration-disclosure-exit);
+    transition-timing-function: var(--shu-easing-exit);
+  }
+
+  @include reduced-motion {
+    transition-property: opacity;
+  }
+}
+
+// A row inside a menu or select list.
+@mixin list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: var(--shu-space-8) var(--shu-space-12);
+  border-radius: var(--shu-radius-md);
+  outline: 0;
+  color: var(--shu-color-label-normal);
+  cursor: default;
+  user-select: none;
+
+  @include typo(t6);
+
+  &[data-highlighted] {
+    background: var(--shu-color-fill-normal);
+  }
+
+  &[data-disabled] {
+    color: var(--shu-color-label-disable);
+  }
+}

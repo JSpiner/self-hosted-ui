@@ -1,0 +1,42 @@
+@use "../../styles/mixins" as *;
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--shu-space-8);
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  padding: env(safe-area-inset-top, 0px) var(--shu-space-8) 0;
+  background: var(--shu-color-background-normal);
+  color: var(--shu-color-label-strong);
+  font-family: var(--shu-font-family);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--shu-z-raised);
+}
+
+.leading,
+.trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-4);
+  min-width: 0;
+}
+
+.trailing {
+  justify-content: flex-end;
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  font-weight: var(--shu-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include typo(t5);
+}

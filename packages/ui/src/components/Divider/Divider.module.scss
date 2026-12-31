@@ -1,0 +1,25 @@
+.divider {
+  flex: none;
+  margin: 0;
+  border: 0;
+  background: var(--shu-color-line-normal);
+}
+
+.horizontal {
+  width: auto;
+  height: var(--shu-border-width);
+  margin-inline: var(--_inset, 0);
+}
+
+.vertical {
+  align-self: stretch;
+  width: var(--shu-border-width);
+  min-height: 1em;
+  margin-block: var(--_inset, 0);
+}
+
+// A thick band that separates whole sections of a screen.
+.section {
+  height: var(--shu-space-12);
+  background: var(--shu-color-background-alternative);
+}

@@ -1,0 +1,65 @@
+@use "../../styles/mixins" as *;
+@use "../../styles/overlay" as *;
+
+.backdrop {
+  @include backdrop;
+}
+
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--shu-z-modal);
+  box-sizing: border-box;
+  width: min(100vw - 2.5rem, 20rem);
+  padding: var(--shu-space-24) var(--shu-space-20) var(--shu-space-20);
+  border-radius: var(--shu-radius-2xl);
+  outline: 0;
+  background: var(--shu-color-background-elevated);
+  box-shadow: var(--shu-shadow-xl);
+  font-family: var(--shu-font-family);
+  transform: translate(-50%, -50%);
+  transition:
+    opacity var(--shu-duration-surface) var(--shu-easing-standard),
+    transform var(--shu-duration-surface) var(--shu-easing-emphasized);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+
+  &[data-ending-style] {
+    transition-duration: var(--shu-duration-surface-exit);
+  }
+
+  @include reduced-motion {
+    transition-property: opacity;
+  }
+}
+
+.title {
+  margin: 0;
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-bold);
+
+  @include typo(t4);
+}
+
+.description {
+  margin: var(--shu-space-8) 0 0;
+  color: var(--shu-color-label-alternative);
+  white-space: pre-line;
+
+  @include typo(t6);
+}
+
+.actions {
+  display: flex;
+  gap: var(--shu-space-8);
+  margin-top: var(--shu-space-24);
+
+  & > * {
+    flex: 1;
+  }
+}

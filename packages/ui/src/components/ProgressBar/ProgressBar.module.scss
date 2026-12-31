@@ -1,0 +1,57 @@
+@use "../../styles/mixins" as *;
+
+.track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: var(--_height);
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-fill-strong);
+}
+
+.indicator {
+  // The headless layer sizes the bar only when there is a value.
+  height: 100%;
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-primary-normal);
+  transition: width var(--shu-spring-smooth-duration) var(--shu-spring-smooth);
+
+  // No value: a bar sweeping across, meaning "working, duration unknown".
+  &[data-indeterminate] {
+    width: 40%;
+    animation: sweep 1.4s ease-in-out infinite;
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &[data-indeterminate] {
+      width: 100%;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+  }
+}
+
+.sm {
+  --_height: 0.25rem;
+}
+
+.md {
+  --_height: 0.5rem;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
