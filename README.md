@@ -2,14 +2,19 @@
 
 A React design system for building several projects with one consistent look: design tokens, light and dark themes, and components.
 
-- Package: `@jspiner/self-hosted-ui`
+- Package: `@jspiner/self-hosted-ui`, released to [self-hosted-ui-dist](https://github.com/JSpiner/self-hosted-ui-dist)
 - Docs: Storybook in `apps/docs`
 
 ## Use it in a project
 
+The package is not on the npm registry. It is released to a GitHub repository, [self-hosted-ui-dist](https://github.com/JSpiner/self-hosted-ui-dist), and installed from a version tag:
+
 ```sh
-npm install @jspiner/self-hosted-ui
+npm install github:JSpiner/self-hosted-ui-dist#v0.1.0
+# or: bun add github:JSpiner/self-hosted-ui-dist#v0.1.0
 ```
+
+It installs under its own name, `@jspiner/self-hosted-ui`, so imports look the same as for any package. To upgrade, install again with the new tag.
 
 ```tsx
 import '@jspiner/self-hosted-ui/styles.css';
@@ -93,9 +98,9 @@ Releases are automated with [Changesets](https://github.com/changesets/changeset
 
 1. In a pull request that changes the package, run `npm run changeset` and commit the generated file.
 2. After the merge to `main`, the Release workflow opens a "Version Packages" pull request.
-3. Merging that pull request publishes the new version to npm.
+3. Merging that pull request builds the package, pushes it to `self-hosted-ui-dist`, and tags it `vX.Y.Z` there and here.
 
-Publishing uses npm trusted publishing, so the repository stores no npm token. The package on npmjs.com must list this repository and `release.yml` as its trusted publisher.
+The workflow pushes with a deploy key: the public half is a write-access deploy key on `self-hosted-ui-dist`, the private half is the `DIST_DEPLOY_KEY` secret of this repository. `scripts/publish-dist.sh` does the release and skips versions that are already tagged.
 
 ## Colour and structure references
 

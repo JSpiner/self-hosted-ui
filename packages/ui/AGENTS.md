@@ -4,6 +4,12 @@ Rules for coding agents (and people) building screens with this design system. F
 
 ## Setup
 
+Install from the release repository by version tag (the package is not on the npm registry):
+
+```sh
+npm install github:JSpiner/self-hosted-ui-dist#v0.1.0
+```
+
 ```tsx
 import '@jspiner/self-hosted-ui/styles.css'; // once, at the app entry
 import { Button, ToastProvider } from '@jspiner/self-hosted-ui';

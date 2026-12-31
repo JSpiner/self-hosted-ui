@@ -2,14 +2,19 @@
 
 A React design system for building several projects with one consistent look: design tokens, light and dark themes, and components.
 
-- Package: `@jspiner/self-hosted-ui`
+- Package: `@jspiner/self-hosted-ui`, released to [self-hosted-ui-dist](https://github.com/JSpiner/self-hosted-ui-dist)
 - Docs: Storybook in `apps/docs`
 
 ## Use it in a project
 
+The package is not on the npm registry. It is released to a GitHub repository, [self-hosted-ui-dist](https://github.com/JSpiner/self-hosted-ui-dist), and installed from a version tag:
+
 ```sh
-npm install @jspiner/self-hosted-ui
+npm install github:JSpiner/self-hosted-ui-dist#v0.1.0
+# or: bun add github:JSpiner/self-hosted-ui-dist#v0.1.0
 ```
+
+It installs under its own name, `@jspiner/self-hosted-ui`, so imports look the same as for any package. To upgrade, install again with the new tag.
 
 ```tsx
 import '@jspiner/self-hosted-ui/styles.css';

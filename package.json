@@ -20,7 +20,7 @@
     "docs:build": "npm run build -w docs",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "npm run build && changeset publish"
+    "release": "bash scripts/publish-dist.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",

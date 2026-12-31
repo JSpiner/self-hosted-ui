@@ -9,8 +9,6 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
-  # Lets npm verify this workflow as a trusted publisher, so no npm token is stored.
-  id-token: write
 
 jobs:
   release:
@@ -21,14 +19,24 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm test
+      # The built package is pushed to a separate repository that projects install from.
+      # DIST_DEPLOY_KEY is the private half of a deploy key with write access to it.
+      - name: Set up the deploy key for the distribution repository
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DIST_DEPLOY_KEY" > ~/.ssh/dist_deploy_key
+          chmod 600 ~/.ssh/dist_deploy_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+        env:
+          DIST_DEPLOY_KEY: ${{ secrets.DIST_DEPLOY_KEY }}
       # With pending changesets this opens or updates the "Version Packages" pull request.
-      # When that pull request is merged, it builds and publishes to npm.
+      # When that pull request is merged, it builds the package and releases the new version.
       - uses: changesets/action@v1
         with:
           version: npm run version
           publish: npm run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_SSH_COMMAND: ssh -i ~/.ssh/dist_deploy_key -o IdentitiesOnly=yes
