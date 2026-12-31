@@ -94,7 +94,7 @@ export function Today() {
                 <tr>
                   <th>주문 번호</th>
                   <th>받는 분</th>
-                  <th>상품</th>
+                  <th className="admin-wide">상품</th>
                   <th>결제한 날</th>
                   <th>상태</th>
                 </tr>
@@ -108,7 +108,7 @@ export function Today() {
                       </a>
                     </th>
                     <td>{order.name}</td>
-                    <td>{describeItems(order, beans)}</td>
+                    <td className="admin-wide">{describeItems(order, beans)}</td>
                     <td>
                       {isLate(order) ? (
                         <Text level="t6" color="negative">

@@ -23,6 +23,12 @@ bun add github:JSpiner/self-hosted-ui-dist#v0.1.0
 
 앱 진입점에서 스타일을 한 번 불러오고, 토스트를 쓴다면 `ToastProvider`로 감싸요.
 
+글꼴은 Pretendard를 먼저 찾고, 없으면 기기의 기본 글꼴로 보여요. 어느 기기에서나 같은 글꼴로 보이게 하려면 `index.html`에 웹폰트를 넣어요. 패키지가 대신 불러오지는 않아요.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+```
+
 ```tsx
 import '@jspiner/self-hosted-ui/styles.css';
 import { ToastProvider } from '@jspiner/self-hosted-ui';

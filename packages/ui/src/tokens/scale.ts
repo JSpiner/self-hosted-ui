@@ -77,6 +77,8 @@ export const breakpoints = { sm: 480, md: 768, lg: 1280, xl: 1600 } as const;
 
 export const misc = {
   'border-width': '1px',
+  // Letter spacing for titles (18px and up).
+  'tracking-tight': '-0.015em',
   'focus-ring-width': '2px',
   'focus-ring-offset': '2px',
   'touch-target-min': '44px',

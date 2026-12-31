@@ -16,7 +16,9 @@
 
   th,
   td {
-    padding: var(--shu-space-10) var(--shu-space-12);
+    // A minimum content height keeps rows even (40px) whether a cell holds text, a badge or a small control.
+    height: 1.75rem;
+    padding: var(--shu-space-6) var(--shu-space-12);
     border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
     text-align: start;
     vertical-align: middle;
@@ -24,7 +26,7 @@
 
   thead th {
     // No header band: the column names are small grey text above one hairline.
-    padding-block: var(--shu-space-8);
+    height: 1.25rem;
     border-bottom-color: var(--shu-color-line-normal);
     color: var(--shu-color-label-alternative);
     font-weight: var(--shu-font-weight-regular);
@@ -54,6 +56,11 @@
 .compact {
   th,
   td {
-    padding: var(--shu-space-6) var(--shu-space-12);
+    height: 1.5rem;
+    padding: var(--shu-space-4) var(--shu-space-12);
+  }
+
+  thead th {
+    height: 1.25rem;
   }
 }

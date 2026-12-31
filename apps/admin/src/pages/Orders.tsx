@@ -96,6 +96,19 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
               className="admin-search"
               aria-label="주문 찾기"
               type="search"
+              leading={
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  aria-hidden="true"
+                >
+                  <path d="m20 20-4.2-4.2M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" strokeLinecap="round" />
+                </svg>
+              }
               placeholder="주문 번호, 받는 분, 원두, 송장 번호"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -136,7 +149,7 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
                     </th>
                   )}
                   <th>주문 번호</th>
-                  <th>결제 시각</th>
+                  <th className="admin-wide">결제 시각</th>
                   <th>받는 분</th>
                   <th>상품</th>
                   <th data-align="end">결제 금액</th>
@@ -162,7 +175,7 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
                         {order.id}
                       </a>
                     </th>
-                    <td>
+                    <td className="admin-wide">
                       11.{order.day} {order.time}
                     </td>
                     <td>

@@ -1,4 +1,4 @@
-import { Button, Field, Modal, Switch, Table, Text, TextButton, TextInput, useToast } from '@jspiner/self-hosted-ui';
+import { Button, Field, Modal, Switch, Table, Text, TextInput, useToast } from '@jspiner/self-hosted-ui';
 import { type FormEvent, useState } from 'react';
 import { type Bean, greenFor, kg, roastPlan, won } from '../data';
 import { PageHead } from '../parts';
@@ -93,9 +93,9 @@ export function Beans() {
                   )}
                 </td>
                 <td data-align="end">
-                  <TextButton size="sm" onClick={() => setTarget(bean)}>
+                  <Button size="sm" variant="outline" onClick={() => setTarget(bean)}>
                     입고 기록
-                  </TextButton>
+                  </Button>
                 </td>
                 <td data-align="end">
                   <Switch

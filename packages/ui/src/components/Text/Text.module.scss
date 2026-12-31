@@ -5,6 +5,7 @@
   font-size: var(--_size);
   font-weight: var(--_weight);
   line-height: var(--_line-height);
+  letter-spacing: var(--_tracking, normal);
 }
 
 .truncate {

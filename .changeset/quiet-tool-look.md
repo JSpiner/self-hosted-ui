@@ -16,3 +16,4 @@ Added:
 
 - `Button variant="outline"`.
 - `--shu-color-link`.
+- `--shu-tracking-tight`, applied to titles of 18px and up.

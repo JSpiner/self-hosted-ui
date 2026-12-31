@@ -55,6 +55,9 @@ export function App() {
     <div className="admin">
       <aside className="admin-side">
         <Text as="div" level="t6" weight="semibold" color="strong" className="admin-brand">
+          <span className="admin-mark" aria-hidden="true">
+            밤
+          </span>
           밤골 로스터리
         </Text>
         <nav aria-label="주 메뉴" className="admin-nav">

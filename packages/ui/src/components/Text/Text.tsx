@@ -34,6 +34,8 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   ref?: Ref<HTMLElement>;
 }
 
+const tightLevels = new Set<TypographyLevel>(['t1', 'st1', 'st2', 'st3', 't2', 'st4', 'st5', 'st6', 't3', 'st7', 't4']);
+
 export function Text({
   as: Component = 'span',
   level = 't5',
@@ -50,6 +52,8 @@ export function Text({
     '--_line-height': `var(--shu-typo-${level}-line-height)`,
     '--_weight': `var(--shu-font-weight-${weight})`,
     '--_color': colors[color],
+    // Large type is set a little tighter; at body sizes the default spacing reads best.
+    ...(tightLevels.has(level) ? { '--_tracking': 'var(--shu-tracking-tight)' } : null),
     ...(lineClamp ? { '--_lines': lineClamp } : null),
   } as CSSProperties;
 

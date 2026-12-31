@@ -32,7 +32,24 @@ body {
 }
 
 .admin-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
   padding: var(--shu-space-6) var(--shu-space-8) var(--shu-space-16);
+}
+
+/* The shop's mark: its first letter on ink, where a logo would go. */
+.admin-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--shu-space-20);
+  height: var(--shu-space-20);
+  border-radius: var(--shu-radius-xs);
+  background: var(--shu-color-primary-normal);
+  color: var(--shu-color-primary-label);
+  font-size: var(--shu-typo-st11-size);
+  line-height: 1;
 }
 
 .admin-nav {
@@ -54,11 +71,11 @@ body {
 }
 
 .admin-nav a:hover {
-  background: var(--shu-color-fill-normal);
+  background: var(--shu-color-fill-alternative);
 }
 
 .admin-nav a[aria-current="page"] {
-  background: var(--shu-color-fill-strong);
+  background: var(--shu-color-fill-normal);
   color: var(--shu-color-label-strong);
   font-weight: var(--shu-font-weight-medium);
 }
@@ -449,7 +466,7 @@ body {
   }
 
   .admin-brand {
-    padding: 0 var(--shu-space-4);
+    padding: 0 var(--shu-space-4) 0 0;
     white-space: nowrap;
   }
 
@@ -462,7 +479,8 @@ body {
   }
 
   .admin-nav svg,
-  .admin-side-foot {
+  .admin-side-foot,
+  .admin-wide {
     display: none;
   }
 
