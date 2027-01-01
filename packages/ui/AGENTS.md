@@ -7,7 +7,7 @@ Rules for coding agents (and people) building screens with this design system. F
 Install from the release repository by version tag (the package is not on the npm registry):
 
 ```sh
-npm install github:JSpiner/self-hosted-ui-dist#v1.1.0
+npm install github:JSpiner/self-hosted-ui-dist#v1.2.0
 ```
 
 ```tsx
