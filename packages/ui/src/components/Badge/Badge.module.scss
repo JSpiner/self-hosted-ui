@@ -3,9 +3,9 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--shu-space-4);
+  gap: var(--shu-space-6);
   box-sizing: border-box;
-  border-radius: var(--shu-radius-sm);
+  border-radius: var(--shu-radius-full);
   background: var(--_bg);
   color: var(--_fg);
   font-family: var(--shu-font-family);
@@ -13,21 +13,30 @@
   white-space: nowrap;
 }
 
+// A neutral pill whose colour sits in a small dot, so a column of states stays calm.
+.dot::before {
+  content: "";
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--_dot);
+}
+
 .sm {
-  padding: 0.0625rem var(--shu-space-6);
-  border-radius: var(--shu-radius-xs);
+  padding: 0.125rem var(--shu-space-8);
 
   @include typo(st11);
 }
 
 .md {
-  padding: 0.125rem var(--shu-space-6);
+  padding: 0.25rem var(--shu-space-10);
 
   @include typo(t7);
 }
 
 .lg {
-  padding: 0.1875rem var(--shu-space-8);
+  padding: 0.3125rem var(--shu-space-12);
 
   @include typo(st10);
 }

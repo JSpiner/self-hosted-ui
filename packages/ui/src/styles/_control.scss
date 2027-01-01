@@ -1,13 +1,13 @@
 @use "./mixins" as *;
 
-// The shared frame of text-entry controls: a hairline box on whatever surface it sits on.
+// The shared frame of text-entry controls: paper with a hairline, so it reads on the canvas and on a panel.
 @mixin control-frame {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  border: var(--shu-border-width) solid var(--shu-color-line-strong);
+  border: var(--shu-border-width) solid var(--shu-color-line-normal);
   border-radius: var(--shu-radius-md);
-  background: transparent;
+  background: var(--shu-color-background-normal);
   color: var(--shu-color-label-strong);
   font-family: var(--shu-font-family);
   transition:

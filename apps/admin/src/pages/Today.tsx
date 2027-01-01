@@ -1,8 +1,31 @@
-import { Button, Table, Text } from '@jspiner/self-hosted-ui';
+import { Button, ProgressBar, Table, Text } from '@jspiner/self-hosted-ui';
+import type { ReactNode } from 'react';
 import { describeItems, isLate, isOpen, kg, roastPlan, today, waitingLabel } from '../data';
-import { Empty, PageHead, Section, StatusText } from '../parts';
+import { BeanChip, Empty, Lines, PageHead, Panel, StatusBadge } from '../parts';
 import { go } from '../route';
 import { useStore } from '../store';
+
+/** One number the morning is planned around. It is a link when there is a list behind it. */
+function Figure({ label, value, note, href }: { label: string; value: ReactNode; note: string; href?: string }) {
+  const body = (
+    <>
+      <Text level="st10" color="alternative">
+        {label}
+      </Text>
+      <span className="admin-figure-value">{value}</span>
+      <Text level="st10" color="alternative">
+        {note}
+      </Text>
+    </>
+  );
+  return href ? (
+    <a className="admin-figure" href={href}>
+      {body}
+    </a>
+  ) : (
+    <div className="admin-figure">{body}</div>
+  );
+}
 
 export function Today() {
   const { orders, beans, settings } = useStore();
@@ -16,6 +39,7 @@ export function Today() {
     (bean) =>
       bean.selling && bean.greenGrams < settings.lowStockKg * 1000 && !short.some((line) => line.bean.id === bean.id),
   );
+  const green = plan.reduce((sum, line) => sum + line.green, 0);
 
   const date = `${today.month}월 ${today.day}일 ${today.weekday}`;
 
@@ -28,6 +52,8 @@ export function Today() {
     );
   }
 
+  const notes = short.length + late.length + low.length;
+
   return (
     <div className="admin-page">
       <PageHead
@@ -38,132 +64,182 @@ export function Today() {
         }
       />
 
+      <div className="admin-figures">
+        <Figure
+          label="새 주문"
+          value={
+            <>
+              {fresh.length}
+              <small>건</small>
+            </>
+          }
+          note={fresh.length > 0 ? '확인하면 준비 중으로 넘어가요' : '모두 확인했어요'}
+          href="#/orders?tab=paid"
+        />
+        <Figure
+          label="준비 중"
+          value={
+            <>
+              {open.length - fresh.length}
+              <small>건</small>
+            </>
+          }
+          note="볶아서 포장한 뒤 송장을 입력해요"
+          href="#/orders?tab=preparing"
+        />
+        <Figure
+          label="오늘 넣을 생두"
+          value={
+            <>
+              {kg(green).replace('kg', '')}
+              <small>kg</small>
+            </>
+          }
+          note={`원두 ${plan.length}종 · 볶으면 15%쯤 가벼워져요`}
+        />
+        <Figure
+          label="모자란 생두"
+          value={
+            short.length > 0 ? (
+              <span className="admin-negative">
+                {kg(short.reduce((sum, line) => sum + line.short, 0)).replace('kg', '')}
+                <small>kg</small>
+              </span>
+            ) : (
+              <>
+                0<small>kg</small>
+              </>
+            )
+          }
+          note={short.length > 0 ? short.map((line) => line.bean.name).join(', ') : '오늘 볶을 만큼 있어요'}
+          href="#/beans"
+        />
+      </div>
+
       <div className="admin-split">
+        <Panel title="보낼 주문" description="오래 기다린 주문부터예요." flush>
+          <Table interactive>
+            <thead>
+              <tr>
+                <th>받는 분</th>
+                <th className="admin-wide">상품</th>
+                <th>결제한 날</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              {open.map((order) => (
+                <tr key={order.id} onClick={() => go(`#/orders/${order.id}`)}>
+                  <th scope="row">
+                    <Lines
+                      title={
+                        <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
+                          {order.name}
+                        </a>
+                      }
+                      sub={`주문 ${order.id}`}
+                    />
+                  </th>
+                  <td className="admin-wide">{describeItems(order, beans)}</td>
+                  <td>
+                    {isLate(order) ? (
+                      <Text level="t6" weight="medium" color="negative">
+                        {waitingLabel(order)}
+                      </Text>
+                    ) : (
+                      waitingLabel(order)
+                    )}
+                  </td>
+                  <td>
+                    <StatusBadge status={order.status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Panel>
+
         <div className="admin-stack">
-          {(short.length > 0 || late.length > 0 || low.length > 0) && (
-            <Section title="먼저 볼 것">
+          {notes > 0 && (
+            <Panel title="먼저 볼 것" flush>
               <ul className="admin-notes">
                 {short.map((line) => (
                   <li key={line.bean.id}>
                     <a href="#/beans">
-                      <Text level="t6" color="normal">
-                        {line.bean.name} 생두가{' '}
-                        <Text level="t6" color="negative">
-                          {kg(line.short)} 모자라요
-                        </Text>
-                      </Text>
-                      <Text level="st10" color="alternative">
-                        주문 {line.orders}건을 못 보내요. 남은 생두 {kg(line.bean.greenGrams)}, 볶을 때 드는 생두{' '}
-                        {kg(line.green)}
-                      </Text>
+                      <span className="admin-note-mark" data-tone="negative" aria-hidden="true" />
+                      <Lines
+                        title={
+                          <>
+                            {line.bean.name} 생두가 <span className="admin-negative">{kg(line.short)} 모자라요</span>
+                          </>
+                        }
+                        sub={`주문 ${line.orders}건을 못 보내요 · 남은 생두 ${kg(line.bean.greenGrams)}, 볶을 때 드는 생두 ${kg(line.green)}`}
+                      />
                     </a>
                   </li>
                 ))}
                 {late.map((order) => (
                   <li key={order.id}>
                     <a href={`#/orders/${order.id}`}>
-                      <Text level="t6" color="normal">
-                        {order.name} 님 주문이 결제하고 {waitingLabel(order)}예요
-                      </Text>
-                      <Text level="st10" color="alternative">
-                        주문 {order.id} · {describeItems(order, beans)}
-                        {order.memo && ` · 메모: ${order.memo}`}
-                      </Text>
+                      <span className="admin-note-mark" data-tone="cautionary" aria-hidden="true" />
+                      <Lines
+                        title={`${order.name} 님 주문이 결제하고 ${waitingLabel(order)}예요`}
+                        sub={`주문 ${order.id} · ${describeItems(order, beans)}${order.memo ? ` · 메모: ${order.memo}` : ''}`}
+                      />
                     </a>
                   </li>
                 ))}
                 {low.map((bean) => (
                   <li key={bean.id}>
                     <a href="#/beans">
-                      <Text level="t6" color="normal">
-                        {bean.name} 생두가 {kg(bean.greenGrams)} 남았어요
-                      </Text>
-                      <Text level="st10" color="alternative">
-                        {settings.lowStockKg}kg 아래로 내려가면 알려 드려요
-                      </Text>
+                      <span className="admin-note-mark" aria-hidden="true" />
+                      <Lines
+                        title={`${bean.name} 생두가 ${kg(bean.greenGrams)} 남았어요`}
+                        sub={`${settings.lowStockKg}kg 아래로 내려가면 알려 드려요`}
+                      />
                     </a>
                   </li>
                 ))}
               </ul>
-            </Section>
+            </Panel>
           )}
 
-          <Section title="보낼 주문" description="오래 기다린 주문부터예요.">
-            <Table>
-              <thead>
-                <tr>
-                  <th>주문 번호</th>
-                  <th>받는 분</th>
-                  <th className="admin-wide">상품</th>
-                  <th>결제한 날</th>
-                  <th>상태</th>
-                </tr>
-              </thead>
-              <tbody>
-                {open.map((order) => (
-                  <tr key={order.id} className="admin-row" onClick={() => go(`#/orders/${order.id}`)}>
-                    <th scope="row">
-                      <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
-                        {order.id}
-                      </a>
-                    </th>
-                    <td>{order.name}</td>
-                    <td className="admin-wide">{describeItems(order, beans)}</td>
-                    <td>
-                      {isLate(order) ? (
-                        <Text level="t6" color="negative">
-                          {waitingLabel(order)}
-                        </Text>
-                      ) : (
-                        waitingLabel(order)
-                      )}
-                    </td>
-                    <td>
-                      <StatusText status={order.status} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </Section>
-        </div>
-        <Section
-          title="볶을 원두"
-          description="보낼 주문을 모두 더한 양이에요. 볶으면 15%쯤 가벼워지는 만큼 더 넣어요."
-        >
-          <Table>
-            <thead>
-              <tr>
-                <th>원두</th>
-                <th data-align="end">주문</th>
-                <th data-align="end">넣을 생두</th>
-                <th data-align="end">남은 생두</th>
-              </tr>
-            </thead>
-            <tbody>
+          <Panel
+            title="볶을 원두"
+            description="보낼 주문을 모두 더한 양이에요. 막대는 남은 생두에서 쓰는 만큼이에요."
+            flush
+          >
+            <ul className="admin-roast">
               {plan.map((line) => (
-                <tr key={line.bean.id}>
-                  <th scope="row">{line.bean.name}</th>
-                  <td data-align="end">{line.orders}건</td>
-                  <td data-align="end">
-                    <Text level="t6" weight="semibold" color="strong">
-                      {kg(line.green)}
-                    </Text>
-                  </td>
-                  <td data-align="end">
-                    {line.short > 0 ? (
-                      <Text level="t6" color="negative">
-                        {kg(line.bean.greenGrams)}, {kg(line.short)} 부족
-                      </Text>
-                    ) : (
-                      kg(line.bean.greenGrams)
-                    )}
-                  </td>
-                </tr>
+                <li key={line.bean.id}>
+                  <BeanChip bean={line.bean} />
+                  <div className="admin-roast-body">
+                    <div className="admin-roast-row">
+                      <Lines title={line.bean.name} sub={`${line.bean.note} · 주문 ${line.orders}건`} />
+                      <span className="admin-roast-amount">
+                        <Text level="t5" weight="semibold" color="strong">
+                          {kg(line.green)}
+                        </Text>
+                        <Text level="st10" color={line.short > 0 ? 'negative' : 'alternative'}>
+                          {line.short > 0
+                            ? `남은 생두 ${kg(line.bean.greenGrams)}, ${kg(line.short)} 부족`
+                            : `남은 생두 ${kg(line.bean.greenGrams)}`}
+                        </Text>
+                      </span>
+                    </div>
+                    <ProgressBar
+                      aria-label={`${line.bean.name} 남은 생두에서 쓰는 양`}
+                      size="sm"
+                      color={line.short > 0 ? 'negative' : 'brand'}
+                      value={Math.min(line.green, line.bean.greenGrams)}
+                      max={Math.max(line.bean.greenGrams, 1)}
+                    />
+                  </div>
+                </li>
               ))}
-            </tbody>
-          </Table>
-        </Section>
+            </ul>
+          </Panel>
+        </div>
       </div>
     </div>
   );

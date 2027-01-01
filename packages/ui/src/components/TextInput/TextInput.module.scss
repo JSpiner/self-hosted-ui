@@ -13,19 +13,30 @@
   @include control-frame-line;
 }
 
+.pill {
+  border-radius: var(--shu-radius-full);
+}
+
 .md {
-  height: 2.25rem;
-  padding: 0 var(--shu-space-10);
+  height: 2.5rem;
+  padding: 0 var(--shu-space-12);
 
   @include typo(t6);
 }
 
 .lg {
-  height: 2.75rem;
-  padding: 0 var(--shu-space-12);
-  border-radius: var(--shu-radius-lg);
+  height: 3rem;
+  padding: 0 var(--shu-space-16);
 
   @include typo(st9);
+}
+
+.pill.md {
+  padding: 0 var(--shu-space-16);
+}
+
+.pill.lg {
+  padding: 0 var(--shu-space-20);
 }
 
 .line.md,

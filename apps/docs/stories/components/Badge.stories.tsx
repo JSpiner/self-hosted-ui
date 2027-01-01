@@ -58,3 +58,31 @@ export const Color: Story = {
     </div>
   ),
 };
+
+export const Dot: Story = {
+  name: '점으로 보여 주기',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '표의 한 열이 전부 상태일 때는 `dot`을 써요. 바탕은 회색이고 색은 점에만 있어서 여러 개가 모여도 조용해요.',
+      },
+    },
+  },
+  render: () => (
+    <Row>
+      <Badge dot color="orange">
+        새 주문
+      </Badge>
+      <Badge dot color="blue">
+        준비 중
+      </Badge>
+      <Badge dot color="teal">
+        배송 중
+      </Badge>
+      <Badge dot color="grey">
+        배송 완료
+      </Badge>
+    </Row>
+  ),
+};

@@ -10,6 +10,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: 'weak' | 'fill';
   color?: BadgeColor;
   size?: 'sm' | 'md' | 'lg';
+  /** Shows the colour as a dot on a neutral pill. Use it when a whole column carries a state. */
+  dot?: boolean;
 }
 
 function colorVars(variant: 'weak' | 'fill', color: BadgeColor) {
@@ -32,11 +34,26 @@ function colorVars(variant: 'weak' | 'fill', color: BadgeColor) {
 }
 
 /** A short status or category label. Not interactive. */
-export function Badge({ variant = 'weak', color = 'blue', size = 'md', className, style, ...rest }: BadgeProps) {
+export function Badge({
+  variant = 'weak',
+  color = 'blue',
+  size = 'md',
+  dot = false,
+  className,
+  style,
+  ...rest
+}: BadgeProps) {
+  const vars = dot
+    ? {
+        '--_bg': 'var(--shu-color-fill-normal)',
+        '--_fg': 'var(--shu-color-label-normal)',
+        '--_dot': color === 'grey' ? 'var(--shu-color-label-assistive)' : `var(--shu-color-${color}-500)`,
+      }
+    : colorVars(variant, color);
   return (
     <span
-      className={cx(styles.badge, styles[size], className)}
-      style={{ ...(colorVars(variant, color) as CSSProperties), ...style }}
+      className={cx(styles.badge, styles[size], dot && styles.dot, className)}
+      style={{ ...(vars as CSSProperties), ...style }}
       {...rest}
     />
   );

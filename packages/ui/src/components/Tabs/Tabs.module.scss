@@ -3,10 +3,38 @@
 .list {
   position: relative;
   display: flex;
-  gap: var(--shu-space-20);
-  border-bottom: var(--shu-border-width) solid var(--shu-color-line-normal);
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.line {
+  gap: var(--shu-space-24);
+  border-bottom: var(--shu-border-width) solid var(--shu-color-line-normal);
+}
+
+.pill {
+  gap: var(--shu-space-6);
+
+  .tab {
+    height: 2.25rem;
+    padding: 0 var(--shu-space-16);
+    border-radius: var(--shu-radius-full);
+    background: var(--shu-color-fill-normal);
+    color: var(--shu-color-label-neutral);
+    transition:
+      background-color var(--shu-duration-feedback) var(--shu-easing-standard),
+      color var(--shu-duration-feedback) var(--shu-easing-standard);
+
+    &[data-active] {
+      background: var(--shu-color-primary-normal);
+      color: var(--shu-color-primary-label);
+    }
+
+    &:focus-visible {
+      outline-offset: 2px;
+      border-radius: var(--shu-radius-full);
+    }
+  }
 }
 
 .fullWidth .tab {
@@ -16,7 +44,7 @@
 .tab {
   flex: none;
   margin: 0;
-  padding: var(--shu-space-10) 0;
+  padding: var(--shu-space-12) 0;
   border: 0;
   background: transparent;
   color: var(--shu-color-label-alternative);
@@ -57,7 +85,7 @@
   bottom: 0;
   left: 0;
   width: var(--active-tab-width);
-  height: 1.5px;
+  height: 2px;
   background: var(--shu-color-label-strong);
   transform: translateX(var(--active-tab-left));
   transition:

@@ -6,7 +6,7 @@
   width: 100%;
   height: var(--_height);
   border-radius: var(--shu-radius-full);
-  background: var(--shu-color-fill-strong);
+  background: var(--shu-color-fill-normal);
 }
 
 .indicator {
@@ -30,6 +30,22 @@
       animation: pulse 1.6s ease-in-out infinite;
     }
   }
+}
+
+.brand {
+  background: var(--shu-color-brand-normal);
+}
+
+.positive {
+  background: var(--shu-color-status-positive);
+}
+
+.cautionary {
+  background: var(--shu-color-status-cautionary);
+}
+
+.negative {
+  background: var(--shu-color-status-negative);
 }
 
 .sm {

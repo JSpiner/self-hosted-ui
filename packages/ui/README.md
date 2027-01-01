@@ -67,7 +67,7 @@ const style = { color: cssVar('color-label-normal'), padding: cssVar('space-16')
 | Group           | Variables                                                                                          | Notes                      |
 | --------------- | -------------------------------------------------------------------------------------------------- | -------------------------- |
 | Palette         | `--shu-color-{grey,blue,red,orange,yellow,green,teal,purple}-{50…900}`, `--shu-color-grey-alpha-*` | Changes per theme          |
-| Semantic colour | `--shu-color-{label,background,fill,line,primary,status,accent,inverse,static}-*`                  | Use these in components    |
+| Semantic colour | `--shu-color-{label,background,fill,line,primary,brand,status,accent,inverse,static}-*`            | Use these in components    |
 | Type            | `--shu-typo-{t1…t7,st1…st13}-{size,line-height}`, `--shu-font-weight-*`                            |                            |
 | Space           | `--shu-space-{0,2,4,6,8,10,12,16,20,24,32,40,48,64}`                                               | Named by px, valued in rem |
 | Radius          | `--shu-radius-{xs,sm,md,lg,xl,2xl,full}`                                                           |                            |

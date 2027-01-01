@@ -8,13 +8,15 @@ type WithClassName<T> = Omit<T, 'className'> & { className?: string };
 export interface TabsListProps extends WithClassName<ComponentProps<typeof BaseTabs.List>> {
   /** Tabs share the full width equally, instead of sizing to their labels. */
   fullWidth?: boolean;
+  /** `line` is an underlined row across a page; `pill` is a row of chips above a list it filters. */
+  variant?: 'line' | 'pill';
 }
 
-function TabsList({ fullWidth = false, className, children, ...rest }: TabsListProps) {
+function TabsList({ fullWidth = false, variant = 'line', className, children, ...rest }: TabsListProps) {
   return (
-    <BaseTabs.List className={cx(styles.list, fullWidth && styles.fullWidth, className)} {...rest}>
+    <BaseTabs.List className={cx(styles.list, styles[variant], fullWidth && styles.fullWidth, className)} {...rest}>
       {children}
-      <BaseTabs.Indicator className={styles.indicator} />
+      {variant === 'line' && <BaseTabs.Indicator className={styles.indicator} />}
     </BaseTabs.List>
   );
 }

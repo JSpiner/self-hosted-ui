@@ -28,11 +28,16 @@ export const Basic: Story = {
 export const Variant: Story = {
   name: '형태',
   parameters: {
-    docs: { description: { story: '`box`가 기본이에요. `line`은 한 화면에서 질문 하나만 크게 받을 때 써요.' } },
+    docs: {
+      description: {
+        story: '`box`가 기본이에요. `pill`은 검색창에, `line`은 한 화면에서 질문 하나만 크게 받을 때 써요.',
+      },
+    },
   },
   render: () => (
     <div style={box}>
       <TextInput aria-label="금액" variant="box" placeholder="box" />
+      <TextInput aria-label="찾기" variant="pill" type="search" placeholder="이름이나 주문 번호" />
       <TextInput aria-label="금액" variant="line" placeholder="얼마를 보낼까요?" />
     </div>
   ),

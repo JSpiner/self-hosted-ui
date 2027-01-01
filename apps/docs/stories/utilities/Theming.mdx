@@ -38,9 +38,24 @@ applyTheme('system'); // OS 설정을 따름
 3. 사진이나 색 배경 위의 글자처럼 테마와 무관해야 하는 색에는 `static-white`, `static-black`을 씁니다.
 4. 이미지와 일러스트는 두 테마에서 모두 확인합니다.
 
-## 브랜드 색 바꾸기
+## 프로젝트의 색 정하기
 
-프로젝트마다 주요 색만 다르게 하려면 `styles.css`를 불러온 뒤에 primary 토큰을 덮어씁니다. 라이트와 다크 양쪽을 모두 정합니다.
+프로젝트마다 색 하나를 정해 `styles.css`를 불러온 뒤에 `brand-*` 토큰을 덮어씁니다. 팔레트 단계를 가리키면 라이트와 다크에서 알아서 바뀌므로 한 번만 쓰면 됩니다.
+
+```css
+:root,
+[data-theme] {
+  --shu-color-brand-normal: var(--shu-color-orange-500);
+  --shu-color-brand-strong: var(--shu-color-orange-700);
+  --shu-color-brand-subtle: var(--shu-color-orange-50);
+}
+```
+
+`brand-normal`은 아이콘과 막대, `brand-subtle`은 옅은 바탕, `brand-strong`은 그 바탕 위의 글자, `brand-label`은 `brand-normal` 위의 글자입니다.
+
+## 주요 버튼 색 바꾸기
+
+주요 버튼은 기본이 잉크입니다. 버튼까지 색으로 채우려면 primary 토큰을 덮어씁니다. 팔레트에 없는 색은 라이트와 다크 양쪽을 모두 정합니다.
 
 ```css
 :root,

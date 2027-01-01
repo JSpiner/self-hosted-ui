@@ -5,6 +5,7 @@ export * from './components/Badge';
 export * from './components/BottomCTA';
 export * from './components/BottomSheet';
 export * from './components/Button';
+export * from './components/Card';
 export * from './components/Carousel';
 export * from './components/Checkbox';
 export * from './components/Collapse';

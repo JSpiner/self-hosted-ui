@@ -1,5 +1,6 @@
 import {
   Button,
+  Card,
   ConfirmDialog,
   Field,
   IconButton,
@@ -13,8 +14,8 @@ import {
   useToast,
 } from '@jspiner/self-hosted-ui';
 import { type FormEvent, useState } from 'react';
-import { carriers, eul, kg, priceOf, roastPlan, sizeLabel, statusLabel, totalsOf, won } from '../data';
-import { DotsIcon, Empty, PageHead } from '../parts';
+import { carriers, eul, kg, priceOf, roastPlan, sizeLabel, totalsOf, won } from '../data';
+import { BeanChip, DotsIcon, Empty, Lines, PageHead, Panel, StatusBadge } from '../parts';
 import { useStore } from '../store';
 
 export function OrderDetail({ id }: { id: string }) {
@@ -91,8 +92,13 @@ export function OrderDetail({ id }: { id: string }) {
           href: `#/orders?tab=${order.status === 'done' || order.status === 'cancelled' ? 'closed' : order.status}`,
           label: '주문',
         }}
-        title={`주문 ${order.id}`}
-        description={`${statusLabel[order.status]} · 11.${order.day} ${order.time} 결제${order.subscription ? ' · 정기배송' : ''}`}
+        title={
+          <span className="admin-title-badge">
+            주문 {order.id}
+            <StatusBadge status={order.status} />
+          </span>
+        }
+        description={`11.${order.day} ${order.time} 결제${order.subscription ? ' · 정기배송' : ''}`}
         action={
           <>
             {action}
@@ -121,10 +127,7 @@ export function OrderDetail({ id }: { id: string }) {
 
       <div className="admin-detail">
         <div className="admin-detail-main">
-          <section>
-            <Text as="h2" level="t5" weight="semibold" color="strong">
-              상품
-            </Text>
+          <Panel title="상품" flush>
             <Table>
               <thead>
                 <tr>
@@ -140,7 +143,13 @@ export function OrderDetail({ id }: { id: string }) {
                   return (
                     <tr key={`${item.beanId}-${item.size}-${item.grind}`}>
                       <th scope="row">
-                        {bean?.name ?? item.beanId} {sizeLabel(item.size)}
+                        <span className="admin-bean-cell">
+                          {bean && <BeanChip bean={bean} />}
+                          <Lines
+                            title={`${bean?.name ?? item.beanId} ${sizeLabel(item.size)}`}
+                            sub={bean?.note ?? ''}
+                          />
+                        </span>
                       </th>
                       <td>{item.grind}</td>
                       <td data-align="end">{item.quantity}</td>
@@ -164,32 +173,26 @@ export function OrderDetail({ id }: { id: string }) {
               <dt className="admin-sum-total">결제 금액</dt>
               <dd className="admin-sum-total">{won(totals.paid)}</dd>
             </dl>
-          </section>
+          </Panel>
 
-          <section>
-            <Text as="h2" level="t5" weight="semibold" color="strong">
-              진행 기록
-            </Text>
+          <Panel title="진행 기록">
             <ol className="admin-history">
               {[...order.history].reverse().map((entry) => (
                 <li key={`${entry.at}-${entry.text}`}>
-                  <Text level="t6" color="alternative" className="admin-history-at">
-                    {entry.at}
-                  </Text>
                   <Text level="t6" color="normal">
                     {entry.text}
+                  </Text>
+                  <Text level="st10" color="alternative" className="admin-history-at">
+                    {entry.at}
                   </Text>
                 </li>
               ))}
             </ol>
-          </section>
+          </Panel>
         </div>
 
         <aside className="admin-detail-side">
-          <section>
-            <Text as="h2" level="t5" weight="semibold" color="strong">
-              받는 분
-            </Text>
+          <Panel title="받는 분">
             <dl className="admin-facts">
               <dt>이름</dt>
               <dd>{order.name}</dd>
@@ -212,9 +215,9 @@ export function OrderDetail({ id }: { id: string }) {
                 </>
               )}
             </dl>
-          </section>
+          </Panel>
 
-          <section>
+          <Card className="admin-memo">
             <Field label="메모" description="직원만 볼 수 있어요">
               <TextArea autoGrow rows={2} value={memo} onChange={(event) => setMemoDraft(event.target.value)} />
             </Field>
@@ -234,7 +237,7 @@ export function OrderDetail({ id }: { id: string }) {
                 </Button>
               </div>
             )}
-          </section>
+          </Card>
         </aside>
       </div>
 

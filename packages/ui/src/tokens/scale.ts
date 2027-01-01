@@ -41,12 +41,12 @@ export type SpaceStep = (typeof spaceSteps)[number];
 export const space = Object.fromEntries(spaceSteps.map((px) => [px, rem(px)])) as Record<SpaceStep, string>;
 
 export const radius = {
-  xs: rem(4),
-  sm: rem(6),
-  md: rem(8),
-  lg: rem(10),
-  xl: rem(14),
-  '2xl': rem(20),
+  xs: rem(6),
+  sm: rem(8),
+  md: rem(12),
+  lg: rem(16),
+  xl: rem(20),
+  '2xl': rem(28),
   full: '9999px',
 } as const;
 
@@ -78,7 +78,7 @@ export const breakpoints = { sm: 480, md: 768, lg: 1280, xl: 1600 } as const;
 export const misc = {
   'border-width': '1px',
   // Letter spacing for titles (18px and up).
-  'tracking-tight': '-0.015em',
+  'tracking-tight': '-0.02em',
   'focus-ring-width': '2px',
   'focus-ring-offset': '2px',
   'touch-target-min': '44px',

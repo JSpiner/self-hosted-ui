@@ -1,0 +1,32 @@
+.card {
+  box-sizing: border-box;
+  min-width: 0;
+  border-radius: var(--shu-radius-xl);
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+}
+
+// The edge is the soft shadow alone in light; dark surfaces need the hairline to read.
+.paper {
+  border: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  background: var(--shu-color-background-normal);
+  box-shadow: var(--shu-shadow-xs);
+}
+
+.flat {
+  border-radius: var(--shu-radius-lg);
+  background: var(--shu-color-fill-alternative);
+}
+
+.padding-none {
+  // Rounded corners clip what is inside, so a table's hover tint follows the card's shape.
+  overflow: hidden;
+}
+
+.padding-md {
+  padding: var(--shu-space-16);
+}
+
+.padding-lg {
+  padding: var(--shu-space-24);
+}

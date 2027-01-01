@@ -1,7 +1,7 @@
-import { Button, Checkbox, Table, Tabs, Text, TextInput, useToast } from '@jspiner/self-hosted-ui';
+import { Button, Card, Checkbox, Table, Tabs, Text, TextInput, useToast } from '@jspiner/self-hosted-ui';
 import { useState } from 'react';
 import { describeItems, isLate, type Order, totalsOf, waitingLabel, won } from '../data';
-import { Empty, PageHead, StatusText } from '../parts';
+import { Empty, Lines, PageHead, SearchIcon, StatusBadge } from '../parts';
 import { go } from '../route';
 import { useStore } from '../store';
 
@@ -69,7 +69,16 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
 
   return (
     <div className="admin-page">
-      <PageHead title="주문" />
+      <PageHead
+        title="주문"
+        action={
+          selectable && (
+            <Button disabled={picked.length === 0} onClick={start}>
+              {picked.length > 0 ? `${picked.length}건 준비 시작` : '준비 시작'}
+            </Button>
+          )
+        }
+      />
 
       <Tabs.Root
         value={tab}
@@ -78,137 +87,125 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
           go(`#/orders?tab=${value}`);
         }}
       >
-        <Tabs.List>
-          {tabs.map((item) => {
-            const count = item.counted ? orders.filter((order) => inTab(order, item.value)).length : 0;
-            return (
-              <Tabs.Tab key={item.value} value={item.value}>
-                {item.label}
-                {count > 0 && <span className="admin-tab-count">{count}</span>}
-              </Tabs.Tab>
-            );
-          })}
-        </Tabs.List>
+        <div className="admin-toolbar">
+          <Tabs.List variant="pill">
+            {tabs.map((item) => {
+              const count = item.counted ? orders.filter((order) => inTab(order, item.value)).length : 0;
+              return (
+                <Tabs.Tab key={item.value} value={item.value}>
+                  {item.label}
+                  {count > 0 && <span className="admin-tab-count">{count}</span>}
+                </Tabs.Tab>
+              );
+            })}
+          </Tabs.List>
+          <TextInput
+            className="admin-search"
+            variant="pill"
+            aria-label="주문 찾기"
+            type="search"
+            leading={<SearchIcon />}
+            placeholder="주문 번호, 받는 분, 원두, 송장 번호"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
 
-        <Tabs.Panel value={tab} className="admin-panel">
-          <div className="admin-toolbar">
-            <TextInput
-              className="admin-search"
-              aria-label="주문 찾기"
-              type="search"
-              leading={
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  aria-hidden="true"
-                >
-                  <path d="m20 20-4.2-4.2M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" strokeLinecap="round" />
-                </svg>
-              }
-              placeholder="주문 번호, 받는 분, 원두, 송장 번호"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            {selectable && (
-              <Button disabled={picked.length === 0} onClick={start}>
-                {picked.length > 0 ? `${picked.length}건 준비 시작` : '준비 시작'}
-              </Button>
-            )}
-          </div>
-
-          {rows.length === 0 ? (
-            keyword ? (
-              <Empty title={`'${keyword}'에 맞는 주문이 없어요`}>
-                이 탭 안에서만 찾았어요. 다른 상태의 주문이라면 전체 탭에서 찾아보세요.
-              </Empty>
+        <Tabs.Panel value={tab} className="admin-tab-panel">
+          <Card padding="none">
+            {rows.length === 0 ? (
+              keyword ? (
+                <Empty title={`'${keyword}'에 맞는 주문이 없어요`}>
+                  이 탭 안에서만 찾았어요. 다른 상태의 주문이라면 전체 탭에서 찾아보세요.
+                </Empty>
+              ) : (
+                <Empty title={emptyCopy[tab].title}>{emptyCopy[tab].body}</Empty>
+              )
             ) : (
-              <Empty title={emptyCopy[tab].title}>{emptyCopy[tab].body}</Empty>
-            )
-          ) : (
-            <Table>
-              <thead>
-                <tr>
-                  {selectable && (
-                    <th className="admin-check">
-                      <Checkbox
-                        aria-label="보이는 주문 모두 선택"
-                        size="sm"
-                        checked={picked.length === rows.length}
-                        indeterminate={picked.length > 0 && picked.length < rows.length}
-                        onChange={(event) =>
-                          toggle(
-                            rows.map((order) => order.id),
-                            event.target.checked,
-                          )
-                        }
-                      />
-                    </th>
-                  )}
-                  <th>주문 번호</th>
-                  <th className="admin-wide">결제 시각</th>
-                  <th>받는 분</th>
-                  <th>상품</th>
-                  <th data-align="end">결제 금액</th>
-                  <th>{lastColumn}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((order) => (
-                  <tr key={order.id} className="admin-row" onClick={() => go(`#/orders/${order.id}`)}>
+              <Table interactive>
+                <thead>
+                  <tr>
                     {selectable && (
-                      // biome-ignore lint/a11y/useKeyWithClickEvents: only stops the row's click; the checkbox inside handles keys itself
-                      <td className="admin-check" onClick={(event) => event.stopPropagation()}>
+                      <th className="admin-check">
                         <Checkbox
-                          aria-label={`주문 ${order.id} 선택`}
+                          aria-label="보이는 주문 모두 선택"
                           size="sm"
-                          checked={selected.has(order.id)}
-                          onChange={(event) => toggle([order.id], event.target.checked)}
+                          checked={picked.length === rows.length}
+                          indeterminate={picked.length > 0 && picked.length < rows.length}
+                          onChange={(event) =>
+                            toggle(
+                              rows.map((order) => order.id),
+                              event.target.checked,
+                            )
+                          }
                         />
-                      </td>
+                      </th>
                     )}
-                    <th scope="row">
-                      <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
-                        {order.id}
-                      </a>
-                    </th>
-                    <td className="admin-wide">
-                      11.{order.day} {order.time}
-                    </td>
-                    <td>
-                      {order.name}
-                      {order.subscription && (
-                        <Text level="t7" color="alternative">
-                          {' '}
-                          정기배송
-                        </Text>
-                      )}
-                    </td>
-                    <td>{describeItems(order, beans)}</td>
-                    <td data-align="end">{won(totalsOf(order, beans, settings).paid)}</td>
-                    <td>
-                      {tab === 'shipping' ? (
-                        `${order.carrier} ${order.tracking}`
-                      ) : tab === 'paid' || tab === 'preparing' ? (
-                        isLate(order) ? (
-                          <Text level="t6" color="negative">
-                            {waitingLabel(order)}
-                          </Text>
-                        ) : (
-                          waitingLabel(order)
-                        )
-                      ) : (
-                        <StatusText status={order.status} />
-                      )}
-                    </td>
+                    <th>받는 분</th>
+                    <th>상품</th>
+                    <th className="admin-wide">결제 시각</th>
+                    <th data-align="end">결제 금액</th>
+                    <th>{lastColumn}</th>
                   </tr>
-                ))}
-              </tbody>
-            </Table>
-          )}
+                </thead>
+                <tbody>
+                  {rows.map((order) => (
+                    <tr
+                      key={order.id}
+                      aria-selected={selected.has(order.id) || undefined}
+                      onClick={() => go(`#/orders/${order.id}`)}
+                    >
+                      {selectable && (
+                        // biome-ignore lint/a11y/useKeyWithClickEvents: only stops the row's click; the checkbox inside handles keys itself
+                        <td className="admin-check" onClick={(event) => event.stopPropagation()}>
+                          <Checkbox
+                            aria-label={`주문 ${order.id} 선택`}
+                            size="sm"
+                            checked={selected.has(order.id)}
+                            onChange={(event) => toggle([order.id], event.target.checked)}
+                          />
+                        </td>
+                      )}
+                      <th scope="row">
+                        <Lines
+                          title={
+                            <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
+                              {order.name}
+                            </a>
+                          }
+                          sub={`주문 ${order.id}${order.subscription ? ' · 정기배송' : ''}`}
+                        />
+                      </th>
+                      <td>{describeItems(order, beans)}</td>
+                      <td className="admin-wide">
+                        11.{order.day} {order.time}
+                      </td>
+                      <td data-align="end">
+                        <Text level="t6" weight="medium" color="strong">
+                          {won(totalsOf(order, beans, settings).paid)}
+                        </Text>
+                      </td>
+                      <td>
+                        {tab === 'shipping' ? (
+                          `${order.carrier} ${order.tracking}`
+                        ) : tab === 'paid' || tab === 'preparing' ? (
+                          isLate(order) ? (
+                            <Text level="t6" weight="medium" color="negative">
+                              {waitingLabel(order)}
+                            </Text>
+                          ) : (
+                            waitingLabel(order)
+                          )
+                        ) : (
+                          <StatusBadge status={order.status} />
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            )}
+          </Card>
         </Tabs.Panel>
       </Tabs.Root>
     </div>

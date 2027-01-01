@@ -3,8 +3,8 @@
 .root {
   display: inline-flex;
   box-sizing: border-box;
-  padding: 0.125rem;
-  border-radius: var(--shu-radius-md);
+  padding: 0.1875rem;
+  border-radius: var(--shu-radius-full);
   background: var(--shu-color-fill-normal);
   font-family: var(--shu-font-family);
 }
@@ -21,7 +21,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  border-radius: calc(var(--shu-radius-md) - 0.125rem);
+  border-radius: var(--shu-radius-full);
   color: var(--shu-color-label-alternative);
   font-weight: var(--shu-font-weight-medium);
   white-space: nowrap;
@@ -53,15 +53,15 @@
 }
 
 .sm .segment {
-  min-height: 1.5rem;
-  padding: 0 var(--shu-space-10);
+  min-height: 1.625rem;
+  padding: 0 var(--shu-space-12);
 
   @include typo(st10);
 }
 
 .md .segment {
-  min-height: 2rem;
-  padding: 0 var(--shu-space-12);
+  min-height: 2.125rem;
+  padding: 0 var(--shu-space-16);
 
   @include typo(t6);
 }

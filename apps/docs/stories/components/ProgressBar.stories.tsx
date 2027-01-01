@@ -43,3 +43,22 @@ export const Indeterminate: Story = {
     </div>
   ),
 };
+
+export const Color: Story = {
+  name: '색상',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`brand`는 프로젝트의 색이에요. 상태 색은 막대 자체가 그 상태를 알릴 때만 써요. 예를 들어 남은 양보다 많이 쓸 때 `negative`예요.',
+      },
+    },
+  },
+  render: () => (
+    <div style={box}>
+      <ProgressBar aria-label="저장 공간" value={40} />
+      <ProgressBar aria-label="저장 공간" value={40} color="brand" />
+      <ProgressBar aria-label="저장 공간" value={100} color="negative" />
+    </div>
+  ),
+};

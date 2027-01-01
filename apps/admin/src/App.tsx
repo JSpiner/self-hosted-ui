@@ -10,8 +10,8 @@ import { useStore } from './store';
 
 const icon = (path: string) => (
   <svg
-    width="16"
-    height="16"
+    width="18"
+    height="18"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -37,11 +37,12 @@ const themes = [
 
 export function App() {
   const route = useRoute();
-  const { orders } = useStore();
+  const { orders, members } = useStore();
   const [theme, setTheme] = useState<Theme>('system');
 
   useEffect(() => applyTheme(theme), [theme]);
 
+  const owner = members.find((member) => member.role === 'owner');
   const newOrders = orders.filter((order) => order.status === 'paid').length;
 
   const nav: { id: PageId; label: string; count?: number }[] = [
@@ -54,12 +55,14 @@ export function App() {
   return (
     <div className="admin">
       <aside className="admin-side">
-        <Text as="div" level="t6" weight="semibold" color="strong" className="admin-brand">
+        <div className="admin-brand">
           <span className="admin-mark" aria-hidden="true">
             밤
           </span>
-          밤골 로스터리
-        </Text>
+          <Text level="t5" weight="bold" color="strong">
+            밤골 로스터리
+          </Text>
+        </div>
         <nav aria-label="주 메뉴" className="admin-nav">
           {nav.map((item) => (
             <a key={item.id} href={`#/${item.id}`} aria-current={item.id === route.page ? 'page' : undefined}>
@@ -75,6 +78,15 @@ export function App() {
           ))}
         </nav>
         <div className="admin-side-foot">
+          <div className="admin-me">
+            <span className="admin-avatar" aria-hidden="true">
+              {owner?.name.slice(0, 1)}
+            </span>
+            <span className="admin-lines">
+              <span className="admin-lines-title">{owner?.name}</span>
+              <span className="admin-lines-sub">대표</span>
+            </span>
+          </div>
           <SegmentedControl
             aria-label="화면 밝기"
             size="sm"

@@ -29,11 +29,12 @@ export const semanticColors = {
   'label-disable': ref('grey', 400),
 
   // Surfaces.
-  'background-normal': { light: '#ffffff', dark: '#1a1a1a' },
-  'background-alternative': { light: '#f7f7f7', dark: '#141414' },
-  'background-elevated': { light: '#ffffff', dark: '#222222' },
-  'background-elevated-alternative': { light: '#fafafa', dark: '#2a2a2a' },
-  'background-floating': { light: '#ffffff', dark: '#262626' },
+  // `alternative` is the canvas a desktop page sits on; `normal` is the paper of panels and controls on it.
+  'background-normal': { light: '#ffffff', dark: '#1c1c1c' },
+  'background-alternative': { light: '#f6f6f4', dark: '#111111' },
+  'background-elevated': { light: '#ffffff', dark: '#232323' },
+  'background-elevated-alternative': { light: '#fafaf9', dark: '#2a2a2a' },
+  'background-floating': { light: '#ffffff', dark: '#272727' },
 
   // Translucent fills for controls sitting on any surface.
   'fill-alternative': ref('greyAlpha', 50),
@@ -53,6 +54,13 @@ export const semanticColors = {
   'primary-label': { light: '#ffffff', dark: '#141414' },
   'primary-subtle': ref('greyAlpha', 100),
   'primary-subtle-label': ref('grey', 900),
+
+  // The one hue a project owns. It marks what is selected, new or in progress; it is never a button fill.
+  // A project overrides these four with its own colour.
+  'brand-normal': ref('blue', 500),
+  'brand-strong': ref('blue', 600),
+  'brand-subtle': ref('blue', 50),
+  'brand-label': '#ffffff',
 
   // Status.
   'status-positive': ref('green', 500),
@@ -91,6 +99,11 @@ export type SemanticColor = keyof typeof semanticColors;
 
 /** Shadows are theme dependent: dark surfaces need a heavier shadow to read. */
 export const shadows = {
+  // The rest state of a panel on the canvas: barely there, it only lifts the paper off the page.
+  xs: {
+    light: '0 1px 2px rgba(20, 20, 20, 0.04), 0 6px 20px rgba(20, 20, 20, 0.035)',
+    dark: '0 1px 2px rgba(0, 0, 0, 0.4)',
+  },
   sm: { light: '0 1px 2px rgba(0, 0, 0, 0.05)', dark: '0 1px 2px rgba(0, 0, 0, 0.4)' },
   md: {
     light: '0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)',

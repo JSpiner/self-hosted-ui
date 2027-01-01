@@ -25,8 +25,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 | 토큰 | 쓰는 곳 |
 | --- | --- |
-| `background-normal` | 화면의 기본 배경 |
-| `background-alternative` | 사이드바처럼 본문 옆에 놓이는 조용한 면 |
+| `background-normal` | 종이. 카드와 입력창의 바탕이고, 모바일 화면의 기본 배경 |
+| `background-alternative` | 캔버스. 데스크톱 창 전체와 사이드바의 바탕 |
 | `background-elevated` | 모달, 바텀시트처럼 화면 위에 뜬 면 |
 | `background-floating` | 메뉴, 팝오버처럼 작게 뜬 면 |
 
@@ -40,7 +40,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 | `fill-strong` | 그보다 진한 바탕. 트랙, 스켈레톤의 반짝임 |
 | `line-normal` | 기본 구분선과 테두리 |
 | `line-alternative` | 더 옅은 구분선 |
-| `line-strong` | 입력창, 테두리 버튼처럼 컨트롤의 윤곽이 되는 선 |
+| `line-strong` | 밑줄 입력창처럼 선만으로 윤곽을 만드는 곳 |
 
 `fill-*`과 `line-*`은 반투명이라 어떤 배경 위에서도 자연스럽습니다. 불투명한 회색이 필요하면 `background-alternative`를 씁니다.
 
@@ -49,7 +49,8 @@ import { Meta } from '@storybook/addon-docs/blocks';
 | 토큰 | 쓰는 곳 |
 | --- | --- |
 | `primary-normal` | 주요 버튼, 선택된 상태. 색이 아니라 잉크입니다. 밝은 테마에서 검정, 어두운 테마에서 흰색에 가깝습니다 |
-| `link` | 본문 안의 링크. 누를 수 있음을 색으로 알리는 유일한 자리입니다 |
+| `brand-normal` / `brand-strong` / `brand-subtle` / `brand-label` | 프로젝트의 색 하나. 지금 있는 메뉴, 새로 온 것의 개수, 진행 막대, 선택한 행에 씁니다. 버튼을 채우는 색이 아닙니다 |
+| `link` | 본문 안의 링크 |
 | `primary-subtle` / `primary-subtle-label` | 약한 강조의 바탕과 그 위의 글자 |
 | `status-positive` | 성공, 증가 |
 | `status-cautionary` | 주의 |

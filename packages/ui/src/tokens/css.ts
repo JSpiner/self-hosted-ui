@@ -62,8 +62,9 @@ export function buildTokensCss(): string {
     rule(':root', staticDeclarations()),
     rule(':root,\n[data-theme="light"]', light, ['color-scheme: light;']),
     rule('[data-theme="dark"]', dark, ['color-scheme: dark;']),
-    // Follow the system setting unless the page pinned a theme.
-    `@media (prefers-color-scheme: dark) {\n${rule(':root:not([data-theme="light"])', dark, ['color-scheme: dark;'], '  ')}\n}`,
+    // Follow the system setting unless the page pinned a theme. `:where` keeps the selector as light as
+    // `:root`, so a project's own `:root, [data-theme] { --shu-color-brand-normal: … }` wins in both themes.
+    `@media (prefers-color-scheme: dark) {\n${rule(':root:where(:not([data-theme="light"]))', dark, ['color-scheme: dark;'], '  ')}\n}`,
     '',
   ].join('\n\n');
 }

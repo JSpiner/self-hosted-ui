@@ -11,11 +11,11 @@
   min-width: 0;
   margin: 0;
   border: var(--shu-border-width) solid var(--_border, transparent);
-  border-radius: var(--shu-radius-md);
+  border-radius: var(--shu-radius-full);
   background: var(--_bg);
   color: var(--_fg);
   font-family: var(--shu-font-family);
-  font-weight: var(--shu-font-weight-medium);
+  font-weight: var(--shu-font-weight-semibold);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -81,34 +81,32 @@
 }
 
 // Sizes
-// sm and md are for dense desktop screens, lg for forms and dialogs, xl for the mobile bottom action.
+// Every size is a pill. sm sits inside rows, md is the default, lg is for touch screens, xl for the mobile bottom action.
 .sm {
-  height: 1.75rem;
-  padding: 0 var(--shu-space-10);
-  border-radius: var(--shu-radius-sm);
+  height: 2rem;
+  padding: 0 var(--shu-space-12);
+  font-weight: var(--shu-font-weight-medium);
   font-size: var(--shu-typo-st10-size);
   line-height: var(--shu-typo-st10-line-height);
 }
 
 .md {
-  height: 2.25rem;
-  padding: 0 var(--shu-space-12);
+  height: 2.5rem;
+  padding: 0 var(--shu-space-16);
   font-size: var(--shu-typo-t6-size);
   line-height: var(--shu-typo-t6-line-height);
 }
 
 .lg {
-  height: 2.75rem;
-  padding: 0 var(--shu-space-16);
-  border-radius: var(--shu-radius-lg);
+  height: 3rem;
+  padding: 0 var(--shu-space-20);
   font-size: var(--shu-typo-st9-size);
   line-height: var(--shu-typo-st9-line-height);
 }
 
 .xl {
-  height: 3.25rem;
+  height: 3.5rem;
   padding: 0 var(--shu-space-24);
-  border-radius: var(--shu-radius-xl);
   font-size: var(--shu-typo-t5-size);
   line-height: var(--shu-typo-t5-line-height);
   font-weight: var(--shu-font-weight-semibold);
@@ -140,10 +138,10 @@
   --_fg: var(--shu-color-label-normal);
 }
 
-// A hairline box with no fill: the usual secondary action next to a filled one.
+// Paper with a hairline: the usual secondary action next to a filled one.
 .outline {
-  --_bg: transparent;
-  --_border: var(--shu-color-line-strong);
+  --_bg: var(--shu-color-background-normal);
+  --_border: var(--shu-color-line-normal);
 }
 
 .outline.primary,

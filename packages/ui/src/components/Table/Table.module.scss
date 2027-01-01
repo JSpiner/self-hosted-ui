@@ -16,9 +16,9 @@
 
   th,
   td {
-    // A minimum content height keeps rows even (40px) whether a cell holds text, a badge or a small control.
-    height: 1.75rem;
-    padding: var(--shu-space-6) var(--shu-space-12);
+    // A minimum content height keeps rows even (56px) whether a cell holds text, a badge or a small control.
+    height: 2rem;
+    padding: var(--shu-space-12) var(--shu-space-16);
     border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
     text-align: start;
     vertical-align: middle;
@@ -27,12 +27,12 @@
   thead th {
     // No header band: the column names are small grey text above one hairline.
     height: 1.25rem;
-    border-bottom-color: var(--shu-color-line-normal);
-    color: var(--shu-color-label-alternative);
-    font-weight: var(--shu-font-weight-regular);
+    padding-block: var(--shu-space-12);
+    color: var(--shu-color-label-assistive);
+    font-weight: var(--shu-font-weight-medium);
     white-space: nowrap;
 
-    @include typo(st10);
+    @include typo(t7);
   }
 
   tbody th {
@@ -44,6 +44,11 @@
     border-bottom: 0;
   }
 
+  // The row a side panel or a selection is about.
+  tbody tr[aria-selected="true"] {
+    background: var(--shu-color-brand-subtle);
+  }
+
   [data-align="end"] {
     text-align: end;
   }
@@ -53,11 +58,22 @@
   }
 }
 
+.interactive tbody tr {
+  cursor: pointer;
+  transition: background-color var(--shu-duration-feedback) var(--shu-easing-standard);
+
+  @media (hover: hover) {
+    &:hover:not([aria-selected="true"]) {
+      background: var(--shu-color-fill-alternative);
+    }
+  }
+}
+
 .compact {
   th,
   td {
     height: 1.5rem;
-    padding: var(--shu-space-4) var(--shu-space-12);
+    padding: var(--shu-space-8) var(--shu-space-16);
   }
 
   thead th {

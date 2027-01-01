@@ -1,5 +1,6 @@
 import {
   Button,
+  Card,
   ConfirmDialog,
   Field,
   Modal,
@@ -9,9 +10,40 @@ import {
   TextInput,
   useToast,
 } from '@jspiner/self-hosted-ui';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { type Member, memberRoleLabel, won } from '../data';
-import { PageHead, Section } from '../parts';
+import { PageHead } from '../parts';
+
+/** A settings group: its name and what it changes on the left, its controls on a sheet on the right. */
+function Group({
+  title,
+  description,
+  action,
+  flush = false,
+  children,
+}: {
+  title: string;
+  description: string;
+  action?: ReactNode;
+  flush?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section className="admin-group">
+      <div className="admin-group-head">
+        <Text as="h2" level="t5" weight="semibold" color="strong">
+          {title}
+        </Text>
+        <Text as="p" level="t6" color="alternative">
+          {description}
+        </Text>
+        {action}
+      </div>
+      <Card padding={flush ? 'none' : 'lg'}>{children}</Card>
+    </section>
+  );
+}
+
 import { useStore } from '../store';
 
 const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : Number.NaN);
@@ -81,7 +113,7 @@ export function Settings() {
     <div className="admin-page admin-settings">
       <PageHead title="설정" />
 
-      <Section title="배송" description="주문 금액과 '오늘' 화면이 이 값을 따라요.">
+      <Group title="배송" description="주문 금액과 '오늘' 화면이 이 값을 따라요.">
         <form className="admin-form" onSubmit={save} noValidate>
           <Field label="택배 수거 시각" description="'오늘' 화면에 이 시각까지 보낼 주문을 보여 줘요">
             <TextInput type="time" value={pickupTime} onChange={(event) => setPickupTime(event.target.value)} />
@@ -121,9 +153,10 @@ export function Settings() {
             </Button>
           </div>
         </form>
-      </Section>
+      </Group>
 
-      <Section
+      <Group
+        flush
         title="함께 쓰는 사람"
         description="직원은 주문과 원두를 다룰 수 있고, 설정은 대표만 바꿀 수 있어요."
         action={
@@ -164,7 +197,7 @@ export function Settings() {
             ))}
           </tbody>
         </Table>
-      </Section>
+      </Group>
 
       <Modal.Root open={inviting} onOpenChange={(open) => !open && closeInvite()}>
         <Modal.Content

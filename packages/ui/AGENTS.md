@@ -23,7 +23,7 @@ Wrap the app in `<ToastProvider>` if anything calls `useToast()`. Requires React
 2. Use semantic colours (`--shu-color-label-*`, `-background-*`, `-fill-*`, `-line-*`, `-primary-*`, `-status-*`), not palette steps (`--shu-color-blue-500`). Palette steps are only for charts.
 3. Use an existing component before writing a new one. Do not restyle a component's internals; pass `className` for layout only (margin, width, grid placement).
 4. Every control needs an accessible name. Wrap inputs in `<Field label="…">`; give `aria-label` to `IconButton`, `Slider`, `ProgressBar`, `Carousel`, `SegmentedControl`, `RadioGroup` and unlabelled inputs.
-5. One `fill` `Button` per screen. The second action next to it is `variant="outline"`; several low-key actions in a row are `variant="weak"` or `TextButton`.
+5. One `fill` `Button` per screen (it is ink, not a hue). The second action next to it is `variant="outline"`; several low-key actions in a row are `variant="weak"` or `TextButton`.
 6. Do not add a dark-mode branch. Tokens change with the theme; if something looks wrong in dark mode, the wrong token was used.
 7. Animate only `transform` and `opacity`, with `--shu-duration-*` / `--shu-easing-*` or a `--shu-spring-{name}` + `--shu-spring-{name}-duration` pair. Respect `prefers-reduced-motion`.
 8. UI copy is Korean in 해요체 ("저장했어요"). Button labels name the action ("삭제", not "확인").
@@ -36,29 +36,44 @@ Wrap the app in `<ToastProvider>` if anything calls `useToast()`. Requires React
 | Page / section / raised / floating surface | `--shu-color-background-{normal,alternative,elevated,floating}`                         |
 | Control fill                               | `--shu-color-fill-{alternative,normal,strong}`                                          |
 | Border, divider                            | `--shu-color-line-{alternative,normal,strong}`                                          |
-| Brand                                      | `--shu-color-primary-{normal,hover,pressed,label,subtle,subtle-label}`                  |
+| Main action (ink)                          | `--shu-color-primary-{normal,hover,pressed,label,subtle,subtle-label}`                  |
+| The project's one hue                      | `--shu-color-brand-{normal,strong,subtle,label}`                                        |
 | Status                                     | `--shu-color-status-{positive,cautionary,negative,info}` (+ `-subtle`)                  |
 | Category colour                            | `--shu-color-accent-{blue,red,orange,yellow,green,teal,purple}-{foreground,background}` |
 | Type                                       | `--shu-typo-{t1…t7}-size` / `-line-height`; prefer `<Text level="t5">`                  |
 | Weight                                     | `--shu-font-weight-{regular,medium,semibold,bold}`                                      |
 | Space                                      | `--shu-space-{0,2,4,6,8,10,12,16,20,24,32,40,48,64}`                                    |
 | Radius                                     | `--shu-radius-{xs,sm,md,lg,xl,2xl,full}`                                                |
-| Shadow                                     | `--shu-shadow-{sm,md,lg,xl}`                                                            |
+| Shadow                                     | `--shu-shadow-{xs,sm,md,lg,xl}`                                                         |
 | Layer                                      | `--shu-z-{base,raised,overlay,modal,toast}`                                             |
 
 Type sizes: t1 28, t2 24, t3 20, t4 18, t5 16, t6 14, t7 12 (px).
-Type roles on desktop: t3 screen title, t5 section title, t6 body and controls, t7 caption. On mobile: t2 screen title, t4 section title, t5 body, t6 secondary, t7 caption. Titles are `semibold`, never larger than the role says.
-Spacing roles: 4–8 inside a group, 12–16 between related items, 20 screen side padding, 24 card padding, 32+ between sections.
+Type roles on desktop: t2 `bold` screen title, t5 `semibold` card title, t6 body and controls, `st10` (13px) second line of a row, t7 table header and caption; t1 `semibold` for the few numbers a screen is about. On mobile: t2 screen title, t4 section title, t5 body, t6 secondary, t7 caption. Never larger than the role says.
+Spacing roles: 4–8 inside a group, 12–16 between related items and between cards, 20 mobile side padding, 24 card padding, 32 page padding.
 
 `import { breakpoints, cssVar, palette } from '@jspiner/self-hosted-ui/tokens'` gives the same values in JS. Breakpoints: sm 480, md 768, lg 1280, xl 1600.
 
 ## The look
 
-- Ink on paper. Greys have no hue. `primary` is ink (black in light, near-white in dark), not a brand hue; colour appears only for status (`status-*`), a new-item `Badge`, links (`--shu-color-link`) and the focus ring.
-- Lines, not fills. Inputs, tables and floating surfaces are separated by a hairline (`line-*`), not a tinted box. Shadows only on things that float (menu, modal, toast).
-- Dense by default. Control sizes: `sm` 28px, `md` 36px (default, desktop), `lg` 44px (mobile forms), `xl` 52px (`BottomCTA`). Pass `size="lg"` to `Button`, `TextInput`, `Select`, `IconButton` on touch-first screens.
-- Use the full width of a desktop window. Do not centre a narrow column with empty space beside it; cap only text columns and forms (about 420px), and let tables and lists take the rest.
-- No cards for layout. A page is one surface; a sidebar may sit on `background-alternative`.
+- Canvas and paper. A desktop window is a canvas: `body` and the sidebar are `--shu-color-background-alternative`. Work sits on `Card`s (white paper, 20px radius, a hairline and the faint `shadow-xs`). One card holds one list, one form or one object; never one number or one sentence, never a card inside a card (use `variant="flat"` or a divider inside).
+- Ink and one hue. `primary` is ink (black in light, near-white in dark): the filled button, the selected pill tab. Each project owns one hue, `--shu-color-brand-*`, for where you are (current nav icon), what is new (a count), how far along (`ProgressBar color="brand"`) and the selected table row. Never fill a button with it. Other colour is status only.
+- Round and roomy. Buttons, badges and search fields are pills; inputs have a 12px radius. Control sizes: `sm` 32px (inside rows), `md` 40px (default), `lg` 48px (touch screens), `xl` 56px (`BottomCTA`). A table row is 56px or more.
+- Rows carry two lines. Put the name on the first line (`semibold`, `label-strong`) and the detail that tells it from its neighbours on the second (13px, `label-alternative`), instead of adding columns. Lead the row with a thumbnail or swatch only when it is real data about the row.
+- State is a dot. A column of states is `<Badge dot color="…">`: a neutral pill with a coloured dot. Keep tinted or filled badges for the single exception on a screen.
+- Filters above a list are `<Tabs.List variant="pill">`; a search field is `<TextInput variant="pill" type="search">` with a leading icon.
+- Numbers that plan the screen. At most four figures on top (t1, `semibold`, tabular), each one a link to the list behind it. No figure that nobody acts on.
+- Use the full width of a desktop window. Cap only forms (about 420px); lists and tables take the rest. Two cards side by side when the window has room.
+- Shadows: `xs` on cards, `md` and up only on things that float (menu, modal, toast).
+
+Desktop page skeleton:
+
+```tsx
+<PageTitle />                                   {/* t2 bold + one grey line, actions on the right */}
+<Tabs.List variant="pill">…</Tabs.List>         {/* filters, with the search field on the same row */}
+<Card padding="none">
+  <Table interactive>…</Table>                  {/* two-line first cell, <Badge dot> for state */}
+</Card>
+```
 
 ## Which component
 
@@ -90,6 +105,7 @@ Spacing roles: 4–8 inside a group, 12–16 between related items, 20 screen si
 | Screen top bar / section title / list row        | `TopBar` / `SectionHeader` / `ListRow`                  |
 | Separator                                        | `Divider` (`variant="section"` between screen sections) |
 | Tabular data                                     | `Table` with native `thead`/`tbody`/`tr`/`th`/`td`      |
+| A sheet holding one list, form or object         | `Card` (`padding="none"` around a `Table`)              |
 | Swipeable cards                                  | `Carousel`                                              |
 | Expand/collapse                                  | `Collapse`                                              |
 | Reveal on scroll (landing pages only)            | `Reveal`                                                |
@@ -111,7 +127,8 @@ Spacing roles: 4–8 inside a group, 12–16 between related items, 20 screen si
 - `Field` passes `id`, `disabled`, `required`, invalid state and the message link to the control inside it. `error` set means invalid.
 - `Select` and `SegmentedControl` take `items={[{ value, label }]}` and `value` / `defaultValue` / `onValueChange`.
 - Theme: `applyTheme('light' | 'dark' | 'system')` for the whole page; `<ThemeProvider theme>` for a subtree (portalled overlays follow the page theme).
-- Brand colour per project: override the `--shu-color-primary-*` and `--shu-color-focus-ring` variables for both themes after importing `styles.css`.
+- The project's hue: after importing `styles.css`, set `--shu-color-brand-normal`, `-strong`, `-subtle` on `:root, [data-theme]` (point them at palette steps such as `var(--shu-color-orange-500)` and they adapt to dark). Override `--shu-color-primary-*` only if buttons must be coloured too.
+- `Table interactive` adds row hover; `aria-selected` on a `tr` tints it. `Badge dot`, `Tabs.List variant="pill"`, `TextInput variant="pill"`, `ProgressBar color`.
 
 ## Do not produce a generic-looking screen
 
@@ -121,12 +138,12 @@ Decide first, then build: the screen's purpose, its single most important action
 
 Never:
 
-- Gradients, glows, glassmorphism, gradient text, neon on dark. The brand colour is the flat `--shu-color-primary-normal`.
+- Gradients, glows, glassmorphism, gradient text, neon on dark. The brand hue is the flat `--shu-color-brand-normal`.
 - Emoji as icons, bullets or decoration, in UI or in copy. Sparkle icons. An arrow on a button that does not navigate.
-- A card around everything, or a card inside a card. Group with spacing and a `SectionHeader` first; a card is for an object that is acted on by itself.
+- A card around a single sentence, number or button, or a card inside a card. A card is one whole piece of work.
 - Border, shadow and background tint together on one surface. Pick one way to separate it.
 - A coloured strip on the edge of a card. Colour is for real state only.
-- A `Badge` on every row. Badges mark exceptions; when most rows share a state, show it as plain text or not at all. No status dot or "live" indicator without a state behind it.
+- A tinted or filled `Badge` on every row. A state column uses `Badge dot`; tinted badges mark exceptions. No status dot or "live" indicator without a state behind it.
 - Eyebrow labels above headings, decorative numbering (`01`, `02`), centred body text, monospace outside code.
 - Helper text that repeats the label. Keep a description only for what the user cannot guess (a size limit, what the value is used for).
 - Greeting banners, KPI cards nobody asked for, tabs/filters/buttons that do nothing, features that were not requested.

@@ -1,4 +1,4 @@
-import { Badge, Table } from '@jspiner/self-hosted-ui';
+import { Badge, Card, Table, Text } from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
@@ -57,5 +57,48 @@ export const Compact: Story = {
     <Table density="compact" style={{ maxWidth: 560 }}>
       {body}
     </Table>
+  ),
+};
+
+export const InCard: Story = {
+  name: '카드 안에서 쓰기',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '데스크톱에서는 표를 `Card padding="none"` 안에 넣어요. 행을 누를 수 있으면 `interactive`를, 옆 패널이 보여 주는 행에는 `aria-selected`를 줘요. 상태 열은 `Badge dot`이에요.',
+      },
+    },
+  },
+  render: () => (
+    <Card padding="none" style={{ maxWidth: 560 }}>
+      <Table interactive>
+        <thead>
+          <tr>
+            <th>내용</th>
+            <th data-align="end">금액</th>
+            <th>상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([date, name, amount, status], index) => (
+            <tr key={date} aria-selected={index === 0 || undefined}>
+              <th scope="row">
+                {name}
+                <Text as="div" level="st10" weight="regular" color="alternative">
+                  {date}
+                </Text>
+              </th>
+              <td data-align="end">{amount}</td>
+              <td>
+                <Badge dot color={status === '완료' ? 'green' : 'grey'}>
+                  {status}
+                </Badge>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </Card>
   ),
 };

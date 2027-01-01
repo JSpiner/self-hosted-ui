@@ -85,3 +85,25 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+export const Pill: Story = {
+  name: '목록 거르기',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '목록 바로 위에서 그 목록을 거를 때는 `variant="pill"`을 써요. 화면 전체를 바꾸는 탭은 기본 모양을 써요.',
+      },
+    },
+  },
+  render: () => (
+    <Tabs.Root defaultValue="all">
+      <Tabs.List variant="pill">
+        <Tabs.Tab value="all">전체</Tabs.Tab>
+        <Tabs.Tab value="in">입금</Tabs.Tab>
+        <Tabs.Tab value="out">출금</Tabs.Tab>
+      </Tabs.List>
+      {panels}
+    </Tabs.Root>
+  ),
+};
