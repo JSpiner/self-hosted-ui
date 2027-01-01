@@ -6,7 +6,7 @@ Rebuild the look for screens that are used all day: a white page, hairlines inst
 
 Breaking:
 
-- `primary-*` is ink (near-black in light, near-white in dark) instead of blue. Override the six `--shu-color-primary-*` variables to bring a coloured button back.
+- `primary-*` is ink (near-black in light, near-white in dark) instead of blue. Override the four `--shu-color-primary-*` variables to bring a coloured button back.
 - Greys are neutral. `background-alternative` is the quieter surface beside the page, such as a sidebar (`#fafafa` / `#111111`).
 - Type scale is t1 28, t2 24, t3 20, t4 18, t5 16, t6 14, t7 12. The in-between steps are `st1`–`st11`; `st12` and `st13` are gone.
 - Radii: `xs` 4, `sm` 6, `md` 8, `lg` 10, `xl` 12, `2xl` 16.
