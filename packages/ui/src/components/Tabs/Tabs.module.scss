@@ -13,7 +13,7 @@
 }
 
 // Quiet chips for filtering a list: only the current one has a fill.
-.pill {
+.chip {
   gap: var(--shu-space-2);
 
   .tab {
@@ -41,8 +41,7 @@
     }
 
     &:focus-visible {
-      outline-offset: 1px;
-      border-radius: var(--shu-radius-sm);
+      outline-offset: -2px;
     }
   }
 }

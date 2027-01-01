@@ -2,7 +2,7 @@ import { TextArea } from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: '컴포넌트/Text Area',
+  title: '컴포넌트/TextArea',
   component: TextArea,
   tags: ['autodocs'],
   parameters: {

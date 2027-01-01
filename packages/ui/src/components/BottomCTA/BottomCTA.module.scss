@@ -33,5 +33,5 @@
 
 .spacer {
   // The height of a fixed bar with one xl button, so page content can scroll clear of it.
-  height: calc(3.5rem + var(--shu-space-12) + var(--shu-space-16) + env(safe-area-inset-bottom, 0px));
+  height: calc(3.25rem + var(--shu-space-12) + var(--shu-space-16) + env(safe-area-inset-bottom, 0px));
 }

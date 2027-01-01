@@ -8,7 +8,7 @@ const periods = [
 ];
 
 const meta = {
-  title: '컴포넌트/Segmented Control',
+  title: '컴포넌트/SegmentedControl',
   component: SegmentedControl,
   tags: ['autodocs'],
   parameters: {

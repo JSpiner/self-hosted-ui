@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 import { Badge } from './Badge';
+import { Card } from './Card';
 import { Divider } from './Divider';
 import { IconButton } from './IconButton';
 import { Skeleton } from './Skeleton';
@@ -84,4 +85,24 @@ test('Spinner announces its label as a status, or stays silent with label={null}
   expect(screen.getByRole('status')).toHaveTextContent('불러오는 중');
   rerender(<Spinner label={null} />);
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
+});
+
+test('Card renders the requested element and keeps its children', () => {
+  render(
+    <Card as="section" aria-label="배송">
+      내용
+    </Card>,
+  );
+  expect(screen.getByRole('region', { name: '배송' })).toHaveTextContent('내용');
+});
+
+test('Badge dot carries its colour in the dot, not in the text', () => {
+  render(
+    <Badge dot color="orange">
+      새 주문
+    </Badge>,
+  );
+  const badge = screen.getByText('새 주문');
+  expect(badge.style.getPropertyValue('--_dot')).toBe('var(--shu-color-orange-500)');
+  expect(badge.style.getPropertyValue('--_fg')).toBe('');
 });

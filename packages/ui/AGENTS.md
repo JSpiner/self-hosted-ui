@@ -7,7 +7,7 @@ Rules for coding agents (and people) building screens with this design system. F
 Install from the release repository by version tag (the package is not on the npm registry):
 
 ```sh
-npm install github:JSpiner/self-hosted-ui-dist#v0.1.0
+npm install github:JSpiner/self-hosted-ui-dist#v1.0.0
 ```
 
 ```tsx
@@ -36,7 +36,7 @@ Wrap the app in `<ToastProvider>` if anything calls `useToast()`. Requires React
 | Page / section / raised / floating surface | `--shu-color-background-{normal,alternative,elevated,floating}`                         |
 | Control fill                               | `--shu-color-fill-{alternative,normal,strong}`                                          |
 | Border, divider                            | `--shu-color-line-{alternative,normal,strong}`                                          |
-| Main action (ink)                          | `--shu-color-primary-{normal,hover,pressed,label,subtle,subtle-label}`                  |
+| Main action (ink)                          | `--shu-color-primary-{normal,label,subtle,subtle-label}`                                |
 | The project's one hue                      | `--shu-color-brand-{normal,strong,subtle,label}`                                        |
 | Status                                     | `--shu-color-status-{positive,cautionary,negative,info}` (+ `-subtle`)                  |
 | Category colour                            | `--shu-color-accent-{blue,red,orange,yellow,green,teal,purple}-{foreground,background}` |
@@ -63,7 +63,7 @@ Screens are for long daily use, so the frame stays quiet and the content carries
 - Controls. `md` is 32px with an 8px radius and is the desktop default. `sm` (28px) goes inside rows. `lg` (44px) is for touch screens and `Button size="xl"` (52px) for `BottomCTA`. Nothing is pill shaped except `Switch`, `ProgressBar` and avatars.
 - Colour. `primary` is ink (near-black in light, near-white in dark) and fills the one main button. The current nav item and a selected row use a neutral fill (`fill-normal`, `fill-alternative`). Each project owns one hue, `--shu-color-brand-*`, used only for small marks: `ProgressBar color="brand"`, a dot for something new. Other colour is status.
 - Tables. Rows are 40px and one line. Header cells are 12px grey text with no band. Columns people look up (ids, dates) are `label-alternative`; the column people read is `label-strong` `medium`. A state column is `<Badge dot color="…">`, which renders a dot and a word.
-- Filters above a list are `<Tabs.List variant="pill">` (only the current chip has a fill) with a 32px search `TextInput` on the same row.
+- Filters above a list are `<Tabs.List variant="chip">` (only the current chip has a fill) with a 32px search `TextInput` on the same row.
 - Figures. If a screen needs summary numbers, put at most four in one ruled strip, each linking to the list behind it. No separate card per number.
 - Width. Lists and tables use the full window. Cap forms and prose at about 400px.
 
@@ -71,7 +71,7 @@ Desktop page skeleton:
 
 ```tsx
 <header>…</header>                              {/* t3 semibold title, one grey line under it, actions on the right */}
-<Tabs.List variant="pill">…</Tabs.List>         {/* filters, with the search field on the same row */}
+<Tabs.List variant="chip">…</Tabs.List>         {/* filters, with the search field on the same row */}
 <section>
   <h2>…</h2>                                    {/* t6 semibold, 8px above the box */}
   <Card padding="none">
@@ -115,6 +115,14 @@ Desktop page skeleton:
 | Expand/collapse                                  | `Collapse`                                              |
 | Reveal on scroll (landing pages only)            | `Reveal`                                                |
 
+## When nothing fits
+
+Build it in the project with tokens only. Do not restyle a library component's internals to get there.
+
+Then check whether it belongs in this package. Recommend a pull request to https://github.com/JSpiner/self-hosted-ui when all four hold: it is needed by two projects (or three screens of one, and clearly by another); its name and props need no business vocabulary; it cannot be made from existing components plus layout CSS, because it carries behaviour such as keyboard handling, focus or motion; and its shape has settled on a real screen. After the release, replace the project's copy with the package's.
+
+Keep page shells, business-aware compositions (an order status label), thin wrappers (a `Card` with a heading) and one-screen pieces in the project. A missing size, variant or token on an existing component is also a pull request, unless only one project would use it. Full criteria: `CONTRIBUTING.md` in the repository.
+
 ## API notes
 
 - Compound components: `Modal`, `BottomSheet`, `Popover`, `Menu`, `Tabs` are objects with `Root`, `Trigger`, `Content`, etc. `Trigger` and `Close` render a plain button; style it with `render={<Button />}`.
@@ -133,7 +141,7 @@ Desktop page skeleton:
 - `Select` and `SegmentedControl` take `items={[{ value, label }]}` and `value` / `defaultValue` / `onValueChange`.
 - Theme: `applyTheme('light' | 'dark' | 'system')` for the whole page; `<ThemeProvider theme>` for a subtree (portalled overlays follow the page theme).
 - The project's hue: after importing `styles.css`, set `--shu-color-brand-normal`, `-strong`, `-subtle` on `:root, [data-theme]` (point them at palette steps such as `var(--shu-color-orange-500)` and they adapt to dark). Override `--shu-color-primary-*` only if buttons must be coloured too.
-- `Table interactive` adds row hover; `aria-selected` on a `tr` gives it a neutral fill; `compact` makes rows 32px. `Card padding` is `none`, `md` (12/16) or `lg` (20). `Badge dot`, `Tabs.List variant="pill"`, `ProgressBar color`.
+- `Table interactive` adds row hover; `aria-selected` on a `tr` gives it a neutral fill; `density="compact"` makes rows 32px. `Card padding` is `none`, `md` (12/16) or `lg` (20). `Badge dot`, `Tabs.List variant="chip"`, `ProgressBar color`.
 
 ## Do not produce a generic-looking screen
 

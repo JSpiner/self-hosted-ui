@@ -3,7 +3,6 @@
 :root {
   --shu-font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --shu-font-family-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --shu-font-weight-light: 300;
   --shu-font-weight-regular: 400;
   --shu-font-weight-medium: 500;
   --shu-font-weight-semibold: 600;
@@ -198,7 +197,6 @@
   --shu-color-background-normal: #ffffff;
   --shu-color-background-alternative: #fafafa;
   --shu-color-background-elevated: #ffffff;
-  --shu-color-background-elevated-alternative: #f7f7f7;
   --shu-color-background-floating: #ffffff;
   --shu-color-fill-alternative: var(--shu-color-grey-alpha-50);
   --shu-color-fill-normal: var(--shu-color-grey-alpha-100);
@@ -207,8 +205,6 @@
   --shu-color-line-normal: var(--shu-color-grey-alpha-200);
   --shu-color-line-strong: var(--shu-color-grey-alpha-300);
   --shu-color-primary-normal: #171717;
-  --shu-color-primary-hover: #2b2b2b;
-  --shu-color-primary-pressed: #3d3d3d;
   --shu-color-primary-label: #fafafa;
   --shu-color-primary-subtle: var(--shu-color-grey-alpha-100);
   --shu-color-primary-subtle-label: var(--shu-color-grey-900);
@@ -241,12 +237,10 @@
   --shu-color-accent-purple-background: var(--shu-color-purple-50);
   --shu-color-inverse-background: #1f1f1f;
   --shu-color-inverse-label: #ffffff;
-  --shu-color-inverse-primary: var(--shu-color-blue-400);
   --shu-color-static-white: #ffffff;
   --shu-color-static-black: #000000;
   --shu-color-material-dimmer: rgba(0, 0, 0, 0.32);
   --shu-color-interaction-inactive: var(--shu-color-grey-400);
-  --shu-color-interaction-disable: var(--shu-color-grey-100);
   --shu-color-link: var(--shu-color-blue-600);
   --shu-color-focus-ring: var(--shu-color-blue-500);
   --shu-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
@@ -357,7 +351,6 @@
   --shu-color-background-normal: #171717;
   --shu-color-background-alternative: #111111;
   --shu-color-background-elevated: #1f1f1f;
-  --shu-color-background-elevated-alternative: #262626;
   --shu-color-background-floating: #242424;
   --shu-color-fill-alternative: var(--shu-color-grey-alpha-50);
   --shu-color-fill-normal: var(--shu-color-grey-alpha-100);
@@ -366,8 +359,6 @@
   --shu-color-line-normal: var(--shu-color-grey-alpha-200);
   --shu-color-line-strong: var(--shu-color-grey-alpha-300);
   --shu-color-primary-normal: #ededed;
-  --shu-color-primary-hover: #ffffff;
-  --shu-color-primary-pressed: #d6d6d6;
   --shu-color-primary-label: #171717;
   --shu-color-primary-subtle: var(--shu-color-grey-alpha-100);
   --shu-color-primary-subtle-label: var(--shu-color-grey-900);
@@ -400,12 +391,10 @@
   --shu-color-accent-purple-background: var(--shu-color-purple-50);
   --shu-color-inverse-background: #f4f4f4;
   --shu-color-inverse-label: #141414;
-  --shu-color-inverse-primary: var(--shu-color-blue-400);
   --shu-color-static-white: #ffffff;
   --shu-color-static-black: #000000;
   --shu-color-material-dimmer: rgba(0, 0, 0, 0.6);
   --shu-color-interaction-inactive: var(--shu-color-grey-400);
-  --shu-color-interaction-disable: var(--shu-color-grey-100);
   --shu-color-link: var(--shu-color-blue-600);
   --shu-color-focus-ring: var(--shu-color-blue-500);
   --shu-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -517,7 +506,6 @@
     --shu-color-background-normal: #171717;
     --shu-color-background-alternative: #111111;
     --shu-color-background-elevated: #1f1f1f;
-    --shu-color-background-elevated-alternative: #262626;
     --shu-color-background-floating: #242424;
     --shu-color-fill-alternative: var(--shu-color-grey-alpha-50);
     --shu-color-fill-normal: var(--shu-color-grey-alpha-100);
@@ -526,8 +514,6 @@
     --shu-color-line-normal: var(--shu-color-grey-alpha-200);
     --shu-color-line-strong: var(--shu-color-grey-alpha-300);
     --shu-color-primary-normal: #ededed;
-    --shu-color-primary-hover: #ffffff;
-    --shu-color-primary-pressed: #d6d6d6;
     --shu-color-primary-label: #171717;
     --shu-color-primary-subtle: var(--shu-color-grey-alpha-100);
     --shu-color-primary-subtle-label: var(--shu-color-grey-900);
@@ -560,12 +546,10 @@
     --shu-color-accent-purple-background: var(--shu-color-purple-50);
     --shu-color-inverse-background: #f4f4f4;
     --shu-color-inverse-label: #141414;
-    --shu-color-inverse-primary: var(--shu-color-blue-400);
     --shu-color-static-white: #ffffff;
     --shu-color-static-black: #000000;
     --shu-color-material-dimmer: rgba(0, 0, 0, 0.6);
     --shu-color-interaction-inactive: var(--shu-color-grey-400);
-    --shu-color-interaction-disable: var(--shu-color-grey-100);
     --shu-color-link: var(--shu-color-blue-600);
     --shu-color-focus-ring: var(--shu-color-blue-500);
     --shu-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);

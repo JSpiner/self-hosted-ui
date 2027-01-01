@@ -95,18 +95,10 @@ export function Carousel({
       </ul>
       {showControls && slides.length > 1 && (
         <div className={styles.controls}>
-          <IconButton
-            aria-label="이전"
-            className={cx(index === 0 && styles.hidden)}
-            onClick={() => scrollTo(index - 1)}
-          >
+          <IconButton aria-label="이전" disabled={index === 0} onClick={() => scrollTo(index - 1)}>
             <ChevronLeftIcon />
           </IconButton>
-          <IconButton
-            aria-label="다음"
-            className={cx(index >= last && styles.hidden)}
-            onClick={() => scrollTo(index + 1)}
-          >
+          <IconButton aria-label="다음" disabled={index >= last} onClick={() => scrollTo(index + 1)}>
             <ChevronRightIcon />
           </IconButton>
         </div>

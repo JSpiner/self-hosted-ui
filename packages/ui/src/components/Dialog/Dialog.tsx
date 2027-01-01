@@ -30,7 +30,7 @@ function DialogFrame({
   cancelLabel,
   onCancel,
   tone = 'primary',
-}: ConfirmDialogProps & { cancelLabel?: string }) {
+}: ConfirmDialogProps) {
   return (
     <BaseAlertDialog.Root open={open} onOpenChange={(next) => onOpenChange(next)}>
       <BaseAlertDialog.Portal>

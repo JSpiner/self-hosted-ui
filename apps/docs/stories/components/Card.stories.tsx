@@ -20,7 +20,7 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-const Canvas = ({ children }: { children: ReactNode }) => (
+const Column = ({ children }: { children: ReactNode }) => (
   <div
     style={{
       display: 'grid',
@@ -35,7 +35,7 @@ const Canvas = ({ children }: { children: ReactNode }) => (
 export const Basic: Story = {
   name: '기본',
   render: () => (
-    <Canvas>
+    <Column>
       <Card as="section">
         <div style={{ display: 'grid', gap: 20 }}>
           <Text as="h3" level="t6" weight="semibold" color="strong">
@@ -49,7 +49,7 @@ export const Basic: Story = {
           </div>
         </div>
       </Card>
-    </Canvas>
+    </Column>
   ),
 };
 
@@ -59,16 +59,16 @@ export const Padding: Story = {
     docs: {
       description: {
         story:
-          '`lg`(24px)가 기본이에요. 좁은 카드에는 `md`(16px)를, 표나 행 목록처럼 가장자리까지 닿아야 하는 내용에는 `none`을 써요.',
+          '`lg`(20px)가 기본이에요. 행이 몇 줄뿐인 카드에는 `md`(위아래 12px, 좌우 16px)를, 표나 행 목록처럼 가장자리까지 닿아야 하는 내용에는 `none`을 써요.',
       },
     },
   },
   render: () => (
-    <Canvas>
+    <Column>
       <Card padding="lg">lg</Card>
       <Card padding="md">md</Card>
       <Card padding="none">none</Card>
-    </Canvas>
+    </Column>
   ),
 };
 
@@ -78,12 +78,12 @@ export const Flat: Story = {
     docs: {
       description: {
         story:
-          '카드 안에 카드를 넣지 않아요. 안에서 한 묶음을 따로 보여 줘야 하면 테두리가 없는 `variant="flat"`을 써요.',
+          '카드 안에 카드를 넣지 않아요. 안에서 요약 한 묶음을 따로 보여 줘야 하면 테두리가 없는 `variant="flat"`을 써요.',
       },
     },
   },
   render: () => (
-    <Canvas>
+    <Column>
       <Card>
         <div style={{ display: 'grid', gap: 16 }}>
           <Text as="h3" level="t6" weight="semibold" color="strong">
@@ -99,6 +99,6 @@ export const Flat: Story = {
           </Card>
         </div>
       </Card>
-    </Canvas>
+    </Column>
   ),
 };

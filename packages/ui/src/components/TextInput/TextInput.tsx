@@ -4,8 +4,8 @@ import { useFieldControl } from '../Field/Field';
 import styles from './TextInput.module.scss';
 
 export interface TextInputProps extends Omit<ComponentPropsWithRef<'input'>, 'size'> {
-  /** `box` is a framed field; `pill` is the same with round ends, for search; `line` is an underline, for large single-question screens. */
-  variant?: 'box' | 'pill' | 'line';
+  /** `box` is a framed field; `line` is an underline, for large single-question screens. */
+  variant?: 'box' | 'line';
   size?: 'md' | 'lg';
   /** Marks the value as wrong. Inside a `Field` with an `error` this is set for you. */
   invalid?: boolean;

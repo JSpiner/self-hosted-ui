@@ -9,7 +9,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 ## 컴포넌트가 처리하는 것
 
 - 키보드 조작. Tab으로 이동하고 Enter와 Space로 실행해요. 메뉴, 라디오, 탭, 슬라이더는 화살표 키로 움직여요.
-- 초점 표시. 키보드로 이동할 때만 파란 테두리가 보여요. 화면이 무채색이라 초점은 색으로 표시해요.
+- 초점 표시. 키보드로 이동할 때만 파란 테두리가 보여요. 입력창과 선택 상자는 테두리가 진해지고 옅은 테가 둘러져요.
 - 모달, 바텀시트, 다이얼로그가 열리면 초점을 안에 가둬요. 닫히면 열었던 버튼으로 초점을 돌려보내요.
 - 역할과 상태. `role`, `aria-expanded`, `aria-invalid`, `aria-busy` 등을 넣어요.
 - `Field`가 라벨, 도움말, 오류 문구를 입력창과 연결해요.
@@ -37,7 +37,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 ### 제목 순서
 
-`TopBar`의 제목이 h1이고 `SectionHeader`가 h2예요. `as`로 바꿀 수 있어요. 모양 때문에 단계를 건너뛰지 않아요. 모양은 `Text`의 `level`로 따로 정해요.
+`TopBar`의 제목이 h1이고 `SectionHeader`가 h2예요. `SectionHeader`는 `as`로 단계를 바꿀 수 있어요. 모양 때문에 단계를 건너뛰지 않아요. 모양은 `Text`의 `level`로 따로 정해요.
 
 ### 색만으로 전하지 않기
 

@@ -40,7 +40,7 @@ body {
   box-sizing: border-box;
   height: 100dvh;
   padding: var(--shu-space-12) var(--shu-space-8);
-  border-inline-end: 1px solid var(--shu-color-line-alternative);
+  border-inline-end: var(--shu-border-width) solid var(--shu-color-line-alternative);
   background: var(--shu-color-background-alternative);
 }
 
@@ -395,7 +395,7 @@ body {
 .admin-figures {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--shu-color-line-normal);
+  border: var(--shu-border-width) solid var(--shu-color-line-normal);
   border-radius: var(--shu-radius-xl);
   overflow: hidden;
 }
@@ -409,7 +409,7 @@ body {
 }
 
 .admin-figure + .admin-figure {
-  border-inline-start: 1px solid var(--shu-color-line-alternative);
+  border-inline-start: var(--shu-border-width) solid var(--shu-color-line-alternative);
 }
 
 .admin-page a.admin-figure:hover {
@@ -458,7 +458,7 @@ body {
   min-width: 0;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .admin-split {
     grid-template-columns: minmax(0, 3fr) minmax(380px, 2fr);
   }
@@ -474,7 +474,7 @@ body {
 
 .admin-notes li + li,
 .admin-roast li + li {
-  border-top: 1px solid var(--shu-color-line-alternative);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
 }
 
 .admin-page .admin-notes a {
@@ -614,7 +614,7 @@ body {
   justify-content: end;
   gap: var(--shu-space-4) var(--shu-space-32);
   padding: var(--shu-space-12) var(--shu-space-16);
-  border-top: 1px solid var(--shu-color-line-alternative);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
   color: var(--shu-color-label-neutral);
   font-variant-numeric: tabular-nums;
 }
@@ -715,7 +715,7 @@ body {
 
 .admin-group + .admin-group {
   padding-top: var(--shu-space-24);
-  border-top: 1px solid var(--shu-color-line-alternative);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
 }
 
 .admin-group-head {
@@ -752,7 +752,7 @@ body {
   }
 
   .admin-figure:nth-child(n + 3) {
-    border-top: 1px solid var(--shu-color-line-alternative);
+    border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
   }
 }
 
@@ -770,7 +770,7 @@ body {
     height: auto;
     padding: var(--shu-space-8) var(--shu-space-12);
     border-inline-end: 0;
-    border-bottom: 1px solid var(--shu-color-line-alternative);
+    border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
     overflow-x: auto;
   }
 

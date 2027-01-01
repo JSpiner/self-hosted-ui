@@ -2,7 +2,7 @@ import { BottomSheet, Button, ListRow } from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: '컴포넌트/Bottom Sheet',
+  title: '컴포넌트/BottomSheet',
   component: BottomSheet.Content,
   tags: ['autodocs'],
   parameters: {
@@ -34,7 +34,7 @@ export const Description: Story = {
   name: '부제목 붙이기',
   render: () => (
     <BottomSheet.Root>
-      <BottomSheet.Trigger render={<Button variant="weak" />}>BottomSheet 열기</BottomSheet.Trigger>
+      <BottomSheet.Trigger render={<Button variant="outline" />}>BottomSheet 열기</BottomSheet.Trigger>
       <BottomSheet.Content title="정렬 기준" description="아래로 끌어서 닫을 수 있어요.">
         최신순으로 보여 주고 있어요.
       </BottomSheet.Content>
@@ -46,7 +46,7 @@ export const Cta: Story = {
   name: 'CTA 붙이기',
   render: () => (
     <BottomSheet.Root>
-      <BottomSheet.Trigger render={<Button variant="weak" />}>BottomSheet 열기</BottomSheet.Trigger>
+      <BottomSheet.Trigger render={<Button variant="outline" />}>BottomSheet 열기</BottomSheet.Trigger>
       <BottomSheet.Content
         title="약관에 동의해 주세요"
         footer={<BottomSheet.Close render={<Button size="xl" />}>동의하기</BottomSheet.Close>}
@@ -61,12 +61,12 @@ export const DoubleCta: Story = {
   name: 'Double CTA 붙이기',
   render: () => (
     <BottomSheet.Root>
-      <BottomSheet.Trigger render={<Button variant="weak" />}>BottomSheet 열기</BottomSheet.Trigger>
+      <BottomSheet.Trigger render={<Button variant="outline" />}>BottomSheet 열기</BottomSheet.Trigger>
       <BottomSheet.Content
         title="알림을 켤까요?"
         footer={
           <>
-            <BottomSheet.Close render={<Button size="xl" variant="weak" color="neutral" />}>나중에</BottomSheet.Close>
+            <BottomSheet.Close render={<Button size="xl" variant="outline" />}>나중에</BottomSheet.Close>
             <BottomSheet.Close render={<Button size="xl" />}>켜기</BottomSheet.Close>
           </>
         }
@@ -81,7 +81,7 @@ export const Options: Story = {
   name: '선택지 보여주기',
   render: () => (
     <BottomSheet.Root>
-      <BottomSheet.Trigger render={<Button variant="weak" />}>BottomSheet 열기</BottomSheet.Trigger>
+      <BottomSheet.Trigger render={<Button variant="outline" />}>BottomSheet 열기</BottomSheet.Trigger>
       <BottomSheet.Content title="정렬 기준">
         <div style={{ margin: '0 -24px' }}>
           {['최신순', '금액 높은 순', '이름순'].map((label) => (

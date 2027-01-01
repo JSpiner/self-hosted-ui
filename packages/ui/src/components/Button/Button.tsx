@@ -6,9 +6,11 @@ export type ButtonColor = 'primary' | 'neutral' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
 
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
-  /** `fill` is the solid, high-emphasis style; `weak` is a tinted, lower-emphasis one. */
+  /** `fill` is the one main action; `outline` is the second action beside it; `weak` is a tinted button for several low-key actions in a row. */
   variant?: ButtonVariant;
+  /** `danger` is for actions that cannot be undone. */
   color?: ButtonColor;
+  /** `md` (32px) is the desktop default, `sm` (28px) goes inside rows, `lg` (44px) is for touch screens, `xl` (52px) for the mobile bottom action. */
   size?: ButtonSize;
   /** Stretch to the width of the container. */
   fullWidth?: boolean;
@@ -51,7 +53,7 @@ export function Button({
       className={classes}
       disabled={disabled}
       // A loading button stays focusable so focus is not lost mid-submit; it only ignores clicks.
-      aria-disabled={loading || undefined}
+      aria-disabled={loading || rest['aria-disabled']}
       aria-busy={loading || undefined}
       data-loading={loading ? '' : undefined}
       onClick={loading ? (event) => event.preventDefault() : onClick}

@@ -7,7 +7,7 @@ export const fontFamily = {
   mono: 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
 } as const;
 
-export const fontWeight = { light: 300, regular: 400, medium: 500, semibold: 600, bold: 700 } as const;
+export const fontWeight = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const;
 
 /**
  * Type scale in px as [font size, line height].

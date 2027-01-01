@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BackIcon, HeartIcon, Phone } from '../helpers';
 
 const meta = {
-  title: '컴포넌트/Top',
+  title: '컴포넌트/TopBar',
   component: TopBar,
   tags: ['autodocs'],
   parameters: {

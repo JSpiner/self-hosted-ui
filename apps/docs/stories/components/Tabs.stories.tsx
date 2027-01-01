@@ -2,7 +2,7 @@ import { Tabs } from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: '컴포넌트/Tab',
+  title: '컴포넌트/Tabs',
   component: Tabs.List,
   tags: ['autodocs'],
   parameters: {
@@ -86,19 +86,19 @@ export const Disabled: Story = {
   ),
 };
 
-export const Pill: Story = {
+export const Chip: Story = {
   name: '목록 거르기',
   parameters: {
     docs: {
       description: {
         story:
-          '목록 바로 위에서 그 목록을 거를 때는 `variant="pill"`을 써요. 화면 전체를 바꾸는 탭은 기본 모양을 써요.',
+          '목록 바로 위에서 그 목록을 거를 때는 `variant="chip"`을 써요. 화면 전체를 바꾸는 탭은 기본 모양을 써요.',
       },
     },
   },
   render: () => (
     <Tabs.Root defaultValue="all">
-      <Tabs.List variant="pill">
+      <Tabs.List variant="chip">
         <Tabs.Tab value="all">전체</Tabs.Tab>
         <Tabs.Tab value="in">입금</Tabs.Tab>
         <Tabs.Tab value="out">출금</Tabs.Tab>

@@ -20,7 +20,7 @@ type Story = StoryObj;
 
 const stack = { display: 'grid', gap: 8 } as const;
 
-export const Basic: Story = { name: '기본', render: () => <Text>본문은 t5를 써요.</Text> };
+export const Basic: Story = { name: '기본', render: () => <Text>모바일 본문은 t5, 데스크톱 본문은 t6을 써요.</Text> };
 
 export const Level: Story = {
   name: '크기 조정하기',

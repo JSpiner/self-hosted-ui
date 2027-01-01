@@ -88,7 +88,7 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
         }}
       >
         <div className="admin-toolbar">
-          <Tabs.List variant="pill">
+          <Tabs.List variant="chip">
             {tabs.map((item) => {
               const count = item.counted ? orders.filter((order) => inTab(order, item.value)).length : 0;
               return (

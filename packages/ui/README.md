@@ -10,8 +10,8 @@ A React design system for building several projects with one consistent look: de
 The package is not on the npm registry. It is released to a GitHub repository, [self-hosted-ui-dist](https://github.com/JSpiner/self-hosted-ui-dist), and installed from a version tag:
 
 ```sh
-npm install github:JSpiner/self-hosted-ui-dist#v0.1.0
-# or: bun add github:JSpiner/self-hosted-ui-dist#v0.1.0
+npm install github:JSpiner/self-hosted-ui-dist#v1.0.0
+# or: bun add github:JSpiner/self-hosted-ui-dist#v1.0.0
 ```
 
 It installs under its own name, `@jspiner/self-hosted-ui`, so imports look the same as for any package. To upgrade, install again with the new tag.
@@ -34,7 +34,7 @@ The stylesheet is imported once, at the app entry. The font is not bundled: load
 | Actions  | `Button`, `TextButton`, `IconButton`, `BottomCTA`, `Menu`                                                    |
 | Forms    | `Field`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
 | Overlays | `Modal`, `BottomSheet`, `AlertDialog`, `ConfirmDialog`, `Popover`, `Tooltip`, `useToast`                     |
-| Display  | `Text`, `Badge`, `Divider`, `Table`, `Skeleton`, `Spinner`, `ProgressBar`                                    |
+| Display  | `Text`, `Badge`, `Card`, `Divider`, `Table`, `Skeleton`, `Spinner`, `ProgressBar`                            |
 | Layout   | `TopBar`, `SectionHeader`, `ListRow`, `Tabs`                                                                 |
 | Motion   | `AnimatedNumber`, `Collapse`, `Reveal`, `Carousel`                                                           |
 
@@ -68,7 +68,7 @@ const style = { color: cssVar('color-label-normal'), padding: cssVar('space-16')
 | --------------- | -------------------------------------------------------------------------------------------------- | -------------------------- |
 | Palette         | `--shu-color-{grey,blue,red,orange,yellow,green,teal,purple}-{50…900}`, `--shu-color-grey-alpha-*` | Changes per theme          |
 | Semantic colour | `--shu-color-{label,background,fill,line,primary,brand,status,accent,inverse,static}-*`            | Use these in components    |
-| Type            | `--shu-typo-{t1…t7,st1…st13}-{size,line-height}`, `--shu-font-weight-*`                            |                            |
+| Type            | `--shu-typo-{t1…t7,st1…st11}-{size,line-height}`, `--shu-font-weight-*`                            |                            |
 | Space           | `--shu-space-{0,2,4,6,8,10,12,16,20,24,32,40,48,64}`                                               | Named by px, valued in rem |
 | Radius          | `--shu-radius-{xs,sm,md,lg,xl,2xl,full}`                                                           |                            |
 | Shadow          | `--shu-shadow-{xs,sm,md,lg,xl}`                                                                    | Changes per theme          |

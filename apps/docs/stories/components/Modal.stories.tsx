@@ -34,7 +34,7 @@ export const Description: Story = {
   name: '부제목 붙이기',
   render: () => (
     <Modal.Root>
-      <Modal.Trigger render={<Button variant="weak" />}>모달 열기</Modal.Trigger>
+      <Modal.Trigger render={<Button variant="outline" />}>모달 열기</Modal.Trigger>
       <Modal.Content title="배송지 변경" description="주문 후에는 배송지를 바꿀 수 없어요.">
         서울특별시 중구 세종대로 110
       </Modal.Content>
@@ -49,12 +49,12 @@ export const Footer: Story = {
   },
   render: () => (
     <Modal.Root>
-      <Modal.Trigger render={<Button variant="weak" />}>모달 열기</Modal.Trigger>
+      <Modal.Trigger render={<Button variant="outline" />}>모달 열기</Modal.Trigger>
       <Modal.Content
         title="배송지 변경"
         footer={
           <>
-            <Modal.Close render={<Button variant="weak" color="neutral" size="md" />}>취소</Modal.Close>
+            <Modal.Close render={<Button variant="outline" size="md" />}>취소</Modal.Close>
             <Modal.Close render={<Button size="md" />}>저장</Modal.Close>
           </>
         }
@@ -71,7 +71,7 @@ export const Size: Story = {
     <div style={{ display: 'flex', gap: 12 }}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Modal.Root key={size}>
-          <Modal.Trigger render={<Button variant="weak" color="neutral" />}>{size}</Modal.Trigger>
+          <Modal.Trigger render={<Button variant="outline" />}>{size}</Modal.Trigger>
           <Modal.Content title={`${size} 크기`} size={size}>
             내용의 양에 맞는 너비를 골라요.
           </Modal.Content>

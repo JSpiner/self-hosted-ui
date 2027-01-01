@@ -14,12 +14,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 | --- | --- |
 | `duration-feedback` | 누름, 호버, 체크처럼 곧바로 돌아오는 반응. 0.12초예요 |
 | `duration-fade` | 배경 막처럼 투명도만 바뀌는 것 |
-| `duration-disclosure` / `-exit` | 메뉴, 툴팁, 팝오버 |
-| `duration-surface` / `-exit` | 모달, 토스트 |
+| `duration-disclosure` / `-exit` | 메뉴, 팝오버, 선택 목록. 툴팁은 나타날 때만 써요 |
+| `duration-surface` / `-exit` | 모달, 다이얼로그. 토스트는 나타날 때만 써요 |
 | `duration-sheet` / `-exit` | 바텀시트 |
 | `duration-move` | 스위치 손잡이처럼 자리를 옮기는 것 |
 
-사라지는 움직임은 나타나는 움직임보다 짧거나 같아요. 사용자는 이미 다음 일로 넘어갔기 때문이에요.
+사라지는 움직임은 나타나는 움직임보다 짧거나 같아요. 사용자는 이미 다음 일로 넘어갔기 때문이에요. 바텀시트만 예외로, 손으로 끌어내리는 거리가 길어서 사라질 때가 조금 더 길어요.
 
 ## 스프링
 
@@ -48,7 +48,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 ## 규칙
 
-- `transform`과 `opacity`만 움직여요. 너비나 위치 속성을 움직이면 끊겨요. 높이를 펼쳐야 하면 `Collapse`를 써요.
-- 움직임을 줄이는 설정을 따라요. 모든 컴포넌트는 `prefers-reduced-motion`에서 이동과 크기 변화를 끄고 투명도 변화만 남겨요. 직접 만든 움직임에도 같은 처리를 해요. JS에서는 `usePrefersReducedMotion()`으로 확인해요.
+- 되도록 `transform`과 `opacity`만 움직여요. 너비나 위치 속성을 움직이면 끊기기 쉬워요. 진행 막대나 탭 표시선처럼 작은 요소의 너비는 예외예요. 높이를 펼쳐야 하면 `Collapse`를 써요.
+- 움직임을 줄이는 설정을 따라요. 모달, 메뉴, 탭처럼 크게 움직이는 컴포넌트는 `prefers-reduced-motion`에서 이동과 크기 변화를 끄고 투명도 변화만 남겨요. 직접 만든 움직임에도 같은 처리를 해요. JS에서는 `usePrefersReducedMotion()`으로 확인해요.
 - 끝없이 반복하지 않아요. 반복 애니메이션은 로딩 표시(`Spinner`, `Skeleton`, 값 없는 `ProgressBar`)에만 써요.
 - 자주 보는 것일수록 짧게 해요. 하루에 수십 번 여는 메뉴에 0.5초짜리 움직임은 방해가 돼요.

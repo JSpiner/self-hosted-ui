@@ -17,7 +17,7 @@
   th,
   td {
     // A minimum content height keeps rows even (40px) whether a cell holds text, a badge or a small control.
-    height: 1.5rem;
+    height: calc(1.5rem - var(--shu-border-width));
     padding: var(--shu-space-8) var(--shu-space-12);
     border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
     text-align: start;
@@ -26,8 +26,7 @@
 
   thead th {
     // No header band: the column names are small grey text above one hairline.
-    height: 1rem;
-    padding-block: var(--shu-space-8);
+    height: calc(1rem - var(--shu-border-width));
     color: var(--shu-color-label-alternative);
     font-weight: var(--shu-font-weight-regular);
     white-space: nowrap;
@@ -46,7 +45,7 @@
 
   // The row a side panel or a selection is about.
   tbody tr[aria-selected="true"] {
-    background: var(--shu-color-fill-alternative);
+    background: var(--shu-color-fill-normal);
   }
 
   [data-align="end"] {
@@ -72,11 +71,12 @@
 .compact {
   th,
   td {
-    height: 1.25rem;
+    height: calc(1.25rem - var(--shu-border-width));
     padding: var(--shu-space-6) var(--shu-space-12);
   }
 
   thead th {
-    height: 1rem;
+    height: calc(1rem - var(--shu-border-width));
+    padding-block: var(--shu-space-8);
   }
 }

@@ -1,6 +1,6 @@
 /**
  * Global colour palette. The chromatic families follow the Toss colour scale (light and dark).
- * The greys are neutral, with no hue, so the interface reads as ink on paper and colour is left for state.
+ * The greys are neutral, with no hue, so colour is left for state.
  * Each family is "adaptive": the same step name resolves to a different value per theme,
  * so step 900 is always the strongest contrast against the background.
  */

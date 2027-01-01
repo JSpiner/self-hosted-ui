@@ -10,7 +10,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: 'weak' | 'fill';
   color?: BadgeColor;
   size?: 'sm' | 'md' | 'lg';
-  /** Shows the colour as a dot on a neutral pill. Use it when a whole column carries a state. */
+  /** Shows a coloured dot and the word, with no chip behind them. Use it when a whole column carries a state. */
   dot?: boolean;
 }
 
@@ -44,11 +44,7 @@ export function Badge({
   ...rest
 }: BadgeProps) {
   const vars = dot
-    ? {
-        '--_bg': 'var(--shu-color-fill-normal)',
-        '--_fg': 'var(--shu-color-label-normal)',
-        '--_dot': color === 'grey' ? 'var(--shu-color-label-assistive)' : `var(--shu-color-${color}-500)`,
-      }
+    ? { '--_dot': color === 'grey' ? 'var(--shu-color-label-assistive)' : `var(--shu-color-${color}-500)` }
     : colorVars(variant, color);
   return (
     <span

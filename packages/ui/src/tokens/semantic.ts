@@ -33,7 +33,6 @@ export const semanticColors = {
   'background-normal': { light: '#ffffff', dark: '#171717' },
   'background-alternative': { light: '#fafafa', dark: '#111111' },
   'background-elevated': { light: '#ffffff', dark: '#1f1f1f' },
-  'background-elevated-alternative': { light: '#f7f7f7', dark: '#262626' },
   'background-floating': { light: '#ffffff', dark: '#242424' },
 
   // Translucent fills for controls sitting on any surface.
@@ -47,10 +46,8 @@ export const semanticColors = {
   'line-strong': ref('greyAlpha', 300),
 
   // The main action colour. It is ink, not a hue: black on light, near-white on dark.
-  // A project that has a brand colour overrides these six.
+  // A project whose buttons must be coloured overrides these four.
   'primary-normal': { light: '#171717', dark: '#ededed' },
-  'primary-hover': { light: '#2b2b2b', dark: '#ffffff' },
-  'primary-pressed': { light: '#3d3d3d', dark: '#d6d6d6' },
   'primary-label': { light: '#fafafa', dark: '#171717' },
   'primary-subtle': ref('greyAlpha', 100),
   'primary-subtle-label': ref('grey', 900),
@@ -78,7 +75,6 @@ export const semanticColors = {
   // A surface with the opposite polarity of the page (tooltips, toasts).
   'inverse-background': { light: '#1f1f1f', dark: '#f4f4f4' },
   'inverse-label': { light: '#ffffff', dark: '#141414' },
-  'inverse-primary': ref('blue', 400),
 
   // Never change with the theme.
   'static-white': '#ffffff',
@@ -87,7 +83,6 @@ export const semanticColors = {
   'material-dimmer': { light: 'rgba(0, 0, 0, 0.32)', dark: 'rgba(0, 0, 0, 0.6)' },
 
   'interaction-inactive': ref('grey', 400),
-  'interaction-disable': ref('grey', 100),
 
   // Links inside running text, the one place a hue marks something to press.
   link: ref('blue', 600),

@@ -32,6 +32,7 @@
 
   &[data-ending-style] {
     transition-duration: var(--shu-duration-surface-exit);
+    transition-timing-function: var(--shu-easing-exit);
   }
 
   @include reduced-motion {

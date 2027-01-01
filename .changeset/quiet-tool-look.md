@@ -1,5 +1,5 @@
 ---
-'@jspiner/self-hosted-ui': minor
+'@jspiner/self-hosted-ui': major
 ---
 
 Rebuild the look for screens that are used all day: a white page, hairlines instead of shadows, 14px type, 32px controls and an ink-coloured main action.
@@ -11,14 +11,15 @@ Breaking:
 - Type scale is t1 28, t2 24, t3 20, t4 18, t5 16, t6 14, t7 12. The in-between steps are `st1`–`st11`; `st12` and `st13` are gone.
 - Radii: `xs` 4, `sm` 6, `md` 8, `lg` 10, `xl` 12, `2xl` 16.
 - `Button`, `TextInput` and `Select` default to `size="md"` (32px). Button sizes are 28 / 32 / 44 / 52; `TextInput` and `Select` are 32 / 44; `IconButton` is 28 / 32 / 44.
-- `Table` rows are 40px (32px with `compact`), with a 12px header and no header band.
+- `Table` rows are 40px (32px with `density="compact"`), with a 12px header and no header band.
 - `Checkbox`, `Radio`, `Switch` and `SegmentedControl` are smaller.
 - `duration-feedback` is 0.12s.
+- Removed tokens: `primary-hover`, `primary-pressed`, `background-elevated-alternative`, `inverse-primary`, `interaction-disable`, and the `light` font weight.
 
 Added:
 
 - `Card` (`padding`, `variant="flat"`): a hairline box for one list, form or object.
-- `Button variant="outline"`.
+- `Button variant="outline"`. `IconButton variant="border"` is renamed `outline`.
 - `--shu-color-brand-{normal,strong,subtle,label}`: the one hue a project owns. Dark-mode token rules no longer outrank a plain `:root` override.
 - `--shu-color-link`, `--shu-shadow-xs`, `--shu-tracking-tight`.
-- `Badge dot`, `Tabs.List variant="pill"`, `TextInput variant="pill"`, `Table interactive` and selected rows (`aria-selected`), `ProgressBar color`.
+- `Badge dot`, `Tabs.List variant="chip"`, `Table interactive` and selected rows (`aria-selected`), `ProgressBar color`.

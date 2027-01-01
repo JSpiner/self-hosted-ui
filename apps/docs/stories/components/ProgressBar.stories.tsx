@@ -2,7 +2,7 @@ import { ProgressBar } from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: '컴포넌트/Progress Bar',
+  title: '컴포넌트/ProgressBar',
   component: ProgressBar,
   tags: ['autodocs'],
   parameters: {

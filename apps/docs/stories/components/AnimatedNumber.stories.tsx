@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Row } from '../helpers';
 
 const meta = {
-  title: '컴포넌트/Animated Number',
+  title: '컴포넌트/AnimatedNumber',
   component: AnimatedNumber,
   tags: ['autodocs'],
   parameters: {
@@ -26,7 +26,7 @@ export const Basic: Story = {
     const [value, setValue] = useState(128400);
     return (
       <div style={{ display: 'grid', gap: 12 }}>
-        <Text as="p" level="t1" weight="bold" color="strong">
+        <Text as="p" level="t3" weight="semibold" color="strong">
           <AnimatedNumber value={value} />원
         </Text>
         <Row>
@@ -46,7 +46,7 @@ export const Format: Story = {
   name: '형식 정하기',
   parameters: { docs: { description: { story: '`format`은 `Intl.NumberFormat`의 옵션이에요.' } } },
   render: () => (
-    <Text as="p" level="t3" weight="bold" color="strong">
+    <Text as="p" level="t3" weight="semibold" color="strong">
       <AnimatedNumber value={0.274} format={{ style: 'percent', maximumFractionDigits: 1 }} />
     </Text>
   ),

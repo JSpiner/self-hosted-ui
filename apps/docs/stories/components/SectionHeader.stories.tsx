@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Phone } from '../helpers';
 
 const meta = {
-  title: '컴포넌트/Section Header',
+  title: '컴포넌트/SectionHeader',
   component: SectionHeader,
   tags: ['autodocs'],
   parameters: {

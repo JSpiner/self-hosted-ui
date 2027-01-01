@@ -41,7 +41,9 @@ const body = (
           <th scope="row">{name}</th>
           <td data-align="end">{amount}</td>
           <td>
-            <Badge color={status === '완료' ? 'green' : 'grey'}>{status}</Badge>
+            <Badge dot color={status === '완료' ? 'green' : 'grey'}>
+              {status}
+            </Badge>
           </td>
         </tr>
       ))}

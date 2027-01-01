@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Row } from '../helpers';
 
 const meta = {
-  title: '컴포넌트/Text Button',
+  title: '컴포넌트/TextButton',
   component: TextButton,
   tags: ['autodocs'],
   parameters: {

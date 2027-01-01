@@ -2,7 +2,7 @@ import { TextInput } from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
-  title: '컴포넌트/Text Input',
+  title: '컴포넌트/TextInput',
   component: TextInput,
   tags: ['autodocs'],
   parameters: {
@@ -30,15 +30,13 @@ export const Variant: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          '`box`가 기본이에요. `pill`은 양 끝이 둥근 검색창이 필요할 때, `line`은 한 화면에서 질문 하나만 크게 받을 때 써요.',
+        story: '`box`가 기본이에요. `line`은 한 화면에서 질문 하나만 크게 받을 때 써요.',
       },
     },
   },
   render: () => (
     <div style={box}>
       <TextInput aria-label="금액" variant="box" placeholder="box" />
-      <TextInput aria-label="찾기" variant="pill" type="search" placeholder="이름이나 주문 번호" />
       <TextInput aria-label="금액" variant="line" placeholder="얼마를 보낼까요?" />
     </div>
   ),

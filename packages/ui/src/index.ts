@@ -37,4 +37,5 @@ export * from './components/Toast';
 export * from './components/Tooltip';
 export * from './components/TopBar';
 export { applyTheme, type Theme, ThemeProvider, type ThemeProviderProps } from './theme/ThemeProvider';
+export type { TypographyLevel } from './tokens/scale';
 export { usePrefersReducedMotion } from './utils/usePrefersReducedMotion';

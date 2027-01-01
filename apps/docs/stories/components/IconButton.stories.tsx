@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { HeartIcon, Row } from '../helpers';
 
 const meta = {
-  title: '컴포넌트/Icon Button',
+  title: '컴포넌트/IconButton',
   component: IconButton,
   tags: ['autodocs'],
   parameters: {
@@ -54,7 +54,7 @@ export const Variant: Story = {
   name: '형태',
   render: () => (
     <Row>
-      {(['clear', 'fill', 'border'] as const).map((variant) => (
+      {(['clear', 'fill', 'outline'] as const).map((variant) => (
         <IconButton key={variant} aria-label="좋아요" variant={variant}>
           <HeartIcon />
         </IconButton>

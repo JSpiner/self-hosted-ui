@@ -10,8 +10,8 @@ A React design system for building several projects with one consistent look: de
 The package is not on the npm registry. It is released to a GitHub repository, [self-hosted-ui-dist](https://github.com/JSpiner/self-hosted-ui-dist), and installed from a version tag:
 
 ```sh
-npm install github:JSpiner/self-hosted-ui-dist#v0.1.0
-# or: bun add github:JSpiner/self-hosted-ui-dist#v0.1.0
+npm install github:JSpiner/self-hosted-ui-dist#v1.0.0
+# or: bun add github:JSpiner/self-hosted-ui-dist#v1.0.0
 ```
 
 It installs under its own name, `@jspiner/self-hosted-ui`, so imports look the same as for any package. To upgrade, install again with the new tag.
@@ -108,6 +108,10 @@ Releases are automated with [Changesets](https://github.com/changesets/changeset
 3. Merging that pull request builds the package, pushes it to `self-hosted-ui-dist`, and tags it `vX.Y.Z` there and here.
 
 The workflow pushes with a deploy key: the public half is a write-access deploy key on `self-hosted-ui-dist`, the private half is the `DIST_DEPLOY_KEY` secret of this repository. `scripts/publish-dist.sh` does the release and skips versions that are already tagged.
+
+## Contributing
+
+Use the existing components first. When a project produces something other projects would also use, open a pull request here and use it from the package once released. [CONTRIBUTING.md](CONTRIBUTING.md) lists what qualifies and what should stay in the project.
 
 ## Colour values
 

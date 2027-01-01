@@ -39,7 +39,7 @@
 | `src/route.ts`  | 해시 주소(`#/orders/20431`)를 읽는 작은 라우터                                  |
 | `src/parts.tsx` | 페이지 제목, 이름 붙은 상자, 두 줄 셀, 상태 표시처럼 여러 화면이 같이 쓰는 조각 |
 | `src/pages/`    | 화면 다섯 개                                                                    |
-| `src/admin.css` | 레이아웃. 값은 전부 디자인 시스템 토큰이에요                                    |
+| `src/admin.css` | 레이아웃. 색, 간격, 반경, 글자 크기는 디자인 시스템 토큰이에요                  |
 
 ## 실행
 
@@ -52,4 +52,4 @@ npm run dev -w admin
 
 1. 이 폴더를 복사해요.
 2. `vite.config.ts`의 `resolve.alias`와 `tsconfig.json`의 `paths`를 지워요. 이 저장소 안에서 라이브러리 소스를 바로 쓰기 위한 설정이에요.
-3. 패키지를 설치해요: `npm install github:JSpiner/self-hosted-ui-dist#v0.1.0`
+3. 패키지를 설치해요: `npm install github:JSpiner/self-hosted-ui-dist#v1.0.0`

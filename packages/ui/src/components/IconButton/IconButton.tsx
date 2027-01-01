@@ -5,7 +5,7 @@ import styles from './IconButton.module.scss';
 export interface IconButtonProps extends ComponentPropsWithRef<'button'> {
   /** Required: an icon alone has no accessible name. */
   'aria-label': string;
-  variant?: 'clear' | 'fill' | 'border';
+  variant?: 'clear' | 'fill' | 'outline';
   size?: 'sm' | 'md' | 'lg';
 }
 
