@@ -77,12 +77,16 @@ const style = { color: cssVar('color-label-normal'), padding: cssVar('space-16')
 
 Use semantic colours, not palette steps, in app code. That is what keeps dark mode correct without per-screen work.
 
-## Sample admin
+## Samples
 
-`apps/admin` is a small admin app built only from this library: the back office of a made-up coffee roastery that roasts to order. It has a work queue for the day with the roast plan, orders by status with bulk accept, an order page whose main action follows the order's state, green-bean stock, and settings. The data is made up and it runs without a server. Copy it as a starting point.
+Four small apps built only from this library, each for a different kind of screen. The shops, people and numbers are made up, and everything runs in the browser without a server. Copy the one closest to what you are building.
 
-- Live: https://jspiner.github.io/self-hosted-ui/admin/
-- Source: [apps/admin](apps/admin)
+| Sample           | What it shows                                                                                                                 | Live                                                       | Source                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------- |
+| Admin            | A back office with a sidebar: a day's work queue, tables with tabs, sorting and bulk actions, detail pages, a chart, settings | [admin](https://jspiner.github.io/self-hosted-ui/admin/)   | [apps/admin](apps/admin)   |
+| Mobile app       | A phone app with a tab bar: list rows, a bottom sheet, a bottom action, booking and paying flows                              | [mobile](https://jspiner.github.io/self-hosted-ui/mobile/) | [apps/mobile](apps/mobile) |
+| Inbox            | A dense three-pane tool: a list driven by the keyboard, a message thread, a composer, menus and popovers                      | [inbox](https://jspiner.github.io/self-hosted-ui/inbox/)   | [apps/inbox](apps/inbox)   |
+| Application form | A form in five steps: validation, conditional fields, a saved draft, a review page, a failed submit and retry                 | [apply](https://jspiner.github.io/self-hosted-ui/apply/)   | [apps/apply](apps/apply)   |
 
 ## Develop
 

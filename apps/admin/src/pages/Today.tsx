@@ -1,32 +1,10 @@
 import { Button, ProgressBar, Table, Text } from '@jspiner/self-hosted-ui';
-import type { ReactNode } from 'react';
 import { describeItems, isLate, isOpen, kg, roastPlan, today, waitingLabel } from '../data';
-import { BeanChip, Empty, Lines, PageHead, Panel, StatusBadge } from '../parts';
+import { BeanChip, Empty, Figure, Lines, PageHead, Panel, StatusBadge } from '../parts';
 import { go } from '../route';
 import { useStore } from '../store';
 
 /** One number the morning is planned around. It is a link when there is a list behind it. */
-function Figure({ label, value, note, href }: { label: string; value: ReactNode; note: string; href?: string }) {
-  const body = (
-    <>
-      <Text level="st10" color="alternative">
-        {label}
-      </Text>
-      <span className="admin-figure-value">{value}</span>
-      <Text level="t7" color="assistive">
-        {note}
-      </Text>
-    </>
-  );
-  return href ? (
-    <a className="admin-figure" href={href}>
-      {body}
-    </a>
-  ) : (
-    <div className="admin-figure">{body}</div>
-  );
-}
-
 export function Today() {
   const { orders, beans, settings } = useStore();
 

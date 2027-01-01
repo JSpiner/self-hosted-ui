@@ -1,0 +1,849 @@
+/*
+ * Layout only. Every colour, space, radius and type size is a design-system token.
+ *
+ * The window is one grid of panes divided by hairlines: rail, list, thread and, where there is room,
+ * the customer column. The window itself never scrolls; each pane scrolls its own content.
+ * Nothing has a shadow except the customer column while it floats over the thread.
+ */
+:root,
+[data-theme] {
+  /* This shop's own colour: the teal of its workshop aprons. It marks unread conversations and nothing else. */
+  --shu-color-brand-normal: var(--shu-color-teal-500);
+  --shu-color-brand-strong: var(--shu-color-teal-700);
+  --shu-color-brand-subtle: var(--shu-color-teal-50);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--shu-color-background-normal);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+}
+
+.inbox {
+  display: grid;
+  grid-template-columns: 220px 360px minmax(0, 1fr);
+  height: 100dvh;
+  color: var(--shu-color-label-normal);
+}
+
+/* A pane may be smaller than its content, so the content scrolls inside it instead of stretching the grid. */
+.inbox > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Resets carry no weight of their own, so any class below can set its own margin. */
+:where(.inbox) :is(h1, h2, h3, p, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.inbox) :is(ol, ul) {
+  list-style: none;
+}
+
+.inbox :is(a, button):focus-visible {
+  outline: var(--shu-focus-ring-width) solid var(--shu-color-focus-ring);
+  outline-offset: calc(var(--shu-focus-ring-width) * -1);
+}
+
+/* Rail */
+
+.inbox-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--shu-space-24);
+  box-sizing: border-box;
+  padding: var(--shu-space-12) var(--shu-space-8);
+  border-inline-end: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  background: var(--shu-color-background-alternative);
+  overflow-y: auto;
+}
+
+.inbox-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
+  height: var(--shu-space-32);
+  padding: 0 var(--shu-space-8);
+  /* The views belong to the shop's name more than to the staff filters below them. */
+  margin-bottom: calc(var(--shu-space-12) * -1);
+}
+
+/* The shop's mark: its first letter, where a logo would go. */
+.inbox-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--shu-space-20);
+  height: var(--shu-space-20);
+  border-radius: var(--shu-radius-xs);
+  background: var(--shu-color-primary-normal);
+  color: var(--shu-color-primary-label);
+  font-size: var(--shu-typo-st11-size);
+  font-weight: var(--shu-font-weight-semibold);
+  line-height: 1;
+}
+
+.inbox-nav {
+  display: grid;
+  gap: 1px;
+}
+
+.inbox-nav-title {
+  padding: 0 var(--shu-space-8) var(--shu-space-4);
+}
+
+.inbox-nav button {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
+  height: var(--shu-space-32);
+  padding: 0 var(--shu-space-8);
+  border: 0;
+  border-radius: var(--shu-radius-sm);
+  background: none;
+  color: var(--shu-color-label-neutral);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--shu-duration-feedback) var(--shu-easing-standard);
+}
+
+.inbox-nav button:hover {
+  background: var(--shu-color-fill-alternative);
+}
+
+.inbox-nav button[aria-current] {
+  background: var(--shu-color-fill-normal);
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.inbox-nav-label {
+  flex: 1;
+}
+
+.inbox-nav-count {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  font-weight: var(--shu-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.inbox-rail-foot {
+  display: grid;
+  gap: var(--shu-space-8);
+  margin-top: auto;
+}
+
+.inbox-me {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-6);
+  padding: 0 var(--shu-space-8);
+}
+
+.inbox-me-name {
+  margin-inline-start: var(--shu-space-2);
+  color: var(--shu-color-label-strong);
+  font-size: var(--shu-typo-st10-size);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.inbox-me-role {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+}
+
+.inbox-rail-foot > a {
+  padding: 0 var(--shu-space-8) var(--shu-space-4);
+  color: var(--shu-color-label-assistive);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+  text-decoration: none;
+}
+
+.inbox-rail-foot > a:hover {
+  color: var(--shu-color-label-normal);
+}
+
+/* A person: the first letter of the name on one grey, the same for everyone. */
+.inbox-initial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--shu-space-20);
+  height: var(--shu-space-20);
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-fill-strong);
+  color: var(--shu-color-label-normal);
+  font-size: var(--shu-typo-st11-size);
+  font-weight: var(--shu-font-weight-medium);
+  line-height: 1;
+}
+
+/* List */
+
+.inbox-list {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-inline-end: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.inbox-list-head {
+  display: grid;
+  gap: var(--shu-space-8);
+  padding: var(--shu-space-12) var(--shu-space-12) var(--shu-space-8);
+}
+
+.inbox-chip-count {
+  margin-inline-start: var(--shu-space-6);
+  color: var(--shu-color-label-alternative);
+  font-weight: var(--shu-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.inbox-list-scroll {
+  overflow-y: auto;
+}
+
+.inbox-rows {
+  display: grid;
+  gap: 1px;
+  padding: 0 var(--shu-space-8) var(--shu-space-8);
+}
+
+/* Two lines: who and when, then what was said last and whose job it is. The mark has its own column so names line up. */
+.inbox-row {
+  display: grid;
+  grid-template-columns: var(--shu-space-6) minmax(0, 1fr);
+  gap: var(--shu-space-2) var(--shu-space-6);
+  padding: var(--shu-space-8) var(--shu-space-8) var(--shu-space-8) var(--shu-space-6);
+  border-radius: var(--shu-radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--shu-duration-feedback) var(--shu-easing-standard);
+}
+
+.inbox-row:hover {
+  background: var(--shu-color-fill-alternative);
+}
+
+.inbox-row[aria-current] {
+  background: var(--shu-color-fill-normal);
+}
+
+.inbox-row-mark {
+  grid-row: 1 / span 2;
+  width: var(--shu-space-6);
+  height: var(--shu-space-6);
+  margin-top: calc((var(--shu-typo-t6-line-height) - var(--shu-space-6)) / 2);
+  border-radius: var(--shu-radius-full);
+}
+
+.inbox-row[data-unread] .inbox-row-mark {
+  background: var(--shu-color-brand-normal);
+}
+
+.inbox-row-line {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: var(--shu-space-8);
+  min-height: var(--shu-space-20);
+}
+
+.inbox-row-name,
+.inbox-row-preview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-row-name {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.inbox-row[data-unread] .inbox-row-name {
+  font-weight: var(--shu-font-weight-semibold);
+}
+
+.inbox-row-time,
+.inbox-row-free {
+  flex: none;
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A customer who has waited a day or more. */
+.inbox-row-time[data-late] {
+  color: var(--shu-color-status-negative);
+}
+
+.inbox-row-preview {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.inbox-row[data-unread] .inbox-row-preview {
+  color: var(--shu-color-label-normal);
+}
+
+.inbox-row-free {
+  color: var(--shu-color-label-assistive);
+}
+
+.inbox-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--shu-space-2);
+  padding: var(--shu-space-64) var(--shu-space-24);
+  text-align: center;
+}
+
+.inbox-empty a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* Thread */
+
+.inbox-main {
+  display: grid;
+}
+
+.inbox-main > .inbox-empty {
+  align-self: center;
+}
+
+.inbox-thread {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.inbox-thread-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--shu-space-8);
+  padding: var(--shu-space-12) var(--shu-space-16);
+  border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.inbox-thread-title {
+  display: flex;
+  flex: 1 1 160px;
+  align-items: center;
+  gap: var(--shu-space-8);
+  min-width: 0;
+  min-height: var(--shu-space-32);
+}
+
+.inbox-thread-title h1 {
+  min-width: 0;
+}
+
+.inbox-thread-title > :not(h1) {
+  flex: none;
+  white-space: nowrap;
+}
+
+.inbox-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
+}
+
+.inbox-menu-label {
+  flex: 1;
+}
+
+.inbox-thread-scroll {
+  display: flex;
+  flex-direction: column;
+  padding: var(--shu-space-16) var(--shu-space-24);
+  overflow-y: auto;
+}
+
+/* A short thread sits at the bottom, next to where the answer is written. */
+.inbox-messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--shu-space-12);
+  margin-top: auto;
+}
+
+.inbox-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: var(--shu-space-4);
+  max-width: min(76%, 560px);
+}
+
+.inbox-message:is([data-kind="staff"], [data-kind="note"]) {
+  align-items: flex-end;
+  align-self: flex-end;
+}
+
+/* Follows a message from the same person, so it sits closer than the list's gap. */
+.inbox-message[data-joined] {
+  margin-top: calc(var(--shu-space-8) * -1);
+}
+
+/* Three kinds told apart by the edge, not by colour: the customer's has a hairline, ours a neutral fill, a note a dashed line. */
+.inbox-bubble {
+  padding: var(--shu-space-8) var(--shu-space-12);
+  border: var(--shu-border-width) solid var(--shu-color-line-normal);
+  border-radius: var(--shu-radius-xl);
+  color: var(--shu-color-label-normal);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+[data-kind="staff"] > .inbox-bubble {
+  border-color: transparent;
+  background: var(--shu-color-fill-normal);
+}
+
+[data-kind="note"] > .inbox-bubble {
+  border-style: dashed;
+  border-color: var(--shu-color-line-strong);
+}
+
+.inbox-note-label {
+  display: block;
+  margin-bottom: var(--shu-space-2);
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  font-weight: var(--shu-font-weight-medium);
+  line-height: var(--shu-typo-t7-line-height);
+}
+
+.inbox-attachment {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-4);
+  margin-top: var(--shu-space-6);
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.inbox-meta,
+.inbox-day,
+.inbox-event {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.inbox-day {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-12);
+  margin-top: var(--shu-space-8);
+}
+
+.inbox-day:first-child {
+  margin-top: 0;
+}
+
+.inbox-day::before,
+.inbox-day::after {
+  content: "";
+  flex: 1;
+  height: var(--shu-border-width);
+  background: var(--shu-color-line-alternative);
+}
+
+.inbox-event {
+  align-self: center;
+  color: var(--shu-color-label-assistive);
+  text-align: center;
+}
+
+/* Composer */
+
+.inbox-composer {
+  display: grid;
+  gap: var(--shu-space-8);
+  padding: var(--shu-space-12) var(--shu-space-16) var(--shu-space-16);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+/* Grows with the text up to about ten lines, then scrolls. */
+.inbox-composer-field {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.inbox-composer-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-8);
+}
+
+.inbox-composer-hint {
+  margin-inline-start: auto;
+  color: var(--shu-color-label-assistive);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+  white-space: nowrap;
+}
+
+.inbox-saved {
+  width: 320px;
+}
+
+.inbox-saved ul {
+  display: grid;
+  gap: var(--shu-space-2);
+  margin: var(--shu-space-4) calc(var(--shu-space-8) * -1) calc(var(--shu-space-4) * -1);
+  padding: 0;
+  list-style: none;
+}
+
+.inbox-saved button {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: var(--shu-space-6) var(--shu-space-8);
+  border: 0;
+  border-radius: var(--shu-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.inbox-saved button:hover {
+  background: var(--shu-color-fill-normal);
+}
+
+.inbox-saved button:focus-visible {
+  outline: var(--shu-focus-ring-width) solid var(--shu-color-focus-ring);
+  outline-offset: calc(var(--shu-focus-ring-width) * -1);
+}
+
+.inbox-saved-title {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.inbox-saved-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The toast is drawn on the inverse surface, so its action takes the toast's own text colour. */
+.inbox-toast {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--shu-space-16);
+}
+
+.inbox-toast button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--shu-font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.inbox-toast button:focus-visible {
+  outline: var(--shu-focus-ring-width) solid var(--shu-color-focus-ring);
+  outline-offset: var(--shu-focus-ring-offset);
+  border-radius: var(--shu-radius-xs);
+}
+
+/* Customer column */
+
+.inbox-detail {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  box-sizing: border-box;
+  border-inline-start: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  background: var(--shu-color-background-normal);
+}
+
+/* As tall as the thread's header, so the two hairlines meet. */
+.inbox-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-8);
+  min-height: var(--shu-space-32);
+  padding: var(--shu-space-12) var(--shu-space-16);
+  border-bottom: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.inbox-detail-scroll {
+  padding: 0 var(--shu-space-16);
+  overflow-y: auto;
+}
+
+.inbox-detail-part {
+  display: grid;
+  gap: var(--shu-space-8);
+  padding: var(--shu-space-16) 0;
+}
+
+.inbox-detail-part + .inbox-detail-part {
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.inbox-part-count {
+  margin-inline-start: var(--shu-space-6);
+  color: var(--shu-color-label-alternative);
+  font-weight: var(--shu-font-weight-regular);
+}
+
+.inbox-facts {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: var(--shu-space-8) var(--shu-space-12);
+}
+
+.inbox-facts dt {
+  color: var(--shu-color-label-alternative);
+}
+
+.inbox-facts dd {
+  overflow-wrap: anywhere;
+}
+
+/* Rows run past the text edge by their own padding, so the text lines up with the rest of the column. */
+.inbox-jobs {
+  display: grid;
+  gap: var(--shu-space-2);
+  margin: 0 calc(var(--shu-space-8) * -1);
+}
+
+.inbox-job {
+  display: grid;
+  gap: var(--shu-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--shu-space-6) var(--shu-space-8);
+  border: 0;
+  border-radius: var(--shu-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--shu-duration-feedback) var(--shu-easing-standard);
+}
+
+.inbox-job:hover {
+  background: var(--shu-color-fill-alternative);
+}
+
+.inbox-job[data-popup-open] {
+  background: var(--shu-color-fill-normal);
+}
+
+.inbox-job-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  min-width: 0;
+}
+
+.inbox-job-bike,
+.inbox-job-symptom {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-job-bike {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.inbox-job:hover .inbox-job-bike {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inbox-job-amount {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.inbox-job-symptom {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.inbox-job-line > :last-child {
+  flex: none;
+}
+
+.inbox-job-detail {
+  width: 280px;
+}
+
+.inbox-job-detail p {
+  margin: 0;
+}
+
+.inbox-sum {
+  display: grid;
+  gap: var(--shu-space-4);
+  margin: var(--shu-space-10) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.inbox-sum > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--shu-space-16);
+}
+
+.inbox-sum dt {
+  color: var(--shu-color-label-neutral);
+}
+
+.inbox-sum dd {
+  margin: 0;
+}
+
+.inbox-sum .inbox-sum-total {
+  margin-top: var(--shu-space-4);
+  padding-top: var(--shu-space-8);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.inbox-sum-total :is(dt, dd) {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-semibold);
+}
+
+.inbox-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* From lg (1280px) the customer column has its own place in the grid. */
+@media (min-width: 1280px) {
+  .inbox[data-detail] {
+    grid-template-columns: 220px 360px minmax(0, 1fr) 300px;
+  }
+
+  .inbox .inbox-detail-close {
+    display: none;
+  }
+}
+
+/* Below that it floats over the thread's right edge, which is the one place a shadow is used. */
+@media (max-width: 1279px) {
+  .inbox-detail {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: var(--shu-z-raised);
+    width: min(300px, 100%);
+    box-shadow: var(--shu-shadow-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inbox .inbox-list-view {
+    display: none;
+  }
+}
+
+/* Under 1024px the rail gives its room to the thread; its views move into one control above the list. */
+@media (max-width: 1023px) {
+  .inbox {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .inbox-rail {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .inbox .inbox-back {
+    display: none;
+  }
+}
+
+/* Below md (768px) one pane at a time: the list, or the open conversation with a way back. */
+@media (max-width: 767px) {
+  .inbox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inbox-list {
+    border-inline-end: 0;
+  }
+
+  .inbox[data-open] .inbox-list,
+  .inbox:not([data-open]) .inbox-main {
+    display: none;
+  }
+
+  .inbox-thread-head {
+    padding-inline: var(--shu-space-12);
+  }
+
+  .inbox-thread-scroll {
+    padding-inline: var(--shu-space-16);
+  }
+
+  .inbox-message {
+    max-width: 86%;
+  }
+
+  .inbox-composer-hint {
+    visibility: hidden;
+  }
+
+  .inbox-detail {
+    width: 100%;
+    border-inline-start: 0;
+    box-shadow: none;
+  }
+}

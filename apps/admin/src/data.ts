@@ -470,3 +470,243 @@ export const initialMembers: Member[] = [
   { id: 1, name: '모지후', email: 'jihu@bamgol.example', role: 'owner' },
   { id: 2, name: '표다은', email: 'daeun@bamgol.example', role: 'staff' },
 ];
+
+// Subscriptions: the same beans sent every two or four weeks.
+
+export type SubscriptionWeeks = 2 | 4;
+
+export interface Subscription {
+  id: string;
+  name: string;
+  items: OrderItem[];
+  weeks: SubscriptionWeeks;
+  /** Days from today until the next box is charged and turned into an order. */
+  nextInDays: number;
+  paused: boolean;
+  /** Boxes sent so far. */
+  sent: number;
+}
+
+export const initialSubscriptions: Subscription[] = [
+  {
+    id: 's1',
+    name: '한지우',
+    items: [item('guji', 200, '핸드드립', 3)],
+    weeks: 2,
+    nextInDays: 13,
+    paused: false,
+    sent: 9,
+  },
+  {
+    id: 's2',
+    name: '황보승',
+    items: [item('cerrado', 500, '에스프레소')],
+    weeks: 4,
+    nextInDays: 25,
+    paused: false,
+    sent: 4,
+  },
+  {
+    id: 's3',
+    name: '카페 느린오후 (배은서)',
+    items: [item('cerrado', 1000, '홀빈', 4), item('antigua', 1000, '홀빈', 2)],
+    weeks: 2,
+    nextInDays: 2,
+    paused: false,
+    sent: 15,
+  },
+  { id: 's4', name: '임채원', items: [item('nyeri', 200, '홀빈')], weeks: 4, nextInDays: 1, paused: false, sent: 2 },
+  {
+    id: 's5',
+    name: '조하늘',
+    items: [item('huila', 200, '핸드드립', 2)],
+    weeks: 2,
+    nextInDays: 6,
+    paused: false,
+    sent: 6,
+  },
+  {
+    id: 's6',
+    name: '서민재',
+    items: [item('antigua', 500, '프렌치프레스')],
+    weeks: 4,
+    nextInDays: 0,
+    paused: true,
+    sent: 11,
+  },
+  {
+    id: 's7',
+    name: '문예린',
+    items: [item('decaf', 200, '핸드드립')],
+    weeks: 4,
+    nextInDays: 9,
+    paused: false,
+    sent: 1,
+  },
+];
+
+// Customers. Orders from before this month are kept only as a count and a sum.
+
+export interface Customer {
+  id: string;
+  name: string;
+  phone: string;
+  address: string;
+  /** How many months ago the first order was. 0 means this month. */
+  firstOrderMonthsAgo: number;
+  pastOrders: number;
+  pastPaid: number;
+  /** Staff-only note. */
+  memo: string;
+}
+
+// A small, repeatable number from a name, so the made-up history is uneven but the same on every load.
+const spread = (text: string) => [...text].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 9973, 7);
+
+export const initialCustomers: Customer[] = [...new Map(initialOrders.map((order) => [order.name, order])).values()]
+  .sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+  .map((order, index) => {
+    const seedNumber = spread(order.name);
+    const business = order.name.startsWith('카페');
+    // Someone on a subscription has at least as many past orders as boxes sent.
+    const boxes = initialSubscriptions.find((subscription) => subscription.name === order.name)?.sent ?? 0;
+    const pastOrders = business ? 31 : Math.max(boxes, seedNumber % 4 === 0 ? 0 : seedNumber % 17);
+    return {
+      id: `c${index + 1}`,
+      name: order.name,
+      phone: order.phone,
+      address: order.address,
+      firstOrderMonthsAgo: pastOrders === 0 ? 0 : Math.max(1, Math.round(pastOrders * (business ? 0.5 : 1.4))),
+      pastOrders,
+      pastPaid: pastOrders * (business ? 286000 : 17000 + (seedNumber % 7) * 6500),
+      memo: business ? '거래처. 매달 말에 세금계산서를 보내요' : '',
+    };
+  });
+
+export interface CustomerStats {
+  orders: number;
+  paid: number;
+  /** The most recent order, cancelled or not. */
+  last?: Order;
+  thisMonth: Order[];
+}
+
+export const customerStats = (
+  customer: Customer,
+  orders: Order[],
+  beans: Bean[],
+  policy = shippingFee,
+): CustomerStats => {
+  const thisMonth = orders
+    .filter((order) => order.name === customer.name)
+    .sort((a, b) => b.day - a.day || b.time.localeCompare(a.time));
+  const counted = thisMonth.filter((order) => order.status !== 'cancelled');
+  return {
+    orders: customer.pastOrders + counted.length,
+    paid: customer.pastPaid + counted.reduce((sum, order) => sum + totalsOf(order, beans, policy).paid, 0),
+    last: thisMonth[0],
+    thisMonth,
+  };
+};
+
+export const firstOrderLabel = (customer: Customer) =>
+  customer.firstOrderMonthsAgo === 0
+    ? '이번 달'
+    : customer.firstOrderMonthsAgo >= 12
+      ? `${Math.floor(customer.firstOrderMonthsAgo / 12)}년 전`
+      : `${customer.firstOrderMonthsAgo}개월 전`;
+
+const daysInMonth = 30;
+
+/** "오늘", "내일", or a date such as "11.24 (화)". The sample month is November, which has 30 days. */
+export const dayLabel = (inDays: number) => {
+  if (inDays === 0) return '오늘';
+  if (inDays === 1) return '내일';
+  const total = today.day + inDays;
+  const month = total > daysInMonth ? today.month + 1 : today.month;
+  const day = total > daysInMonth ? total - daysInMonth : total;
+  const weekday = '일월화수목금토'[(3 + inDays) % 7];
+  return `${month}.${day} (${weekday})`;
+};
+
+export const describeLines = (items: OrderItem[], beans: Bean[]) =>
+  items
+    .map((line) => {
+      const bean = beans.find((candidate) => candidate.id === line.beanId);
+      return `${bean?.name ?? line.beanId} ${sizeLabel(line.size)}${line.quantity > 1 ? ` ${line.quantity}개` : ''}`;
+    })
+    .join(', ');
+
+export const priceOfLines = (items: OrderItem[], beans: Bean[]) =>
+  items.reduce((sum, line) => {
+    const bean = beans.find((candidate) => candidate.id === line.beanId);
+    return bean ? sum + priceOf(bean, line.size) * line.quantity : sum;
+  }, 0);
+
+// Sales. Days before the first seeded order are kept as day totals.
+
+export interface DaySales {
+  day: number;
+  orders: number;
+  paid: number;
+  cancelled: number;
+}
+
+const earlierDays: DaySales[] = [
+  { day: 1, orders: 3, paid: 87500, cancelled: 0 },
+  { day: 2, orders: 2, paid: 51000, cancelled: 0 },
+  { day: 3, orders: 4, paid: 128400, cancelled: 19000 },
+  { day: 4, orders: 1, paid: 19000, cancelled: 0 },
+  { day: 5, orders: 5, paid: 401300, cancelled: 0 },
+  { day: 6, orders: 3, paid: 96200, cancelled: 0 },
+  { day: 7, orders: 0, paid: 0, cancelled: 0 },
+  { day: 8, orders: 2, paid: 44000, cancelled: 0 },
+  { day: 9, orders: 6, paid: 233800, cancelled: 35000 },
+  { day: 10, orders: 3, paid: 74500, cancelled: 0 },
+  { day: 11, orders: 2, paid: 63000, cancelled: 0 },
+];
+
+/** One entry per day of the month up to today. */
+export const salesByDay = (orders: Order[], beans: Bean[], policy = shippingFee): DaySales[] => [
+  ...earlierDays,
+  ...Array.from({ length: today.day - earlierDays.length }, (_, index) => {
+    const day = earlierDays.length + 1 + index;
+    const ofDay = orders.filter((order) => order.day === day);
+    const sum = (list: Order[]) => list.reduce((total, order) => total + totalsOf(order, beans, policy).paid, 0);
+    const kept = ofDay.filter((order) => order.status !== 'cancelled');
+    return {
+      day,
+      orders: kept.length,
+      paid: sum(kept),
+      cancelled: sum(ofDay.filter((order) => order.status === 'cancelled')),
+    };
+  }),
+];
+
+export interface BeanSales {
+  bean: Bean;
+  grams: number;
+  paid: number;
+}
+
+/** What each bean sold this month from the orders on record, most first. */
+export const salesByBean = (orders: Order[], beans: Bean[]): BeanSales[] =>
+  beans
+    .map((bean) => {
+      const lines = orders
+        .filter((order) => order.status !== 'cancelled')
+        .flatMap((order) => order.items.filter((line) => line.beanId === bean.id));
+      return {
+        bean,
+        grams: lines.reduce((sum, line) => sum + line.size * line.quantity, 0),
+        paid: lines.reduce((sum, line) => sum + priceOf(bean, line.size) * line.quantity, 0),
+      };
+    })
+    .filter((line) => line.grams > 0)
+    .sort((a, b) => b.paid - a.paid);
+
+export interface Notifications {
+  newOrder: boolean;
+  lowStock: boolean;
+  dailySummary: boolean;
+}

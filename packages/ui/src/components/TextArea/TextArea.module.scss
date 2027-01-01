@@ -19,5 +19,7 @@
 .autoGrow {
   // Grows with its content where the browser supports it; otherwise stays at `rows`.
   field-sizing: content;
+  // Content sizing would shrink an empty field to one line; keep `rows` as the floor.
+  min-height: calc(var(--_rows) * 1lh);
   resize: none;
 }

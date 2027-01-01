@@ -805,3 +805,155 @@ body {
     flex-basis: 100%;
   }
 }
+
+/* Figures in three columns, for a page that has three numbers to show. */
+
+.admin-figures[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* A column header that sorts. It looks like the other headers until it is hovered or in use. */
+
+.admin-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--shu-space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-sort svg {
+  opacity: 0;
+}
+
+.admin-sort:hover,
+th[aria-sort="ascending"] .admin-sort,
+th[aria-sort="descending"] .admin-sort {
+  color: var(--shu-color-label-normal);
+}
+
+.admin-sort:hover svg {
+  opacity: 0.5;
+}
+
+th[aria-sort="ascending"] .admin-sort svg,
+th[aria-sort="descending"] .admin-sort svg {
+  opacity: 1;
+}
+
+.admin-sort:focus-visible {
+  outline: 2px solid var(--shu-color-status-info);
+  outline-offset: 2px;
+  border-radius: var(--shu-radius-xs);
+}
+
+/* Day chart: one series, so one quiet colour. The exact numbers are in the tooltip and in the table below. */
+
+.admin-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--shu-space-6) var(--shu-space-8);
+}
+
+.admin-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+  color: var(--shu-color-label-assistive);
+  font-size: var(--shu-typo-t7-size);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: end;
+}
+
+.admin-chart-plot {
+  position: relative;
+  height: 200px;
+}
+
+.admin-chart-line {
+  position: absolute;
+  inset-inline: 0;
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.admin-chart-bars,
+.admin-chart-days {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.admin-chart-bars {
+  position: absolute;
+  inset: 0;
+}
+
+.admin-chart-col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 var(--shu-space-2);
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.admin-chart-bar {
+  width: 100%;
+  max-width: 28px;
+  min-height: var(--shu-border-width);
+  border-radius: var(--shu-radius-xs) var(--shu-radius-xs) 0 0;
+  background: var(--shu-color-label-alternative);
+  transition: background-color var(--shu-duration-feedback) var(--shu-easing-standard);
+}
+
+.admin-chart-col:hover .admin-chart-bar,
+.admin-chart-col:focus-visible .admin-chart-bar {
+  background: var(--shu-color-label-strong);
+}
+
+.admin-chart-col:focus-visible {
+  outline: 2px solid var(--shu-color-status-info);
+  outline-offset: -2px;
+  border-radius: var(--shu-radius-xs);
+}
+
+.admin-chart-days {
+  grid-column: 2;
+  color: var(--shu-color-label-assistive);
+  font-size: var(--shu-typo-t7-size);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* A long table inside a panel scrolls on its own, so the panel next to it stays in view. */
+
+.admin-scroll {
+  max-height: 336px;
+  overflow-y: auto;
+}
+
+/* Settings that apply at once: a name on the left, the switch on the right. */
+
+.admin-switches {
+  display: grid;
+  list-style: none;
+}
+
+.admin-switches li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-16);
+  padding: var(--shu-space-12) var(--shu-space-16);
+}
+
+.admin-switches li + li {
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}

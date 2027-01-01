@@ -12,6 +12,7 @@ const config: StorybookConfig = {
       order: [
         '소개',
         '시작하기',
+        '샘플',
         '파운데이션',
         ['Colors', 'Typography', 'Spacing', 'Radius', 'Shadow', 'Motion'],
         '컴포넌트',

@@ -20,6 +20,10 @@
     "docs:build": "npm run build -w docs",
     "admin": "npm run dev -w admin",
     "admin:build": "npm run build -w admin",
+    "samples:build": "npm run build -w admin -w mobile -w inbox -w apply",
+    "mobile": "npm run dev -w mobile",
+    "inbox": "npm run dev -w inbox",
+    "apply": "npm run dev -w apply",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "bash scripts/publish-dist.sh"

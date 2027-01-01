@@ -4,6 +4,7 @@ import {
   ConfirmDialog,
   Field,
   Modal,
+  Switch,
   Table,
   Text,
   TextButton,
@@ -11,7 +12,7 @@ import {
   useToast,
 } from '@jspiner/self-hosted-ui';
 import { type FormEvent, type ReactNode, useState } from 'react';
-import { type Member, memberRoleLabel, won } from '../data';
+import { type Member, memberRoleLabel, type Notifications, won } from '../data';
 import { PageHead } from '../parts';
 
 /** A settings group: its name and what it changes on the left, its controls in a box on the right. */
@@ -46,11 +47,17 @@ function Group({
 
 import { useStore } from '../store';
 
+const notificationRows: { key: keyof Notifications; title: string; description: string }[] = [
+  { key: 'newOrder', title: '새 주문', description: '주문이 들어올 때마다' },
+  { key: 'lowStock', title: '생두 부족', description: '남은 생두가 기준보다 적어질 때' },
+  { key: 'dailySummary', title: '하루 요약', description: '매일 저녁 6시에 그날의 주문과 매출' },
+];
+
 const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : Number.NaN);
 
 export function Settings() {
   const toast = useToast();
-  const { settings, saveSettings, members, invite, removeMember } = useStore();
+  const { settings, saveSettings, members, invite, removeMember, notifications, setNotification } = useStore();
 
   const [pickupTime, setPickupTime] = useState(settings.pickupTime);
   const [fee, setFee] = useState(String(settings.fee));
@@ -153,6 +160,24 @@ export function Settings() {
             </Button>
           </div>
         </form>
+      </Group>
+
+      <Group flush title="알림" description="대표의 이메일로 보내요. 켜고 끄면 바로 적용돼요.">
+        <ul className="admin-switches">
+          {notificationRows.map((row) => (
+            <li key={row.key}>
+              <span className="admin-lines">
+                <span className="admin-lines-title">{row.title}</span>
+                <span className="admin-lines-sub">{row.description}</span>
+              </span>
+              <Switch
+                aria-label={row.title}
+                checked={notifications[row.key]}
+                onChange={(event) => setNotification(row.key, event.target.checked)}
+              />
+            </li>
+          ))}
+        </ul>
       </Group>
 
       <Group

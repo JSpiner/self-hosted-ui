@@ -3,7 +3,9 @@
 .viewport {
   position: fixed;
   right: 0;
-  bottom: calc(var(--shu-space-24) + env(safe-area-inset-bottom, 0px));
+  // Set --shu-toast-offset when something is fixed to the bottom of the screen (a tab bar, a bottom action),
+  // so toasts appear above it.
+  bottom: calc(var(--shu-toast-offset, var(--shu-space-24)) + env(safe-area-inset-bottom, 0px));
   left: 0;
   z-index: var(--shu-z-toast);
   display: flex;

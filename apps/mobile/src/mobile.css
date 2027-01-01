@@ -1,0 +1,460 @@
+/*
+ * Layout only. Every colour, space, radius and type size is a design-system token.
+ *
+ * The screen is white. Sections are told apart by the band of `Divider variant="section"` and rows
+ * by their own height; nothing has a shadow except what the library floats (sheet, dialog, toast).
+ */
+:root,
+[data-theme] {
+  /* This gym's own colour: the teal of its chalk bags. Used for the pass bar and two kinds of dot. */
+  --shu-color-brand-normal: var(--shu-color-teal-500);
+  --shu-color-brand-strong: var(--shu-color-teal-700);
+  --shu-color-brand-subtle: var(--shu-color-teal-50);
+
+  /* The width of a phone. On a wider window the app stays a column of this width. */
+  --m-width: 26.25rem;
+  /* The hairline on each side of that column. Zero when the app fills the screen. */
+  --m-edge: 0px;
+  --m-tabbar-height: calc(var(--shu-space-48) + var(--shu-space-8));
+  /* Toasts appear above the tab bar. */
+  --shu-toast-offset: calc(var(--m-tabbar-height) + var(--shu-space-12));
+}
+
+body {
+  margin: 0;
+  background: var(--shu-color-background-normal);
+  font-size: var(--shu-typo-t5-size);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+/* Shell */
+
+.m-app {
+  box-sizing: border-box;
+  max-width: var(--m-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+@media (min-width: 30rem) {
+  :root,
+  [data-theme] {
+    --m-edge: var(--shu-border-width);
+  }
+
+  .m-app {
+    border-inline: var(--m-edge) solid var(--shu-color-line-alternative);
+  }
+}
+
+.m-main h2,
+.m-main p,
+.m-main dl,
+.m-main dd {
+  margin: 0;
+}
+
+/* Room for the tab bar under the last row. */
+.m-main[data-tabbed] {
+  padding-bottom: calc(var(--m-tabbar-height) + var(--shu-space-32) + env(safe-area-inset-bottom, 0px));
+}
+
+/*
+ * Classes below that start with `body` are passed to a library component for placement. The extra
+ * element in the selector lets them win over the component's own rule whichever stylesheet loads last.
+ */
+
+/* Things pinned to the bottom of the window keep to the column. */
+.m-tabbar,
+body .m-cta {
+  max-width: calc(var(--m-width) - var(--m-edge) * 2);
+  margin-inline: auto;
+}
+
+body .m-sheet {
+  max-width: var(--m-width);
+}
+
+.m-tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--shu-z-raised);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: var(--m-tabbar-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  background: var(--shu-color-background-normal);
+}
+
+.m-tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--shu-space-2);
+  color: var(--shu-color-label-assistive);
+  font-size: var(--shu-typo-st11-size);
+  line-height: var(--shu-typo-st11-line-height);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The current tab is told by ink alone: darker and one step heavier. */
+.m-tabbar a[aria-current="page"] {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.m-tabbar svg {
+  font-size: var(--shu-space-24);
+}
+
+.m-tabbar a:focus-visible,
+.m-day:focus-visible,
+.m-rule:focus-visible {
+  outline: var(--shu-focus-ring-width) solid var(--shu-color-focus-ring);
+  outline-offset: calc(var(--shu-focus-ring-width) * -1);
+}
+
+.m-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The one brand mark: a new notice, a day with a booking. */
+.m-dot {
+  display: inline-block;
+  flex: none;
+  width: var(--shu-space-6);
+  height: var(--shu-space-6);
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-brand-normal);
+}
+
+.m-notice-title .m-dot {
+  margin-inline-start: var(--shu-space-6);
+  vertical-align: middle;
+}
+
+/* Pass: the figure, its bar, and the one filled button of the home screen. */
+
+.m-pass {
+  padding: var(--shu-space-8) var(--shu-space-20) var(--shu-space-24);
+}
+
+.m-pass-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  margin-bottom: var(--shu-space-4);
+}
+
+body .m-pass-bar {
+  margin-block: var(--shu-space-12) var(--shu-space-8);
+}
+
+body .m-pass-action {
+  margin-top: var(--shu-space-20);
+}
+
+/* Class rows start with the time, in figures that line up down the list. */
+.m-time {
+  min-width: var(--shu-space-48);
+  color: var(--shu-color-label-normal);
+  font-size: var(--shu-typo-t5-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+/* Day picker: seven equal days. The chosen one has a neutral fill. */
+
+.m-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--shu-space-2);
+  padding: var(--shu-space-4) var(--shu-space-12) 0;
+}
+
+.m-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--shu-space-2);
+  padding: var(--shu-space-8) 0 var(--shu-space-6);
+  border-radius: var(--shu-radius-md);
+  color: var(--shu-color-label-alternative);
+  text-decoration: none;
+  transition: background-color var(--shu-duration-feedback) var(--shu-easing-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .m-day:hover {
+    background: var(--shu-color-fill-alternative);
+  }
+}
+
+.m-day[aria-current] {
+  background: var(--shu-color-fill-normal);
+  color: var(--shu-color-label-strong);
+}
+
+.m-day-week {
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+}
+
+.m-day-date {
+  color: var(--shu-color-label-normal);
+  font-size: var(--shu-typo-t5-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.m-day[aria-current] .m-day-date {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-semibold);
+}
+
+/* Holds its height with or without the dot, so the days do not jump. */
+.m-day-mark {
+  display: grid;
+  place-items: center;
+  height: var(--shu-space-6);
+}
+
+/* Class sheet */
+
+.m-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--shu-space-8) var(--shu-space-20);
+  margin: 0;
+  font-size: var(--shu-typo-t5-size);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.m-facts dt {
+  color: var(--shu-color-label-alternative);
+}
+
+.m-facts dd {
+  margin: 0;
+  color: var(--shu-color-label-strong);
+}
+
+.m-sheet-about,
+.m-sheet-note {
+  margin: var(--shu-space-16) 0 0;
+}
+
+.m-sheet-about {
+  color: var(--shu-color-label-neutral);
+}
+
+/* What pressing the button costs, right above the button. */
+.m-sheet-note {
+  padding-top: var(--shu-space-16);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  color: var(--shu-color-label-strong);
+}
+
+.m-prose {
+  display: grid;
+  gap: var(--shu-space-12);
+  font-size: var(--shu-typo-t5-size);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.m-prose p {
+  margin: 0;
+}
+
+/* Empty list */
+
+.m-empty {
+  display: grid;
+  gap: var(--shu-space-4);
+  padding: var(--shu-space-24) var(--shu-space-20);
+}
+
+.m-empty-action {
+  margin-top: var(--shu-space-16);
+}
+
+/* My reservations */
+
+body .m-tabs {
+  padding-inline: var(--shu-space-20);
+}
+
+body .m-panel {
+  padding-top: var(--shu-space-8);
+}
+
+/* Shop: a radio or a checkbox laid out as a full-width row, the size of a `ListRow`. */
+
+body .m-options {
+  gap: 0;
+}
+
+body .m-option {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-12);
+  box-sizing: border-box;
+  min-height: calc(var(--shu-space-48) + var(--shu-space-4));
+  padding: var(--shu-space-12) var(--shu-space-20);
+}
+
+/* The label is the last child of the control; it takes the rest of the row. */
+body .m-option > :last-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--shu-space-12);
+  min-width: 0;
+}
+
+.m-option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--shu-space-2);
+  min-width: 0;
+}
+
+.m-option-title {
+  color: var(--shu-color-label-strong);
+  font-size: var(--shu-typo-t5-size);
+  font-weight: var(--shu-font-weight-medium);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.m-option-note {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+}
+
+.m-option-price {
+  flex: none;
+  color: var(--shu-color-label-normal);
+  font-size: var(--shu-typo-t5-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.m-summary {
+  display: grid;
+  gap: var(--shu-space-12);
+  padding: var(--shu-space-20) var(--shu-space-20) var(--shu-space-8);
+}
+
+.m-summary dl {
+  display: grid;
+  gap: var(--shu-space-8);
+}
+
+.m-summary-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  color: var(--shu-color-label-neutral);
+  font-size: var(--shu-typo-t6-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--shu-typo-t6-line-height);
+}
+
+.m-summary-total {
+  margin-top: var(--shu-space-4);
+  padding-top: var(--shu-space-12);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  color: var(--shu-color-label-strong);
+  font-size: var(--shu-typo-t5-size);
+  font-weight: var(--shu-font-weight-medium);
+  line-height: var(--shu-typo-t5-line-height);
+}
+
+.m-summary-total dd {
+  font-size: var(--shu-typo-t3-size);
+  font-weight: var(--shu-font-weight-semibold);
+  line-height: var(--shu-typo-t3-line-height);
+}
+
+.m-result {
+  display: grid;
+  gap: var(--shu-space-4);
+  padding: var(--shu-space-24) var(--shu-space-20) var(--shu-space-16);
+}
+
+/* More */
+
+.m-avatar {
+  display: grid;
+  place-items: center;
+  width: var(--shu-space-40);
+  height: var(--shu-space-40);
+  border-radius: var(--shu-radius-full);
+  background: var(--shu-color-fill-normal);
+  color: var(--shu-color-label-normal);
+  font-size: var(--shu-typo-t5-size);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.m-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--shu-space-48) + var(--shu-space-4));
+  margin: 0;
+  padding: var(--shu-space-12) var(--shu-space-20);
+  border: 0;
+  background: transparent;
+  color: var(--shu-color-label-strong);
+  font-family: var(--shu-font-family);
+  font-size: var(--shu-typo-t5-size);
+  font-weight: var(--shu-font-weight-medium);
+  line-height: var(--shu-typo-t5-line-height);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m-rule svg {
+  flex: none;
+  color: var(--shu-color-label-assistive);
+  font-size: var(--shu-space-20);
+  transition: transform var(--shu-duration-disclosure) var(--shu-easing-standard);
+}
+
+.m-rule[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.m-rule-body {
+  padding: 0 var(--shu-space-20) var(--shu-space-16);
+  color: var(--shu-color-label-neutral);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-day,
+  .m-rule svg {
+    transition: none;
+  }
+}

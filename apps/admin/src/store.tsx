@@ -1,13 +1,19 @@
 import { createContext, type ReactNode, useContext, useMemo, useState } from 'react';
 import {
   type Bean,
+  type Customer,
   greenFor,
   initialBeans,
+  initialCustomers,
   initialMembers,
   initialOrders,
+  initialSubscriptions,
   type Member,
+  type Notifications,
   type Order,
   roundUp100,
+  type Subscription,
+  type SubscriptionWeeks,
   shippingFee,
   today,
 } from './data';
@@ -24,7 +30,10 @@ interface Store {
   orders: Order[];
   beans: Bean[];
   members: Member[];
+  customers: Customer[];
+  subscriptions: Subscription[];
   settings: ShopSettings;
+  notifications: Notifications;
   /** paid → preparing */
   accept: (ids: string[]) => void;
   /** preparing → shipping. Takes the roasted beans out of the green stock. */
@@ -37,6 +46,12 @@ interface Store {
   saveSettings: (settings: ShopSettings) => void;
   invite: (member: Omit<Member, 'id'>) => void;
   removeMember: (id: number) => void;
+  setCustomerMemo: (id: string, memo: string) => void;
+  setPaused: (id: string, paused: boolean) => void;
+  /** Leaves out the next box and moves the date one cycle later. */
+  skipNext: (id: string) => void;
+  setWeeks: (id: string, weeks: SubscriptionWeeks) => void;
+  setNotification: (key: keyof Notifications, on: boolean) => void;
 }
 
 const StoreContext = createContext<Store | null>(null);
@@ -55,6 +70,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [orders, setOrders] = useState(initialOrders);
   const [beans, setBeans] = useState(initialBeans);
   const [members, setMembers] = useState(initialMembers);
+  const [customers, setCustomers] = useState(initialCustomers);
+  const [subscriptions, setSubscriptions] = useState(initialSubscriptions);
+  const [notifications, setNotifications] = useState<Notifications>({
+    newOrder: true,
+    lowStock: true,
+    dailySummary: false,
+  });
   const [settings, setSettings] = useState<ShopSettings>({ pickupTime: '15:00', ...shippingFee, lowStockKg: 2 });
 
   const store = useMemo<Store>(() => {
@@ -67,11 +89,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ),
       );
 
+    const updateSubscription = (id: string, change: (subscription: Subscription) => Partial<Subscription>) =>
+      setSubscriptions((list) =>
+        list.map((subscription) =>
+          subscription.id === id ? { ...subscription, ...change(subscription) } : subscription,
+        ),
+      );
+
     return {
       orders,
       beans,
       members,
+      customers,
+      subscriptions,
       settings,
+      notifications,
       accept: (ids) => update(ids, () => ({ status: 'preparing' }), '준비를 시작했어요'),
       ship: (id, carrier, tracking) => {
         const order = orders.find((candidate) => candidate.id === id);
@@ -101,8 +133,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       saveSettings: setSettings,
       invite: (member) => setMembers((list) => [...list, { ...member, id: Date.now() }]),
       removeMember: (id) => setMembers((list) => list.filter((member) => member.id !== id)),
+      setCustomerMemo: (id, memo) =>
+        setCustomers((list) => list.map((customer) => (customer.id === id ? { ...customer, memo } : customer))),
+      setPaused: (id, paused) => updateSubscription(id, () => ({ paused })),
+      skipNext: (id) =>
+        updateSubscription(id, (subscription) => ({ nextInDays: subscription.nextInDays + subscription.weeks * 7 })),
+      setWeeks: (id, weeks) => updateSubscription(id, () => ({ weeks })),
+      setNotification: (key, on) => setNotifications((current) => ({ ...current, [key]: on })),
     };
-  }, [orders, beans, members, settings]);
+  }, [orders, beans, members, customers, subscriptions, settings, notifications]);
 
   return <StoreContext value={store}>{children}</StoreContext>;
 }

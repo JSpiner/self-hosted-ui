@@ -1,0 +1,524 @@
+/*
+ * Layout only. Every colour, space, radius and type size is a design-system token.
+ *
+ * One narrow column on a white page. A step is a stack of questions 24px apart;
+ * only lists (the agreements, the summary) get a hairline box. Nothing has a shadow.
+ */
+:root,
+[data-theme] {
+  /* This shop's own colour: the teal of its workbench vises. It marks the progress bar and nothing else. */
+  --shu-color-brand-normal: var(--shu-color-teal-500);
+  --shu-color-brand-strong: var(--shu-color-teal-700);
+  --shu-color-brand-subtle: var(--shu-color-teal-50);
+}
+
+body {
+  margin: 0;
+  background: var(--shu-color-background-normal);
+  color: var(--shu-color-label-normal);
+  font-family: var(--shu-font-family);
+  font-size: var(--shu-typo-t6-size);
+  line-height: var(--shu-typo-t6-line-height);
+}
+
+.apply {
+  box-sizing: border-box;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--shu-space-24) var(--shu-space-32) var(--shu-space-64);
+}
+
+.apply h1,
+.apply h2,
+.apply p,
+.apply dl,
+.apply dd,
+.apply ol,
+.apply ul {
+  margin: 0;
+  padding: 0;
+}
+
+.apply a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.apply a:focus-visible {
+  outline: var(--shu-focus-ring-width) solid var(--shu-color-focus-ring);
+  outline-offset: var(--shu-focus-ring-offset);
+  border-radius: var(--shu-radius-xs);
+}
+
+/* Header: the shop, when the draft was last saved, and where the applicant is. */
+
+.apply-top {
+  display: grid;
+  gap: var(--shu-space-12);
+  margin-bottom: var(--shu-space-32);
+}
+
+.apply-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  min-height: var(--shu-space-20);
+}
+
+.apply-top-sub {
+  margin-inline-start: var(--shu-space-4);
+  color: var(--shu-color-label-alternative);
+  font-weight: var(--shu-font-weight-regular);
+}
+
+/* Saving is reported here and nowhere else: it happens after every change, so it must stay quiet. */
+.apply-saved {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.apply-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--shu-space-4) var(--shu-space-16);
+  list-style: none;
+  color: var(--shu-color-label-assistive);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.apply-steps li > * {
+  display: inline-flex;
+  gap: var(--shu-space-4);
+}
+
+.apply-steps a {
+  color: var(--shu-color-label-alternative);
+  text-decoration: none;
+}
+
+.apply-steps a:hover {
+  color: var(--shu-color-label-normal);
+}
+
+.apply-steps [aria-current] {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.apply-step-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A step */
+
+.apply-form {
+  display: grid;
+  gap: var(--shu-space-24);
+}
+
+.apply-form > * {
+  min-width: 0;
+}
+
+.apply-head {
+  display: grid;
+  gap: var(--shu-space-4);
+}
+
+/* The title takes focus when the step changes so a screen reader starts there; it is not a control. */
+.apply-head h1:focus {
+  outline: none;
+}
+
+.apply-section {
+  display: grid;
+  gap: var(--shu-space-16);
+}
+
+.apply-section > h2 {
+  margin-bottom: calc(var(--shu-space-8) * -1);
+}
+
+/* A group of controls with one label, matching the label and message of `Field`. */
+
+.apply-group {
+  display: grid;
+  gap: var(--shu-space-8);
+  min-width: 0;
+}
+
+.apply-group-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  color: var(--shu-color-label-normal);
+  font-size: var(--shu-typo-st10-size);
+  font-weight: var(--shu-font-weight-medium);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.apply-required {
+  margin-inline-start: var(--shu-space-2);
+  color: var(--shu-color-status-negative);
+}
+
+.apply-message {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  line-height: var(--shu-typo-t7-line-height);
+}
+
+.apply-message[data-error] {
+  color: var(--shu-color-status-negative);
+}
+
+.apply-figure {
+  color: var(--shu-color-label-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Membership options: the name and price on one line, what it covers under it. */
+
+.apply-options {
+  gap: var(--shu-space-12);
+}
+
+.apply-option {
+  display: grid;
+  gap: var(--shu-space-2);
+}
+
+.apply-option-title {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.apply-option-price {
+  margin-inline-start: var(--shu-space-8);
+  color: var(--shu-color-label-normal);
+  font-weight: var(--shu-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.apply-option-sub,
+.apply-check-sub {
+  display: block;
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.apply-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--shu-space-10) var(--shu-space-16);
+}
+
+.apply-tag {
+  margin-inline-start: var(--shu-space-6);
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-t7-size);
+  font-weight: var(--shu-font-weight-regular);
+}
+
+/* A message with the character count at the end of its line. */
+
+.apply-counted {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+}
+
+.apply-count {
+  flex: none;
+  color: var(--shu-color-label-alternative);
+  font-variant-numeric: tabular-nums;
+}
+
+.apply-count[data-over] {
+  color: var(--shu-color-status-negative);
+}
+
+/* Agreements: one boxed list. "모두 동의" is its first row. */
+
+.apply-agreements > label {
+  display: flex;
+  padding: var(--shu-space-12) var(--shu-space-16);
+}
+
+.apply-agree-all {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+}
+
+.apply-agreement-list {
+  list-style: none;
+}
+
+.apply-agreement-list > li {
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.apply-agreement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  padding: var(--shu-space-12) var(--shu-space-16);
+}
+
+.apply-agreement > button {
+  flex: none;
+}
+
+/* The message and the full text start under the label, past the checkbox. */
+.apply .apply-agreement-list .apply-message,
+.apply .apply-terms {
+  padding-inline: calc(var(--shu-space-16) + 1.125rem + var(--shu-space-8)) var(--shu-space-16);
+}
+
+.apply .apply-agreement-list .apply-message {
+  margin-top: calc(var(--shu-space-8) * -1);
+  padding-bottom: var(--shu-space-12);
+}
+
+.apply .apply-terms {
+  display: grid;
+  gap: var(--shu-space-6);
+  padding-bottom: var(--shu-space-16);
+  list-style: none;
+  color: var(--shu-color-label-neutral);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+/* Summary: a name, a link back to the step, and a box of what was entered. */
+
+.apply-block {
+  display: grid;
+  gap: var(--shu-space-8);
+  min-width: 0;
+}
+
+.apply-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+}
+
+.apply-block-head a {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.apply-block-head a:hover {
+  color: var(--shu-color-label-normal);
+}
+
+.apply-facts {
+  display: grid;
+  gap: var(--shu-space-8);
+}
+
+.apply-facts > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: var(--shu-space-12);
+}
+
+.apply-facts dt {
+  color: var(--shu-color-label-alternative);
+}
+
+.apply-facts dd {
+  color: var(--shu-color-label-normal);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.apply-facts strong {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.apply-none {
+  color: var(--shu-color-label-assistive);
+}
+
+.apply-price {
+  display: grid;
+  gap: var(--shu-space-6);
+  font-variant-numeric: tabular-nums;
+}
+
+.apply-price > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  color: var(--shu-color-label-neutral);
+}
+
+.apply-price > .apply-price-total {
+  margin-top: var(--shu-space-4);
+  padding-top: var(--shu-space-10);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-semibold);
+}
+
+.apply-price > .apply-price-note {
+  color: var(--shu-color-label-alternative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.apply-prepay {
+  margin-block: var(--shu-space-4);
+}
+
+/* Buttons at the end of a step. The amount or the failure sits beside the main one. */
+
+.apply-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  margin-top: var(--shu-space-8);
+}
+
+.apply-actions-main {
+  display: flex;
+  align-items: center;
+  gap: var(--shu-space-12);
+  margin-inline-start: auto;
+}
+
+.apply-total {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.apply-submit-error {
+  color: var(--shu-color-status-negative);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+  text-align: end;
+}
+
+/* Result: what happens on which day. */
+
+.apply-schedule {
+  display: grid;
+  gap: var(--shu-space-10);
+  padding-block: var(--shu-space-4);
+  list-style: none;
+}
+
+.apply-schedule li {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: var(--shu-space-2) var(--shu-space-12);
+}
+
+.apply-schedule-when {
+  color: var(--shu-color-label-strong);
+  font-weight: var(--shu-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer: things that are about the page, not about the application. */
+
+.apply-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+  margin-top: var(--shu-space-48);
+  padding-top: var(--shu-space-16);
+  border-top: var(--shu-border-width) solid var(--shu-color-line-alternative);
+}
+
+.apply-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Below md (768px) the form is used by touch: 20px sides, one column, and the buttons pinned to the bottom. */
+@media (max-width: 767px) {
+  .apply {
+    padding: var(--shu-space-16) var(--shu-space-20) var(--shu-space-32);
+  }
+
+  .apply-top {
+    margin-bottom: var(--shu-space-24);
+  }
+
+  /* Five names do not fit a phone: only the current step keeps its name. */
+  .apply-steps li:not([data-current]) .apply-step-label {
+    display: none;
+  }
+
+  .apply-checks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--shu-space-16);
+  }
+
+  .apply-options {
+    gap: var(--shu-space-16);
+  }
+
+  .apply-cta {
+    flex-wrap: wrap;
+  }
+
+  .apply-cta > .apply-cta-note {
+    flex: 0 0 100%;
+  }
+
+  .apply-cta > .apply-cta-back {
+    flex: 0 0 30%;
+  }
+
+  .apply-cta .apply-submit-error {
+    text-align: start;
+  }
+
+  /* The pinned bar is one line taller when it carries the amount, so the page ends that much later. */
+  .apply-form:has(.apply-cta-note) {
+    padding-bottom: var(--shu-space-32);
+  }
+
+  .apply-facts > div,
+  .apply-schedule li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--shu-space-2);
+  }
+
+  .apply-foot {
+    margin-top: var(--shu-space-32);
+  }
+}
+
+/* Printed, the result is a record: no buttons, no page controls. */
+@media print {
+  .apply-no-print {
+    display: none;
+  }
+}

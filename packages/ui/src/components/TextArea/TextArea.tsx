@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, CSSProperties } from 'react';
 import { cx } from '../../utils/cx';
 import { useFieldControl } from '../Field/Field';
 import styles from './TextArea.module.scss';
@@ -19,7 +19,13 @@ export function TextArea({ invalid, autoGrow = false, rows = 3, className, style
       data-invalid={isInvalid ? '' : undefined}
       data-disabled={control.disabled ? '' : undefined}
     >
-      <textarea {...rest} {...control} rows={rows} className={cx(styles.textarea, autoGrow && styles.autoGrow)} />
+      <textarea
+        {...rest}
+        {...control}
+        rows={rows}
+        className={cx(styles.textarea, autoGrow && styles.autoGrow)}
+        style={autoGrow ? ({ '--_rows': rows } as CSSProperties) : undefined}
+      />
     </div>
   );
 }

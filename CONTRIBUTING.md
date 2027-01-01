@@ -39,7 +39,7 @@ If you are unsure, open an issue describing the use first. A screenshot of the s
 ```sh
 npm install
 npm run docs        # Storybook
-npm run admin       # the sample admin
+npm run admin       # the samples: admin, mobile, inbox, apply
 npm test
 npm run typecheck
 npm run lint

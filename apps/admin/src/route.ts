@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export type PageId = 'today' | 'orders' | 'beans' | 'settings';
+export type PageId = 'today' | 'orders' | 'subscriptions' | 'customers' | 'beans' | 'sales' | 'settings';
 
 export interface Route {
   page: PageId;
@@ -10,7 +10,7 @@ export interface Route {
   tab?: string;
 }
 
-const pageIds: PageId[] = ['today', 'orders', 'beans', 'settings'];
+const pageIds: PageId[] = ['today', 'orders', 'subscriptions', 'customers', 'beans', 'sales', 'settings'];
 
 // The route lives in the URL hash, so a reload, the back button and a shared link all work on a static host.
 const read = (): Route => {

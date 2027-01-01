@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="샘플" />
+
+# 샘플
+
+이 라이브러리만으로 만든 작은 앱 네 개예요. 화면 종류가 서로 달라요. 가게, 사람, 숫자는 모두 지어낸 것이고 서버 없이 브라우저 안에서만 동작해요. 새로 고치면 처음 상태로 돌아가요.
+
+만들려는 화면과 가장 가까운 것을 열어 보고, 폴더째 복사해서 시작해도 돼요.
+
+| 샘플 | 어떤 화면인가요 | 열기 | 소스 |
+| --- | --- | --- | --- |
+| 어드민 | 원두 가게의 관리자 화면. 사이드바, 표, 상세, 설정 | [열기](https://jspiner.github.io/self-hosted-ui/admin/) | [apps/admin](https://github.com/JSpiner/self-hosted-ui/tree/main/apps/admin) |
+| 모바일 앱 | 클라이밍장 회원 앱. 탭 바, 목록, 바텀시트, 예약과 결제 | [열기](https://jspiner.github.io/self-hosted-ui/mobile/) | [apps/mobile](https://github.com/JSpiner/self-hosted-ui/tree/main/apps/mobile) |
+| 문의함 | 자전거 수리점의 고객 문의함. 세 칸 화면, 키보드 이동, 대화와 답장 | [열기](https://jspiner.github.io/self-hosted-ui/inbox/) | [apps/inbox](https://github.com/JSpiner/self-hosted-ui/tree/main/apps/inbox) |
+| 신청서 | 목공방 회원 신청. 다섯 단계 폼, 검증, 자동 저장, 확인과 결과 | [열기](https://jspiner.github.io/self-hosted-ui/apply/) | [apps/apply](https://github.com/JSpiner/self-hosted-ui/tree/main/apps/apply) |
+
+## 무엇을 참고하면 되나요
+
+### 어드민
+
+하루 종일 열어 두는 데스크톱 화면이에요.
+
+- 표: 상태별 탭, 찾기, 열 제목으로 정렬, 여러 행을 골라 한 번에 처리, 행 끝의 메뉴
+- 상세 화면: 상태에 따라 바뀌는 다음 행동, 되돌릴 수 없는 일 앞의 확인
+- 숫자: 한 줄로 모은 요약, 막대 그래프와 같은 숫자의 표, CSV 내려받기
+- 설정: 저장 버튼이 있는 폼과 바로 적용되는 스위치를 나눠 쓰는 법
+
+### 모바일 앱
+
+한 손으로 쓰는 휴대폰 화면이에요. 넓은 창에서는 가운데에 휴대폰 너비로 보여요.
+
+- `TopBar`, `ListRow`, `SectionHeader`, `BottomCTA`로 짠 화면 뼈대와 직접 만든 탭 바
+- `BottomSheet`에서 내용을 확인하고 바로 행동하는 흐름
+- 예약이 안 되는 경우마다 다른 안내: 마감, 곧 시작, 이용권 없음
+- 탭 바 위로 토스트를 올리는 `--shu-toast-offset`
+
+### 문의함
+
+정보가 많고 키보드로 빠르게 다루는 도구예요.
+
+- 칸마다 따로 스크롤되는 세 칸 배치와, 창이 좁아질 때 칸을 줄이는 순서
+- 방향키와 j/k로 고르는 목록, 주소에 남는 선택
+- `Menu`, `Popover`, `Tooltip`, `Select`를 한 화면에서 쓰는 법
+- 보낸 뒤 알림 없이 목록이 바뀌는 것으로 결과를 보여 주고, 되돌릴 수 있는 일에만 토스트를 쓰는 법
+
+### 신청서
+
+처음 온 사람이 한 번 쓰는 긴 폼이에요.
+
+- 칸을 벗어날 때와 다음을 누를 때 검증하고, 첫 번째 틀린 칸으로 초점을 옮기는 법
+- 답에 따라 나타나는 칸, 글자 수 제한, 모두 동의
+- 주소에 남는 단계와 자동으로 저장되는 초안
+- 제출이 실패했을 때 쓴 내용을 지키고 다시 시도하게 하는 법
+
+## 직접 실행하기
+
+```sh
+npm install
+npm run admin    # 또는 mobile, inbox, apply
+```
+
+각 폴더의 README에 화면을 정한 기준과 내 프로젝트로 가져가는 방법이 있어요.

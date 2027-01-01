@@ -20,8 +20,9 @@ import { useStore } from '../store';
 
 export function OrderDetail({ id }: { id: string }) {
   const toast = useToast();
-  const { orders, beans, settings, accept, ship, complete, cancel, setMemo } = useStore();
+  const { orders, beans, customers, settings, accept, ship, complete, cancel, setMemo } = useStore();
   const order = orders.find((candidate) => candidate.id === id);
+  const customer = customers.find((candidate) => candidate.name === order?.name);
 
   const [shipping, setShipping] = useState(false);
   const [carrier, setCarrier] = useState('CJ대한통운');
@@ -195,7 +196,7 @@ export function OrderDetail({ id }: { id: string }) {
           <Panel title="받는 분">
             <dl className="admin-facts">
               <dt>이름</dt>
-              <dd>{order.name}</dd>
+              <dd>{customer ? <a href={`#/customers/${customer.id}`}>{order.name}</a> : order.name}</dd>
               <dt>연락처</dt>
               <dd>{order.phone}</dd>
               <dt>주소</dt>

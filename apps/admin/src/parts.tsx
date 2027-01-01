@@ -155,3 +155,74 @@ export const SearchIcon = () => (
     <path d="m20 20-4.2-4.2M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" strokeLinecap="round" />
   </svg>
 );
+
+export type SortDirection = 'ascending' | 'descending';
+
+/** A column header that sorts the table. The arrow shows only on the column in use. */
+export function SortHeader({
+  label,
+  direction,
+  align,
+  onSort,
+}: {
+  label: string;
+  /** Set on the column the table is sorted by. */
+  direction?: SortDirection;
+  align?: 'end';
+  onSort: () => void;
+}) {
+  return (
+    <th aria-sort={direction ?? 'none'} data-align={align}>
+      <button type="button" className="admin-sort" onClick={onSort}>
+        {label}
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path
+            d={direction === 'ascending' ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+    </th>
+  );
+}
+
+/** Keeps which column a table is sorted by. Picking the same column again flips the direction. */
+export const nextSort = <Key extends string>(
+  current: { key: Key; direction: SortDirection },
+  key: Key,
+  first: SortDirection = 'descending',
+): { key: Key; direction: SortDirection } =>
+  current.key === key
+    ? { key, direction: current.direction === 'ascending' ? 'descending' : 'ascending' }
+    : { key, direction: first };
+
+/** One number with its name above and a short note below. With `href` the whole cell is a link. */
+export function Figure({ label, value, note, href }: { label: string; value: ReactNode; note: string; href?: string }) {
+  const body = (
+    <>
+      <Text level="st10" color="alternative">
+        {label}
+      </Text>
+      <span className="admin-figure-value">{value}</span>
+      <Text level="t7" color="assistive">
+        {note}
+      </Text>
+    </>
+  );
+  return href ? (
+    <a className="admin-figure" href={href}>
+      {body}
+    </a>
+  ) : (
+    <div className="admin-figure">{body}</div>
+  );
+}
