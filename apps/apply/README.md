@@ -59,5 +59,5 @@ npm run dev -w apply
 
 1. 이 폴더를 복사해요.
 2. `vite.config.ts`의 `resolve.alias`와 `tsconfig.json`의 `paths`를 지워요. 이 저장소 안에서 라이브러리 소스를 바로 쓰기 위한 설정이에요.
-3. 패키지를 설치해요: `npm install github:JSpiner/self-hosted-ui-dist#v1.0.0`
+3. 패키지를 설치해요: `npm install github:JSpiner/self-hosted-ui-dist#v1.1.0`
 4. `src/form.ts`의 질문과 검증을 내 폼에 맞게 바꾸고, `src/useDraft.ts`의 `submit`과 `src/App.tsx`의 `send`에서 서버로 보내요. 같은 검증 함수를 서버에서도 돌리면 돼요.

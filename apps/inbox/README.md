@@ -61,4 +61,4 @@ npm run dev -w inbox
 
 1. 이 폴더를 복사해요.
 2. `vite.config.ts`의 `resolve.alias`와 `tsconfig.json`의 `paths`를 지워요. 이 저장소 안에서 라이브러리 소스를 바로 쓰기 위한 설정이에요.
-3. 패키지를 설치해요: `npm install github:JSpiner/self-hosted-ui-dist#v1.0.0`
+3. 패키지를 설치해요: `npm install github:JSpiner/self-hosted-ui-dist#v1.1.0`
