@@ -31,6 +31,9 @@ export const Size: Story = {
       <Switch size="md" defaultChecked>
         보통
       </Switch>
+      <Switch size="lg" defaultChecked>
+        크게
+      </Switch>
     </Row>
   ),
 };

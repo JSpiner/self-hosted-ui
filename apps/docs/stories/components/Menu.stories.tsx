@@ -1,5 +1,6 @@
 import { Button, Menu } from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 
 const meta = {
   title: '컴포넌트/Menu',
@@ -65,4 +66,31 @@ export const Group: Story = {
       </Menu.Content>
     </Menu.Root>
   ),
+};
+
+export const Choice: Story = {
+  name: '하나 고르기',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '담당자나 정렬 기준처럼 여럿 중 하나를 고를 때는 `Menu.RadioGroup`과 `Menu.RadioItem`을 써요. 지금 값에 체크가 보여요.',
+      },
+    },
+  },
+  render: () => {
+    const [value, setValue] = useState('seoyun');
+    return (
+      <Menu.Root>
+        <Menu.Trigger render={<Button variant="outline" />}>담당자</Menu.Trigger>
+        <Menu.Content>
+          <Menu.RadioGroup value={value} onValueChange={setValue}>
+            <Menu.RadioItem value="seoyun">한서윤</Menu.RadioItem>
+            <Menu.RadioItem value="jiho">문지호</Menu.RadioItem>
+            <Menu.RadioItem value="taemin">오태민</Menu.RadioItem>
+          </Menu.RadioGroup>
+        </Menu.Content>
+      </Menu.Root>
+    );
+  },
 };

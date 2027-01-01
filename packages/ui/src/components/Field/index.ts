@@ -1,1 +1,8 @@
-export { Field, type FieldProps, useFieldControl } from './Field';
+export {
+  Field,
+  FieldGroup,
+  type FieldGroupProps,
+  type FieldProps,
+  useFieldControl,
+  useFieldGroup,
+} from './Field';

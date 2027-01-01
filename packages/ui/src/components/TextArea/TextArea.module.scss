@@ -9,6 +9,13 @@
   @include typo(t6);
 }
 
+.lg {
+  padding: var(--shu-space-10) var(--shu-space-12);
+  border-radius: var(--shu-radius-lg);
+
+  @include typo(st9);
+}
+
 .textarea {
   @include control-native;
 

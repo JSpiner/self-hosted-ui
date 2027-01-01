@@ -35,3 +35,19 @@
   margin: var(--shu-space-4) calc(var(--shu-space-4) * -1);
   background: var(--shu-color-line-alternative);
 }
+
+.radioItem {
+  justify-content: space-between;
+  gap: var(--shu-space-12);
+}
+
+.radioLabel {
+  min-width: 0;
+}
+
+.indicator {
+  display: inline-flex;
+  flex: none;
+  color: var(--shu-color-label-neutral);
+  font-size: 1rem;
+}

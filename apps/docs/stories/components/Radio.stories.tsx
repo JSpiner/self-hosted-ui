@@ -65,3 +65,18 @@ export const Disabled: Story = {
     </RadioGroup>
   ),
 };
+
+export const Touch: Story = {
+  name: '터치 크기로 쓰기',
+  parameters: {
+    docs: {
+      description: { story: '`RadioGroup`에 `size="lg"`를 주면 안의 라디오가 모두 커지고 한 줄이 44px가 돼요.' },
+    },
+  },
+  render: () => (
+    <RadioGroup aria-label="배송 방법" defaultValue="fast" size="lg">
+      <Radio value="fast">빠른 배송</Radio>
+      <Radio value="normal">일반 배송</Radio>
+    </RadioGroup>
+  ),
+};

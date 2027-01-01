@@ -1,4 +1,15 @@
-import { Field, Select, TextArea, TextInput } from '@jspiner/self-hosted-ui';
+import {
+  Checkbox,
+  Field,
+  FieldGroup,
+  Radio,
+  RadioGroup,
+  Select,
+  Slider,
+  Switch,
+  TextArea,
+  TextInput,
+} from '@jspiner/self-hosted-ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
@@ -9,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '입력 컨트롤에 라벨, 도움말, 오류 문구를 붙여요. 안에 넣은 `TextInput`, `TextArea`, `Select`와 자동으로 연결돼요.',
+          '입력 컨트롤에 라벨, 도움말, 오류 문구를 붙여요. 안에 넣은 `TextInput`, `TextArea`, `Select`와 자동으로 연결돼요. 라디오, 체크박스 묶음, 스위치, 슬라이더에는 `FieldGroup`을 써요.',
       },
     },
     accessibility:
@@ -87,6 +98,38 @@ export const Controls: Story = {
       <Field label="비활성" disabled>
         <TextInput defaultValue="수정할 수 없어요" />
       </Field>
+    </div>
+  ),
+};
+
+export const Group: Story = {
+  name: '묶음에 라벨 붙이기',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '글 상자 하나가 아닌 컨트롤에는 `FieldGroup`을 써요. 묶음 전체에 이름이 붙고, 도움말과 오류 문구가 같은 자리에 나와요. 안에 넣은 `Slider`는 따로 이름을 주지 않아도 돼요.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ ...box, gap: 24 }}>
+      <FieldGroup label="회원 종류" required error="하나를 골라 주세요">
+        <RadioGroup>
+          <Radio value="day">평일 낮</Radio>
+          <Radio value="free">자유 이용</Radio>
+        </RadioGroup>
+      </FieldGroup>
+      <FieldGroup label="쓰려는 장비" description="여러 개를 고를 수 있어요">
+        <Checkbox>테이블쏘</Checkbox>
+        <Checkbox>밴드쏘</Checkbox>
+      </FieldGroup>
+      <FieldGroup label="한 주에 쓸 시간" description="나중에 바꿀 수 있어요">
+        <Slider defaultValue={8} max={40} />
+      </FieldGroup>
+      <FieldGroup label="개인 사물함" description="월 15,000원이 더해져요">
+        <Switch>사물함 쓰기</Switch>
+      </FieldGroup>
     </div>
   ),
 };

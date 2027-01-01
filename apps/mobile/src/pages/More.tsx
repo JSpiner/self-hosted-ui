@@ -13,7 +13,7 @@ import { dateLabel, member, passSummary, rules, upcomingOf } from '../data';
 import { ChevronDownIcon } from '../parts';
 import { type Notifications, useStore } from '../store';
 
-/** One rule that opens in place. `ListRow` has no expanded state to announce, so the button is built here. */
+/** One rule that opens in place. The chevron turns when it opens, which `ListRow`'s own chevron does not do. */
 function Rule({ title, body }: { title: string; body: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -78,6 +78,7 @@ export function More() {
         description="예약한 수업 1시간 전에 알려요"
         trailing={
           <Switch
+            size="lg"
             aria-label="수업 알림"
             checked={notifications.reminder}
             onChange={(event) => toggle('reminder', event.target.checked)}
@@ -89,6 +90,7 @@ export function More() {
         description="대기한 수업에 자리가 나면 알려요"
         trailing={
           <Switch
+            size="lg"
             aria-label="대기 알림"
             checked={notifications.waitlist}
             onChange={(event) => toggle('waitlist', event.target.checked)}
@@ -100,6 +102,7 @@ export function More() {
         description="할인과 대회 소식을 보내요"
         trailing={
           <Switch
+            size="lg"
             aria-label="이벤트 알림"
             checked={notifications.marketing}
             onChange={(event) => toggle('marketing', event.target.checked)}

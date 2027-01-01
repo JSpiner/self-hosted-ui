@@ -12,17 +12,7 @@ import {
   staff,
   staffName,
 } from '../data';
-import {
-  BackIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  ClipIcon,
-  DotsIcon,
-  media,
-  PanelIcon,
-  ProgressBadge,
-  useMedia,
-} from '../parts';
+import { BackIcon, ChevronDownIcon, ClipIcon, DotsIcon, media, PanelIcon, ProgressBadge, useMedia } from '../parts';
 import { close } from '../route';
 import { useStore } from '../store';
 import { Composer, type ComposerMode } from './Composer';
@@ -83,22 +73,9 @@ export function Thread({
 
   const markResolved = () => {
     resolve(id);
-    const shown = { id: '' };
-    shown.id = toast.show({
-      title: (
-        <span className="inbox-toast">
-          해결로 표시했어요
-          <button
-            type="button"
-            onClick={() => {
-              undoResolve(id);
-              toast.close(shown.id);
-            }}
-          >
-            되돌리기
-          </button>
-        </span>
-      ),
+    toast.show({
+      title: '해결로 표시했어요',
+      action: { label: '되돌리기', onClick: () => undoResolve(id) },
       duration: 6000,
     });
   };
@@ -129,15 +106,16 @@ export function Thread({
             <Menu.Content align="end">
               <Menu.Group>
                 <Menu.GroupLabel>담당자</Menu.GroupLabel>
-                {staff.map((person) => (
-                  <Menu.Item
-                    key={person.id}
-                    onClick={() => person.id !== conversation.assigneeId && assign(id, person.id)}
-                  >
-                    <span className="inbox-menu-label">{person.name}</span>
-                    {person.id === conversation.assigneeId && <CheckIcon />}
-                  </Menu.Item>
-                ))}
+                <Menu.RadioGroup
+                  value={conversation.assigneeId ?? ''}
+                  onValueChange={(personId) => personId !== conversation.assigneeId && assign(id, personId)}
+                >
+                  {staff.map((person) => (
+                    <Menu.RadioItem key={person.id} value={person.id}>
+                      {person.name}
+                    </Menu.RadioItem>
+                  ))}
+                </Menu.RadioGroup>
               </Menu.Group>
               {conversation.assigneeId && (
                 <>

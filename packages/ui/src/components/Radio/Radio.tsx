@@ -7,6 +7,7 @@ interface RadioGroupContextValue {
   name: string;
   value: string | undefined;
   disabled: boolean;
+  size: 'md' | 'lg';
   select: (value: string) => void;
 }
 
@@ -20,6 +21,8 @@ export interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
   name?: string;
   disabled?: boolean;
   orientation?: 'vertical' | 'horizontal';
+  /** `lg` is the touch size: larger circles in rows at least 44px tall. */
+  size?: 'md' | 'lg';
 }
 
 /** Groups radios into one choice. Label it with `aria-label` or `aria-labelledby`. */
@@ -30,6 +33,7 @@ export function RadioGroup({
   name,
   disabled = false,
   orientation = 'vertical',
+  size = 'md',
   className,
   ...rest
 }: RadioGroupProps) {
@@ -41,8 +45,8 @@ export function RadioGroup({
   );
   const groupName = name ?? generatedName;
   const context = useMemo(
-    () => ({ name: groupName, value: current, disabled, select }),
-    [groupName, current, disabled, select],
+    () => ({ name: groupName, value: current, disabled, size, select }),
+    [groupName, current, disabled, size, select],
   );
 
   return (
@@ -51,7 +55,12 @@ export function RadioGroup({
         role="radiogroup"
         aria-orientation={orientation}
         aria-disabled={disabled || undefined}
-        className={cx(styles.group, orientation === 'horizontal' && styles.horizontal, className)}
+        className={cx(
+          styles.group,
+          orientation === 'horizontal' && styles.horizontal,
+          size === 'lg' && styles.touchGroup,
+          className,
+        )}
         {...rest}
       />
     </RadioGroupContext>
@@ -60,11 +69,14 @@ export function RadioGroup({
 
 export interface RadioProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'size' | 'value'> {
   value: string;
+  /** Inside a `RadioGroup` the group's size applies. */
+  size?: 'md' | 'lg';
 }
 
 /** One option. Inside a `RadioGroup` its checked state and name come from the group. */
-export function Radio({ value, className, style, children, onChange, ...rest }: RadioProps) {
+export function Radio({ value, size, className, style, children, onChange, ...rest }: RadioProps) {
   const group = use(RadioGroupContext);
+  const touch = (group?.size ?? size ?? 'md') === 'lg';
   const groupProps = group
     ? {
         name: group.name,
@@ -74,7 +86,7 @@ export function Radio({ value, className, style, children, onChange, ...rest }: 
     : null;
 
   return (
-    <label className={cx(styles.root, className)} style={style}>
+    <label className={cx(styles.root, touch && styles.touch, className)} style={style}>
       <span className={styles.control}>
         <input
           {...rest}
@@ -89,7 +101,7 @@ export function Radio({ value, className, style, children, onChange, ...rest }: 
         />
         <span className={styles.circle} />
       </span>
-      {children != null && <span>{children}</span>}
+      {children != null && <span className={styles.label}>{children}</span>}
     </label>
   );
 }

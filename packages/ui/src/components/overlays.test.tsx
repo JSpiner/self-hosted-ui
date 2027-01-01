@@ -196,3 +196,46 @@ test('Select takes its label and error state from Field', () => {
   expect(trigger).toHaveAttribute('aria-invalid', 'true');
   expect(trigger).toHaveAccessibleDescription('은행을 선택해 주세요');
 });
+
+test('A toast action runs and closes the toast', async () => {
+  const undo = vi.fn();
+  function Example() {
+    const toast = useToast();
+    return (
+      <button
+        type="button"
+        onClick={() => toast.show({ title: '해결로 표시했어요', action: { label: '되돌리기', onClick: undo } })}
+      >
+        a
+      </button>
+    );
+  }
+  render(
+    <ToastProvider>
+      <Example />
+    </ToastProvider>,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'a' }));
+  await userEvent.click(await screen.findByRole('button', { name: '되돌리기' }));
+  expect(undo).toHaveBeenCalledTimes(1);
+  await waitFor(() => expect(screen.queryByText('해결로 표시했어요')).not.toBeInTheDocument());
+});
+
+test('Menu radio items report the chosen value and mark the current one', async () => {
+  const onValueChange = vi.fn();
+  render(
+    <Menu.Root>
+      <Menu.Trigger render={<Button />}>담당자</Menu.Trigger>
+      <Menu.Content>
+        <Menu.RadioGroup value="a" onValueChange={onValueChange}>
+          <Menu.RadioItem value="a">한서윤</Menu.RadioItem>
+          <Menu.RadioItem value="b">문지호</Menu.RadioItem>
+        </Menu.RadioGroup>
+      </Menu.Content>
+    </Menu.Root>,
+  );
+  await userEvent.click(screen.getByRole('button', { name: '담당자' }));
+  expect(await screen.findByRole('menuitemradio', { name: '한서윤' })).toHaveAttribute('aria-checked', 'true');
+  await userEvent.click(screen.getByRole('menuitemradio', { name: '문지호' }));
+  expect(onValueChange.mock.calls[0]?.[0]).toBe('b');
+});

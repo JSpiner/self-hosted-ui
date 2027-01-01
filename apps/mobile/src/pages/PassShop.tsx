@@ -33,13 +33,13 @@ import { useStore } from '../store';
 /** The inside of a choice row: what it is, the detail under it, and its price at the end. */
 function Option({ title, note, price }: { title: string; note: string; price: number }) {
   return (
-    <>
+    <span className="m-option-row">
       <span className="m-option-text">
         <span className="m-option-title">{title}</span>
         <span className="m-option-note">{note}</span>
       </span>
       <span className="m-option-price">{won(price)}</span>
-    </>
+    </span>
   );
 }
 
@@ -85,6 +85,7 @@ export function PassShop() {
       <SectionHeader title="이용권" />
       <RadioGroup
         className="m-options"
+        size="lg"
         aria-label="이용권"
         value={planId}
         onValueChange={(value) => setPlanId(planById(value).id)}
@@ -98,10 +99,10 @@ export function PassShop() {
 
       <Divider variant="section" />
       <SectionHeader title="함께 신청" />
-      <Checkbox className="m-option" checked={shoes} onChange={(event) => setShoes(event.target.checked)}>
+      <Checkbox size="lg" className="m-option" checked={shoes} onChange={(event) => setShoes(event.target.checked)}>
         <Option title="암벽화 대여" note={shoesNote(plan)} price={shoesPrice(plan)} />
       </Checkbox>
-      <Checkbox className="m-option" checked={locker} onChange={(event) => setLocker(event.target.checked)}>
+      <Checkbox size="lg" className="m-option" checked={locker} onChange={(event) => setLocker(event.target.checked)}>
         <Option title="개인 사물함" note="30일 동안 · 탈의실 안" price={lockerPrice} />
       </Checkbox>
 

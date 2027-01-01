@@ -1,9 +1,9 @@
-import type { MouseEventHandler, ReactNode } from 'react';
+import type { AriaAttributes, MouseEventHandler, ReactNode } from 'react';
 import { ChevronRightIcon } from '../../icons';
 import { cx } from '../../utils/cx';
 import styles from './ListRow.module.scss';
 
-export interface ListRowProps {
+export interface ListRowProps extends AriaAttributes {
   title: ReactNode;
   description?: ReactNode;
   /** Before the text: an icon, avatar or thumbnail. */
@@ -17,6 +17,7 @@ export interface ListRowProps {
   /** Shows a chevron. On by default for rows with `href` or `onClick`. */
   chevron?: boolean;
   disabled?: boolean;
+  id?: string;
   className?: string;
 }
 
@@ -31,6 +32,8 @@ export function ListRow({
   chevron,
   disabled,
   className,
+  // `id` and `aria-*`, for example `aria-expanded` on a row that opens something.
+  ...rest
 }: ListRowProps) {
   const interactive = href != null || onClick != null;
   const content = (
@@ -56,17 +59,21 @@ export function ListRow({
 
   if (href != null && !disabled) {
     return (
-      <a href={href} onClick={onClick} className={classes}>
+      <a {...rest} href={href} onClick={onClick} className={classes}>
         {content}
       </a>
     );
   }
   if (interactive) {
     return (
-      <button type="button" onClick={onClick} disabled={disabled} className={classes}>
+      <button {...rest} type="button" onClick={onClick} disabled={disabled} className={classes}>
         {content}
       </button>
     );
   }
-  return <div className={classes}>{content}</div>;
+  return (
+    <div {...rest} className={classes}>
+      {content}
+    </div>
+  );
 }

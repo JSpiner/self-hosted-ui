@@ -34,8 +34,8 @@ export function Plan({ draft, set, error, touch }: StepProps) {
       <Group id={fieldId('plan')} label="회원 종류" required error={error('plan')}>
         <RadioGroup
           aria-labelledby={`${fieldId('plan')}-label`}
-          aria-describedby={error('plan') ? `${fieldId('plan')}-message` : undefined}
           aria-required="true"
+          size={size}
           className="apply-options"
           value={draft.plan}
           onValueChange={(plan) => {
@@ -84,7 +84,6 @@ export function Plan({ draft, set, error, touch }: StepProps) {
         error={error('hours')}
       >
         <Slider
-          aria-label="한 주에 쓸 시간"
           min={MIN_HOURS}
           max={MAX_HOURS}
           value={draft.hours}
@@ -104,15 +103,11 @@ export function Plan({ draft, set, error, touch }: StepProps) {
         }
         error={error('tools')}
       >
-        <div
-          role="group"
-          aria-labelledby={`${fieldId('tools')}-label`}
-          aria-describedby={error('tools') || needCourse.length > 0 ? `${fieldId('tools')}-message` : undefined}
-          className="apply-checks"
-        >
+        <div className="apply-checks">
           {tools.map((tool) => (
             <Checkbox
               key={tool.id}
+              size={size}
               checked={draft.tools.includes(tool.id)}
               onChange={(event) => toggleTool(tool.id, event.target.checked)}
             >
@@ -128,11 +123,7 @@ export function Plan({ draft, set, error, touch }: StepProps) {
         label="개인 사물함"
         description={`월 ${won(LOCKER_FEE)}이 더해져요. 가로 40cm, 높이 60cm 한 칸에 공구와 작업복을 둘 수 있어요`}
       >
-        <Switch
-          aria-describedby={`${fieldId('locker')}-message`}
-          checked={draft.locker}
-          onChange={(event) => set({ locker: event.target.checked })}
-        >
+        <Switch size={size} checked={draft.locker} onChange={(event) => set({ locker: event.target.checked })}>
           사물함 쓰기
         </Switch>
       </Group>

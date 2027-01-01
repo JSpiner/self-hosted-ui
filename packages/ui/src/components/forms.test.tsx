@@ -3,8 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { expect, test, vi } from 'vitest';
 import { Checkbox } from './Checkbox';
-import { Field } from './Field';
+import { Field, FieldGroup } from './Field';
 import { Radio, RadioGroup } from './Radio';
+import { Slider } from './Slider';
 import { Switch } from './Switch';
 import { TextArea } from './TextArea';
 import { TextInput } from './TextInput';
@@ -168,4 +169,46 @@ test('TextInput keeps its own aria-describedby alongside the Field message', () 
     </>,
   );
   expect(screen.getByLabelText('비밀번호')).toHaveAccessibleDescription('8자 이상 영문과 숫자');
+});
+
+test('FieldGroup names a set of controls and links its error', () => {
+  render(
+    <FieldGroup label="회원 종류" error="하나를 골라 주세요" required>
+      <RadioGroup>
+        <Radio value="day">평일 낮</Radio>
+        <Radio value="free">자유 이용</Radio>
+      </RadioGroup>
+    </FieldGroup>,
+  );
+  const group = screen.getByRole('group', { name: /회원 종류/ });
+  expect(group).toHaveAccessibleDescription('하나를 골라 주세요');
+  expect(screen.getByRole('alert')).toHaveTextContent('하나를 골라 주세요');
+});
+
+test('Slider inside a FieldGroup takes its name and description from the group', () => {
+  render(
+    <FieldGroup label="한 주에 쓸 시간" error="8시간까지 쓸 수 있어요">
+      <Slider defaultValue={14} max={40} />
+    </FieldGroup>,
+  );
+  const slider = screen.getByRole('slider', { name: '한 주에 쓸 시간' });
+  expect(slider).toHaveAccessibleDescription('8시간까지 쓸 수 있어요');
+});
+
+test('RadioGroup passes its touch size to every radio', () => {
+  render(
+    <RadioGroup aria-label="이용권" size="lg">
+      <Radio value="1">1회</Radio>
+      <Radio value="10">10회</Radio>
+    </RadioGroup>,
+  );
+  for (const radio of screen.getAllByRole('radio')) {
+    expect(radio.closest('label')?.className).toMatch(/touch/);
+  }
+});
+
+test('TextInput focuses its input when the frame around it is pressed', async () => {
+  render(<TextInput aria-label="배송비" trailing={<span>원</span>} />);
+  await userEvent.click(screen.getByText('원'));
+  expect(screen.getByRole('textbox', { name: '배송비' })).toHaveFocus();
 });

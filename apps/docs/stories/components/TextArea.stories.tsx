@@ -48,3 +48,14 @@ export const Invalid: Story = {
     </div>
   ),
 };
+
+export const Size: Story = {
+  name: '크기 조정하기',
+  parameters: { docs: { description: { story: '`lg`는 `lg` 입력창과 나란히 쓰는 터치 화면용이에요.' } } },
+  render: () => (
+    <div style={box}>
+      <TextArea aria-label="메모" size="md" placeholder="md" />
+      <TextArea aria-label="메모" size="lg" placeholder="lg" />
+    </div>
+  ),
+};

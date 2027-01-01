@@ -1,5 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
-import type { ReactNode } from 'react';
+import type { FocusEventHandler, ReactNode } from 'react';
 import { CheckIcon, ChevronDownIcon } from '../../icons';
 import { cx } from '../../utils/cx';
 import { useFieldControl } from '../Field/Field';
@@ -17,7 +17,8 @@ export interface SelectProps<Value extends string = string> {
   defaultValue?: Value;
   onValueChange?: (value: Value) => void;
   placeholder?: ReactNode;
-  size?: 'md' | 'lg';
+  /** `sm` (28px) fits toolbars and table headers; `lg` (44px) is the touch size. */
+  size?: 'sm' | 'md' | 'lg';
   invalid?: boolean;
   disabled?: boolean;
   required?: boolean;
@@ -26,6 +27,8 @@ export interface SelectProps<Value extends string = string> {
   id?: string;
   'aria-label'?: string;
   'aria-describedby'?: string;
+  /** Fires when focus leaves the trigger, for validating on blur. */
+  onBlur?: FocusEventHandler<HTMLElement>;
   className?: string;
 }
 
@@ -39,6 +42,7 @@ export function Select<Value extends string = string>({
   size = 'md',
   invalid,
   name,
+  onBlur,
   className,
   'aria-label': ariaLabel,
   ...rest
@@ -62,6 +66,7 @@ export function Select<Value extends string = string>({
         aria-invalid={control['aria-invalid']}
         aria-describedby={control['aria-describedby']}
         data-invalid={control.invalid ? '' : undefined}
+        onBlur={onBlur}
         className={cx(styles.trigger, styles[size], className)}
       >
         <BaseSelect.Value className={styles.value} placeholder={placeholder} />

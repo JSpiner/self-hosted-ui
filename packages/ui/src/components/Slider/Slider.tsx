@@ -1,5 +1,6 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import { cx } from '../../utils/cx';
+import { useFieldGroup } from '../Field/Field';
 import styles from './Slider.module.scss';
 
 export interface SliderProps {
@@ -14,8 +15,11 @@ export interface SliderProps {
   step?: number;
   disabled?: boolean;
   name?: string;
-  /** Required: names the slider for assistive technology. */
-  'aria-label': string;
+  /** Names the slider for assistive technology. Not needed inside a `FieldGroup`, whose label is used. */
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  id?: string;
   className?: string;
 }
 
@@ -31,8 +35,12 @@ export function Slider({
   disabled,
   name,
   'aria-label': ariaLabel,
+  'aria-labelledby': labelledBy,
+  'aria-describedby': describedBy,
+  id,
   className,
 }: SliderProps) {
+  const group = useFieldGroup();
   return (
     <BaseSlider.Root
       value={value}
@@ -49,7 +57,13 @@ export function Slider({
       <BaseSlider.Control className={styles.control}>
         <BaseSlider.Track className={styles.track}>
           <BaseSlider.Indicator className={styles.indicator} />
-          <BaseSlider.Thumb className={styles.thumb} aria-label={ariaLabel} />
+          <BaseSlider.Thumb
+            id={id}
+            className={styles.thumb}
+            aria-label={ariaLabel}
+            aria-labelledby={labelledBy ?? (ariaLabel ? undefined : group?.labelId)}
+            aria-describedby={[describedBy, group?.describedBy].filter(Boolean).join(' ') || undefined}
+          />
         </BaseSlider.Track>
       </BaseSlider.Control>
     </BaseSlider.Root>

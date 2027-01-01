@@ -58,7 +58,7 @@ export function Agreements({ draft, set, error, touch }: StepProps) {
       <Section title="동의">
         <Card padding="none" className="apply-agreements">
           {/* Some but not all checked shows a dash; pressing it then checks the rest. */}
-          <Checkbox checked={all} indeterminate={checked > 0 && !all} onChange={() => setAll(!all)}>
+          <Checkbox size={size} checked={all} indeterminate={checked > 0 && !all} onChange={() => setAll(!all)}>
             <span className="apply-agree-all">모두 동의</span>
           </Checkbox>
           <ul className="apply-agreement-list">
@@ -69,6 +69,7 @@ export function Agreements({ draft, set, error, touch }: StepProps) {
                 <li key={agreement.field}>
                   <div className="apply-agreement">
                     <Checkbox
+                      size={size}
                       id={fieldId(agreement.field)}
                       checked={draft[agreement.field]}
                       required={agreement.required}

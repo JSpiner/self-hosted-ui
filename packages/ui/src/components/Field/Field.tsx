@@ -74,6 +74,90 @@ export function Field({
   );
 }
 
+interface FieldGroupContextValue {
+  labelId: string;
+  describedBy: string | undefined;
+  invalid: boolean;
+}
+
+const FieldGroupContext = createContext<FieldGroupContextValue | null>(null);
+
+export interface FieldGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  label: ReactNode;
+  /** Help text shown under the controls. */
+  description?: ReactNode;
+  /** Error text. When set, it replaces the description. */
+  error?: ReactNode;
+  required?: boolean;
+  /** `RadioGroup`, several `Checkbox`es, a `Switch`, a `Slider` or a `SegmentedControl`. */
+  children: ReactNode;
+}
+
+/**
+ * `Field` for controls that are not one text box: a set of radios or checkboxes, a switch, a slider.
+ * It names the set for assistive technology and shows the help or error text under it.
+ */
+export function FieldGroup({
+  label,
+  description,
+  error,
+  required = false,
+  id,
+  className,
+  children,
+  ...rest
+}: FieldGroupProps) {
+  const generatedId = useId();
+  const groupId = id ?? generatedId;
+  const labelId = `${groupId}-label`;
+  const messageId = `${groupId}-message`;
+  const invalid = error != null && error !== false && error !== '';
+  const message = invalid ? error : description;
+  const hasMessage = message != null && message !== false && message !== '';
+
+  const context = useMemo(
+    () => ({ labelId, describedBy: hasMessage ? messageId : undefined, invalid }),
+    [labelId, hasMessage, messageId, invalid],
+  );
+
+  return (
+    <FieldGroupContext value={context}>
+      <div
+        role="group"
+        id={groupId}
+        aria-labelledby={labelId}
+        aria-describedby={hasMessage ? messageId : undefined}
+        className={cx(styles.field, className)}
+        {...rest}
+      >
+        <span id={labelId} className={styles.label}>
+          {label}
+          {required && (
+            <span className={styles.required} aria-hidden="true">
+              *
+            </span>
+          )}
+        </span>
+        {children}
+        {hasMessage && (
+          <p
+            id={messageId}
+            className={cx(styles.message, invalid && styles.error)}
+            role={invalid ? 'alert' : undefined}
+          >
+            {message}
+          </p>
+        )}
+      </div>
+    </FieldGroupContext>
+  );
+}
+
+/** For a control with no label of its own, such as a slider thumb: the ids of the surrounding `FieldGroup`. */
+export function useFieldGroup() {
+  return use(FieldGroupContext);
+}
+
 interface ControlProps {
   id?: string;
   disabled?: boolean;

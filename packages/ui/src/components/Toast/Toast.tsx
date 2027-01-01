@@ -11,10 +11,12 @@ export interface ToastOptions {
   type?: ToastType;
   /** Milliseconds before it closes by itself. Defaults to the provider's `duration`. */
   duration?: number;
+  /** One short action, such as undo. Pressing it closes the toast. */
+  action?: { label: string; onClick: () => void };
 }
 
 function ToastList() {
-  const { toasts } = BaseToast.useToastManager();
+  const { toasts, close } = BaseToast.useToastManager();
   return toasts.map((toast) => (
     <BaseToast.Root key={toast.id} toast={toast} className={styles.toast} swipeDirection="down">
       {(toast.type === 'success' || toast.type === 'error') && (
@@ -28,6 +30,11 @@ function ToastList() {
           <BaseToast.Description className={styles.description}>{toast.description}</BaseToast.Description>
         )}
       </BaseToast.Content>
+      {toast.actionProps && (
+        <BaseToast.Action className={styles.action} onClick={() => close(toast.id)}>
+          {toast.actionProps.children}
+        </BaseToast.Action>
+      )}
     </BaseToast.Root>
   ));
 }
@@ -75,6 +82,7 @@ export function useToast() {
           description: options.description,
           type: options.type ?? 'default',
           timeout: options.duration,
+          actionProps: options.action && { children: options.action.label, onClick: options.action.onClick },
         });
       },
       close: (id?: string) => manager.close(id),

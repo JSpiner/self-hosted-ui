@@ -15,7 +15,8 @@ export interface SegmentedControlProps<Value extends string = string>
   value?: Value;
   defaultValue?: Value;
   onValueChange?: (value: Value) => void;
-  size?: 'sm' | 'md';
+  /** `lg` is the touch size, 44px tall. */
+  size?: 'sm' | 'md' | 'lg';
   fullWidth?: boolean;
   name?: string;
   disabled?: boolean;

@@ -48,6 +48,7 @@ export const Size: Story = {
   name: '크기 조정하기',
   render: () => (
     <div style={box}>
+      <Select aria-label="은행" items={banks} size="sm" placeholder="sm" />
       <Select aria-label="은행" items={banks} size="md" placeholder="md" />
       <Select aria-label="은행" items={banks} size="lg" placeholder="lg" />
     </div>

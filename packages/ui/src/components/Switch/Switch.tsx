@@ -3,7 +3,8 @@ import { cx } from '../../utils/cx';
 import styles from './Switch.module.scss';
 
 export interface SwitchProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'size'> {
-  size?: 'sm' | 'md';
+  /** `lg` is the touch size: a larger track in a row at least 44px tall. */
+  size?: 'sm' | 'md' | 'lg';
 }
 
 /**
@@ -12,12 +13,12 @@ export interface SwitchProps extends Omit<ComponentPropsWithRef<'input'>, 'type'
  */
 export function Switch({ size = 'md', className, style, children, ...rest }: SwitchProps) {
   return (
-    <label className={cx(styles.root, className)} style={style}>
+    <label className={cx(styles.root, size === 'lg' && styles.touch, className)} style={style}>
       <span className={cx(styles.control, styles[size])}>
         <input type="checkbox" role="switch" className={styles.input} {...rest} />
         <span className={styles.track} />
       </span>
-      {children != null && <span>{children}</span>}
+      {children != null && <span className={styles.label}>{children}</span>}
     </label>
   );
 }

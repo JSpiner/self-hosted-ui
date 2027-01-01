@@ -1,6 +1,6 @@
 import { AnimatedNumber, Checkbox, Text, TextButton } from '@jspiner/self-hosted-ui';
 import { type Draft, PREPAY_MONTHS, PREPAY_RATE, planOf, priceOf, won } from '../form';
-import { Actions, StepHead } from '../parts';
+import { Actions, StepHead, useControlSize } from '../parts';
 import { PriceTable, Summary } from './Summary';
 
 export function Review({
@@ -19,6 +19,7 @@ export function Review({
   onBack: () => void;
   onRetry: () => void;
 }) {
+  const size = useControlSize();
   const price = priceOf(draft);
   const saving = Math.round((planOf(draft.plan)?.price ?? 0) * PREPAY_RATE);
 
@@ -38,6 +39,7 @@ export function Review({
           </Text>
         </div>
         <Checkbox
+          size={size}
           className="apply-prepay"
           checked={draft.prepay}
           onChange={(event) => set({ prepay: event.target.checked })}

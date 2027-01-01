@@ -1,4 +1,4 @@
-import { BottomCTA, Button, Text } from '@jspiner/self-hosted-ui';
+import { BottomCTA, Button, FieldGroup, Text } from '@jspiner/self-hosted-ui';
 import { createContext, type ReactNode, use, useSyncExternalStore } from 'react';
 import type { Draft, FieldName } from './form';
 
@@ -30,7 +30,7 @@ export const useIsMobile = () => useSyncExternalStore(subscribe, () => window.ma
 const MobileContext = createContext(false);
 export const MobileProvider = MobileContext.Provider;
 
-/** `size` for `TextInput`, `Select` and `Button`. */
+/** `size` for every control: 32px on a desktop, the 44px touch size on a phone. */
 export const useControlSize = () => (use(MobileContext) ? 'lg' : 'md');
 
 /** The top of a step: its name, and one line when the step needs explaining. Focus moves here when the step changes. */
@@ -50,8 +50,7 @@ export function StepHead({ title, description }: { title: string; description?: 
 }
 
 /**
- * A label, help text and error for controls `Field` does not connect to: radios, checkboxes, a slider, a switch.
- * Name the control inside with `aria-labelledby={`${id}-label`}` and describe it with `${id}-message`.
+ * `FieldGroup` with room at the end of the label's line. `id` is where focus goes when the group is invalid.
  */
 export function Group({
   id,
@@ -71,32 +70,26 @@ export function Group({
   error?: string;
   children: ReactNode;
 }) {
-  const message = error ?? description;
   return (
-    <div className="apply-group" id={id}>
-      <div className="apply-group-label">
-        <span id={`${id}-label`}>
-          {label}
-          {required && (
-            <span className="apply-required" aria-hidden="true">
-              *
-            </span>
-          )}
-        </span>
-        {aside}
-      </div>
+    <FieldGroup
+      id={id}
+      required={required}
+      description={description}
+      error={error}
+      label={
+        aside ? (
+          <span className="apply-group-label">
+            {label}
+            {/* The value is read from the control itself, so it stays out of the group's name. */}
+            <span aria-hidden="true">{aside}</span>
+          </span>
+        ) : (
+          label
+        )
+      }
+    >
       {children}
-      {message && (
-        <p
-          id={`${id}-message`}
-          className="apply-message"
-          data-error={error ? '' : undefined}
-          role={error ? 'alert' : undefined}
-        >
-          {message}
-        </p>
-      )}
-    </div>
+    </FieldGroup>
   );
 }
 

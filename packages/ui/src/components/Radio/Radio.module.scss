@@ -32,14 +32,14 @@
 }
 
 .control {
-  --_size: 1.125rem;
+  --_size: var(--_radio, 1.125rem);
 
   position: relative;
   display: inline-grid;
   flex: none;
   width: var(--_size);
   height: var(--_size);
-  margin-block: calc((var(--shu-typo-t6-line-height) - var(--_size)) / 2);
+  margin-block: calc((var(--_line, var(--shu-typo-t6-line-height)) - var(--_size)) / 2);
 }
 
 .input {
@@ -82,4 +82,26 @@
 
 .input:disabled + .circle {
   opacity: 0.4;
+}
+
+// Touch size: larger text, and padding that makes a one-line row 44px tall.
+.touch {
+  --_radio: 1.375rem;
+  --_line: var(--shu-typo-t5-line-height);
+
+  gap: var(--shu-space-10);
+  padding-block: var(--shu-space-10);
+
+  @include typo(t5);
+}
+
+// The rows carry their own padding, so the group adds no gap between them.
+.touchGroup {
+  gap: 0;
+}
+
+// The label takes the rest of the row, so a full-width option can put something at its far end.
+.label {
+  flex: 1;
+  min-width: 0;
 }

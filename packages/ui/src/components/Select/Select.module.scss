@@ -25,6 +25,15 @@
   }
 }
 
+.sm {
+  height: 1.75rem;
+  gap: var(--shu-space-4);
+  padding: 0 var(--shu-space-6) 0 var(--shu-space-8);
+  border-radius: var(--shu-radius-sm);
+
+  @include typo(st10);
+}
+
 .md {
   height: 2rem;
   padding: 0 var(--shu-space-8) 0 var(--shu-space-10);

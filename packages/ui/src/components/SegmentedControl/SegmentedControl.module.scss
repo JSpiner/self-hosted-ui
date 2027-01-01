@@ -65,3 +65,15 @@
 
   @include typo(st10);
 }
+
+.lg {
+  border-radius: var(--shu-radius-lg);
+}
+
+.lg .segment {
+  min-height: 2.5rem;
+  padding: 0 var(--shu-space-16);
+  border-radius: var(--shu-radius-md);
+
+  @include typo(t6);
+}

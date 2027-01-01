@@ -13,6 +13,15 @@
   @include control-frame-line;
 }
 
+.sm {
+  height: 1.75rem;
+  gap: var(--shu-space-6);
+  padding: 0 var(--shu-space-8);
+  border-radius: var(--shu-radius-sm);
+
+  @include typo(st10);
+}
+
 .md {
   height: 2rem;
   padding: 0 var(--shu-space-10);
@@ -28,6 +37,7 @@
   @include typo(st9);
 }
 
+.line.sm,
 .line.md,
 .line.lg {
   padding-inline: 0;

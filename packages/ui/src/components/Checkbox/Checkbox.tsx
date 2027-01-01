@@ -6,7 +6,8 @@ import styles from './Checkbox.module.scss';
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'size'> {
   /** Shows a dash: some, but not all, of the items this checkbox stands for are checked. */
   indeterminate?: boolean;
-  size?: 'sm' | 'md';
+  /** `lg` is the touch size: a larger box in a row at least 44px tall. */
+  size?: 'sm' | 'md' | 'lg';
 }
 
 /** A native checkbox with a label. Pass the label as children, or `aria-label` when there is none. */
@@ -27,7 +28,7 @@ export function Checkbox({
   }, [indeterminate]);
 
   return (
-    <label className={cx(styles.root, className)} style={style}>
+    <label className={cx(styles.root, size === 'lg' && styles.touch, className)} style={style}>
       <span className={cx(styles.control, styles[size])}>
         <input ref={mergeRefs(inputRef, ref)} type="checkbox" className={styles.input} {...rest} />
         <span className={styles.box}>
@@ -42,7 +43,7 @@ export function Checkbox({
           </svg>
         </span>
       </span>
-      {children != null && <span>{children}</span>}
+      {children != null && <span className={styles.label}>{children}</span>}
     </label>
   );
 }

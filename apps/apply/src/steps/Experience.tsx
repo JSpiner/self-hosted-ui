@@ -29,8 +29,8 @@ export function ExperienceStep({ draft, set, error, touch }: StepProps) {
         {/* An empty value is passed on purpose: nothing is chosen until the applicant chooses. */}
         <SegmentedControl<Experience | ''>
           aria-labelledby={`${fieldId('experience')}-label`}
-          aria-describedby={error('experience') ? `${fieldId('experience')}-message` : undefined}
           fullWidth
+          size={size}
           items={experiences}
           value={draft.experience}
           onValueChange={(experience) => {
@@ -103,6 +103,7 @@ export function ExperienceStep({ draft, set, error, touch }: StepProps) {
           >
             {/* No maxLength: text past the limit stays and the message says how much to cut. */}
             <TextArea
+              size={size}
               rows={4}
               autoGrow
               value={draft.intro}
@@ -120,6 +121,7 @@ export function ExperienceStep({ draft, set, error, touch }: StepProps) {
         error={wishError && counted(wishError, draft.wish.length, WISH_LIMIT)}
       >
         <TextArea
+          size={size}
           rows={3}
           autoGrow
           value={draft.wish}

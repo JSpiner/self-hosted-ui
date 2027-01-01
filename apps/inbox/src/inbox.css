@@ -371,10 +371,6 @@ body {
   gap: var(--shu-space-8);
 }
 
-.inbox-menu-label {
-  flex: 1;
-}
-
 .inbox-thread-scroll {
   display: flex;
   flex-direction: column;
@@ -562,31 +558,6 @@ body {
 }
 
 /* The toast is drawn on the inverse surface, so its action takes the toast's own text colour. */
-.inbox-toast {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--shu-space-16);
-}
-
-.inbox-toast button {
-  flex: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-weight: var(--shu-font-weight-semibold);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.inbox-toast button:focus-visible {
-  outline: var(--shu-focus-ring-width) solid var(--shu-color-focus-ring);
-  outline-offset: var(--shu-focus-ring-offset);
-  border-radius: var(--shu-radius-xs);
-}
-
 /* Customer column */
 
 .inbox-detail {

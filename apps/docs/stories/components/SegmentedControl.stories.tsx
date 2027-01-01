@@ -34,6 +34,7 @@ export const Size: Story = {
     <div style={{ ...box, justifyItems: 'start' }}>
       <SegmentedControl aria-label="기간" items={periods} size="sm" />
       <SegmentedControl aria-label="기간" items={periods} size="md" />
+      <SegmentedControl aria-label="기간" items={periods} size="lg" />
     </div>
   ),
 };

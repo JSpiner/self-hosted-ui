@@ -29,14 +29,14 @@ The stylesheet is imported once, at the app entry. The font is not bundled: load
 
 ### Components
 
-| Area     | Components                                                                                                   |
-| -------- | ------------------------------------------------------------------------------------------------------------ |
-| Actions  | `Button`, `TextButton`, `IconButton`, `BottomCTA`, `Menu`                                                    |
-| Forms    | `Field`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
-| Overlays | `Modal`, `BottomSheet`, `AlertDialog`, `ConfirmDialog`, `Popover`, `Tooltip`, `useToast`                     |
-| Display  | `Text`, `Badge`, `Card`, `Divider`, `Table`, `Skeleton`, `Spinner`, `ProgressBar`                            |
-| Layout   | `TopBar`, `SectionHeader`, `ListRow`, `Tabs`                                                                 |
-| Motion   | `AnimatedNumber`, `Collapse`, `Reveal`, `Carousel`                                                           |
+| Area     | Components                                                                                                                 |
+| -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Actions  | `Button`, `TextButton`, `IconButton`, `BottomCTA`, `Menu`                                                                  |
+| Forms    | `Field`, `FieldGroup`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
+| Overlays | `Modal`, `BottomSheet`, `AlertDialog`, `ConfirmDialog`, `Popover`, `Tooltip`, `useToast`                                   |
+| Display  | `Text`, `Badge`, `Card`, `Divider`, `Table`, `Skeleton`, `Spinner`, `ProgressBar`                                          |
+| Layout   | `TopBar`, `SectionHeader`, `ListRow`, `Tabs`                                                                               |
+| Motion   | `AnimatedNumber`, `Collapse`, `Reveal`, `Carousel`                                                                         |
 
 Requires React 19. Overlays and a few controls are built on [Base UI](https://base-ui.com) for keyboard and screen-reader behaviour.
 

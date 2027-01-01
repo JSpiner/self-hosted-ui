@@ -316,13 +316,11 @@ body .m-option {
   padding: var(--shu-space-12) var(--shu-space-20);
 }
 
-/* The label is the last child of the control; it takes the rest of the row. */
-body .m-option > :last-child {
+/* Inside the control's label: the name on the left, the price at the far end. */
+.m-option-row {
   display: flex;
-  flex: 1;
   align-items: center;
   gap: var(--shu-space-12);
-  min-width: 0;
 }
 
 .m-option-text {

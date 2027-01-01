@@ -46,6 +46,7 @@ export const Size: Story = {
   name: '크기 조정하기',
   render: () => (
     <div style={box}>
+      <TextInput aria-label="검색" size="sm" placeholder="sm" />
       <TextInput aria-label="검색" size="md" placeholder="md" />
       <TextInput aria-label="검색" size="lg" placeholder="lg" />
     </div>

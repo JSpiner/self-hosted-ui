@@ -56,6 +56,7 @@ export const Indeterminate: Story = {
 
 export const Size: Story = {
   name: '크기 조정하기',
+  parameters: { docs: { description: { story: '`lg`는 손가락으로 누르는 화면용이에요. 한 줄이 44px가 돼요.' } } },
   render: () => (
     <Row>
       <Checkbox size="sm" defaultChecked>
@@ -63,6 +64,9 @@ export const Size: Story = {
       </Checkbox>
       <Checkbox size="md" defaultChecked>
         보통
+      </Checkbox>
+      <Checkbox size="lg" defaultChecked>
+        크게
       </Checkbox>
     </Row>
   ),
