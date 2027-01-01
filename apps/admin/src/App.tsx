@@ -10,12 +10,12 @@ import { useStore } from './store';
 
 const icon = (path: string) => (
   <svg
-    width="18"
-    height="18"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.75"
+    strokeWidth="1.5"
     aria-hidden="true"
   >
     <path d={path} strokeLinecap="round" strokeLinejoin="round" />
@@ -59,7 +59,7 @@ export function App() {
           <span className="admin-mark" aria-hidden="true">
             밤
           </span>
-          <Text level="t5" weight="bold" color="strong">
+          <Text level="t6" weight="semibold" color="strong">
             밤골 로스터리
           </Text>
         </div>

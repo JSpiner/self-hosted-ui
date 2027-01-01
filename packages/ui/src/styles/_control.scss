@@ -1,6 +1,6 @@
 @use "./mixins" as *;
 
-// The shared frame of text-entry controls: paper with a hairline, so it reads on the canvas and on a panel.
+// The shared frame of text-entry controls: the page colour with a hairline.
 @mixin control-frame {
   box-sizing: border-box;
   width: 100%;

@@ -34,7 +34,7 @@ The stylesheet is imported once, at the app entry. The font is not bundled: load
 | Actions  | `Button`, `TextButton`, `IconButton`, `BottomCTA`, `Menu`                                                    |
 | Forms    | `Field`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
 | Overlays | `Modal`, `BottomSheet`, `AlertDialog`, `ConfirmDialog`, `Popover`, `Tooltip`, `useToast`                     |
-| Display  | `Text`, `Badge`, `Divider`, `Table`, `Skeleton`, `Spinner`, `ProgressBar`                                    |
+| Display  | `Text`, `Badge`, `Card`, `Divider`, `Table`, `Skeleton`, `Spinner`, `ProgressBar`                            |
 | Layout   | `TopBar`, `SectionHeader`, `ListRow`, `Tabs`                                                                 |
 | Motion   | `AnimatedNumber`, `Collapse`, `Reveal`, `Carousel`                                                           |
 
@@ -71,7 +71,7 @@ const style = { color: cssVar('color-label-normal'), padding: cssVar('space-16')
 | Type            | `--shu-typo-{t1…t7,st1…st11}-{size,line-height}`, `--shu-font-weight-*`                            |                            |
 | Space           | `--shu-space-{0,2,4,6,8,10,12,16,20,24,32,40,48,64}`                                               | Named by px, valued in rem |
 | Radius          | `--shu-radius-{xs,sm,md,lg,xl,2xl,full}`                                                           |                            |
-| Shadow          | `--shu-shadow-{sm,md,lg,xl}`                                                                       | Changes per theme          |
+| Shadow          | `--shu-shadow-{xs,sm,md,lg,xl}`                                                                    | Changes per theme          |
 | Motion          | `--shu-duration-*`, `--shu-easing-*`                                                               | Named by role              |
 | Layer           | `--shu-z-{base,raised,overlay,modal,toast}`                                                        |                            |
 
@@ -109,6 +109,6 @@ Releases are automated with [Changesets](https://github.com/changesets/changeset
 
 The workflow pushes with a deploy key: the public half is a write-access deploy key on `self-hosted-ui-dist`, the private half is the `DIST_DEPLOY_KEY` secret of this repository. `scripts/publish-dist.sh` does the release and skips versions that are already tagged.
 
-## Colour and structure references
+## Colour values
 
-The chromatic colour values follow the published Toss colour scale; the greys are neutral. The look (ink-coloured primary, paper panels on a soft canvas, pill controls, roomy rows, one brand hue per project) takes its cues from tool-style products such as Orca, Claude and ChatGPT and from designs published on tryjuice.ai, without copying their assets. Token structure and component conventions are informed by oc-ui. All code in this repository is written for this project.
+The chromatic colour values follow the published Toss colour scale; the greys are neutral. All code in this repository is written for this project.

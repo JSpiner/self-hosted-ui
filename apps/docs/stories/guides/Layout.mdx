@@ -4,25 +4,55 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # 간격과 레이아웃
 
-간격 토큰은 `--shu-space-{숫자}` 이고 숫자는 픽셀 기준 크기입니다. 실제 값은 rem이라 사용자가 글자 크기를 키우면 함께 커집니다.
+간격 토큰은 `--shu-space-{숫자}`이고 숫자는 픽셀 기준 크기예요. 실제 값은 rem이라 사용자가 글자 크기를 키우면 함께 커져요.
 
 ## 간격 고르기
 
 | 토큰 | 쓰는 곳 |
 | --- | --- |
-| `space-4`, `space-6` | 아이콘과 글자 사이, 라벨과 값 사이 |
-| `space-8` | 한 묶음 안의 요소 사이. 버튼과 버튼 |
-| `space-12` | 목록 행 안의 요소 사이 |
-| `space-16` | 서로 관련된 묶음 사이. 입력 필드와 필드 |
-| `space-20` | 화면의 좌우 여백 |
-| `space-24` | 카드와 모달의 안쪽 여백 |
-| `space-32` 이상 | 섹션과 섹션 사이 |
+| `space-2`, `space-4` | 제목과 그 아래 설명 한 줄 사이 |
+| `space-6`, `space-8` | 아이콘과 글자 사이, 버튼과 버튼 사이, 묶음의 이름과 상자 사이 |
+| `space-12` | 목록 행의 좌우 여백, 도구 모음의 요소 사이 |
+| `space-16` | 상자의 안쪽 여백, 폼의 필드와 필드 사이 |
+| `space-24` | 묶음과 묶음 사이 |
+| `space-32` 이상 | 데스크톱 화면의 좌우 여백, 큰 구역 사이 |
 
-가까울수록 관련이 깊다는 뜻입니다. 묶음 안의 간격은 묶음 사이의 간격보다 항상 작아야 합니다.
+가까이 있는 것은 서로 관련이 있다고 읽혀요. 그래서 묶음 안의 간격은 묶음 사이의 간격보다 작아야 해요.
 
-## 화면 구조
+## 데스크톱 화면
 
-모바일 화면은 보통 이 순서로 쌓습니다.
+화면은 사이드바와 본문 두 부분이에요.
+
+```tsx
+<div className="app">
+  <aside>…메뉴…</aside>          {/* background-alternative, 오른쪽에 선 하나 */}
+  <main>
+    <header>제목과 이 화면의 행동</header>
+    <section>
+      <h2>묶음 이름</h2>
+      <Card padding="none"><Table>…</Table></Card>
+    </section>
+  </main>
+</div>
+```
+
+- 본문의 바탕은 `background-normal`, 사이드바는 `background-alternative`예요. 둘 사이에는 `line-alternative` 선 하나만 둬요.
+- 사이드바의 메뉴 한 줄은 32px이에요. 지금 있는 메뉴는 `fill-normal`로 채워요.
+- 화면 제목은 `t3`(20px) 세미볼드예요. 묶음의 이름은 `t6`(14px) 세미볼드로 상자 위에 적어요.
+- `Card`는 목록 하나, 폼 하나, 대상 하나를 담는 테두리 상자예요. 표가 든 상자는 `padding="none"`으로 표가 가장자리까지 닿게 해요.
+- 상자 안에 다시 상자를 넣지 않아요. 안에서 나눌 때는 구분선을 써요.
+- 묶음과 묶음 사이는 `space-24`, 이름과 상자 사이는 `space-8`이에요.
+- 목록과 표는 창의 너비를 모두 써요. 폼과 긴 글만 400px 안팎으로 제한해요.
+
+## 표
+
+- 한 행은 40px이고 한 줄이에요. `compact`는 32px이에요.
+- 머리글은 12px 회색 글자예요. 바탕색을 넣지 않아요.
+- 번호처럼 찾을 때만 보는 열은 `label-alternative`로 옅게, 이름처럼 읽는 열은 진하게 해요.
+- 상태 열은 `Badge dot`으로 보여 줘요. 점과 단어만 나와서 행이 많아도 어지럽지 않아요.
+- 행을 누르면 상세로 간다면 `interactive`를 줘요.
+
+## 모바일 화면
 
 ```tsx
 <TopBar title="설정" leading={<IconButton aria-label="뒤로">…</IconButton>} />
@@ -35,26 +65,38 @@ import { Meta } from '@storybook/addon-docs/blocks';
 <BottomCTA><Button size="xl">저장</Button></BottomCTA>
 ```
 
-- 좌우 여백은 `space-20`입니다. `ListRow`, `SectionHeader`, `BottomCTA`에는 이미 들어 있으므로 바깥에서 다시 주지 않습니다.
-- 섹션은 `Divider variant="section"`으로 나눕니다.
-- 화면의 주요 행동은 `BottomCTA`에 둡니다. 엄지가 닿는 자리이고, 화면마다 같은 자리에 있어야 찾기 쉽습니다.
+- 좌우 여백은 `space-20`이에요. `ListRow`, `SectionHeader`, `BottomCTA`에는 이미 들어 있어서 바깥에서 다시 주지 않아요.
+- 섹션은 `Divider variant="section"`으로 나눠요.
+- 화면의 주요 행동은 `BottomCTA`에 둬요. 엄지가 닿는 자리이고, 화면마다 같은 자리에 있으면 찾기 쉬워요.
 
 ## 반경
 
 | 토큰 | 쓰는 곳 |
 | --- | --- |
-| `radius-xs` (6), `radius-sm` (8) | 체크박스, 툴팁 |
-| `radius-md` (12) | 입력창, 선택 상자, 메뉴 안의 항목 |
-| `radius-lg` (16) | 메뉴, 팝오버, 토스트 |
-| `radius-xl` (20) | 카드, 모달, 다이얼로그 |
-| `radius-2xl` (28) | 바텀시트 |
-| `radius-full` | 버튼, 배지, 검색창, 스위치, 진행 막대 |
+| `radius-xs` (4) | 체크박스 |
+| `radius-sm` (6) | 배지, 메뉴 안의 항목, 필터 칩, 툴팁, 작은 버튼 |
+| `radius-md` (8) | 버튼, 입력창, 선택 상자 |
+| `radius-lg` (10) | 메뉴, 팝오버, 토스트, 큰(`lg`) 컨트롤 |
+| `radius-xl` (12) | 카드 |
+| `radius-2xl` (16) | 모달, 다이얼로그, 바텀시트 |
+| `radius-full` | 스위치, 진행 막대, 아바타 |
 
-큰 면일수록 큰 반경을 씁니다. 둥근 면 안에 둥근 요소를 넣을 때 안쪽 반경은 바깥 반경에서 그 사이의 여백을 뺀 값이 자연스럽습니다.
+면이 클수록 반경도 커요. 둥근 면 안에 둥근 요소를 넣을 때, 안쪽 반경은 바깥 반경에서 둘 사이의 여백을 뺀 값으로 해요. 반경 10인 메뉴 안에 4만큼 들어간 항목의 반경이 6인 것이 그 예예요.
+
+## 컨트롤 크기
+
+| 크기 | 높이 | 쓰는 곳 |
+| --- | --- | --- |
+| `sm` | 28px | 표의 행 안, 좁은 도구 모음 (`Button`, `IconButton`) |
+| `md` | 32px | 데스크톱 기본 |
+| `lg` | 44px | 손가락으로 쓰는 화면 |
+| `xl` | 52px | 모바일 화면 아래의 주요 버튼 (`Button`) |
+
+누를 수 있는 것은 터치 화면에서 가로세로 44px 이상이어야 해요(`--shu-touch-target-min`). 그래서 모바일 화면에서는 `Button`, `TextInput`, `Select`, `IconButton`에 `lg`를 써요.
 
 ## 반응형
 
-브레이크포인트는 sm 480, md 768, lg 1280, xl 1600입니다. 미디어 쿼리에서는 CSS 변수를 읽을 수 없으므로 값을 직접 쓰거나 `breakpoints`를 불러와 씁니다.
+브레이크포인트는 sm 480, md 768, lg 1280, xl 1600이에요. 미디어 쿼리에서는 CSS 변수를 읽을 수 없어서 값을 직접 쓰거나 `breakpoints`를 불러와요.
 
 ```ts
 import { breakpoints } from '@jspiner/self-hosted-ui/tokens';
@@ -62,17 +104,4 @@ import { breakpoints } from '@jspiner/self-hosted-ui/tokens';
 const isWide = window.matchMedia(`(min-width: ${breakpoints.md}px)`).matches;
 ```
 
-좁은 화면을 기준으로 만들고 넓어질 때 조정합니다. 데스크톱 화면은 창 전체를 씁니다. 폼과 글만 420px 안팎으로 제한하고, 목록과 표는 남는 너비를 모두 씁니다.
-
-## 데스크톱 화면
-
-창 전체가 캔버스(`background-alternative`)이고, 사이드바도 캔버스의 일부입니다. 일은 그 위에 놓인 `Card`에서 합니다.
-
-- 카드 한 장에는 목록 하나, 폼 하나, 대상 하나가 들어갑니다. 숫자 하나나 문장 하나를 카드로 감싸지 않습니다.
-- 카드와 카드 사이는 `space-16`, 카드 안쪽 여백은 `space-24`입니다. 표가 든 카드는 `padding="none"`으로 표가 가장자리까지 닿게 합니다.
-- 카드 안에 다시 카드를 넣지 않습니다. 안에서 나눌 때는 구분선을 쓰거나 `variant="flat"`을 씁니다.
-- 표의 행에는 이름과 그 아래 한 줄을 함께 담아 열 수를 줄입니다. 상태는 `Badge dot`으로 보여 줍니다.
-
-## 터치 영역
-
-누를 수 있는 것은 가로세로 44px 이상이어야 합니다(`--shu-touch-target-min`). 컨트롤의 기본 크기 `md`(40px)는 마우스로 쓰는 화면에 맞춘 것이므로, 손가락으로 주로 쓰는 화면에서는 `Button`, `TextInput`, `Select`, `IconButton`에 `lg`(48px)를, 화면 아래 주요 버튼에는 `xl`(56px)을 씁니다.
+좁은 화면을 기준으로 만들고 넓어질 때 조정해요. 좁은 창에서 표는 상자 안에서 가로로 스크롤돼요.

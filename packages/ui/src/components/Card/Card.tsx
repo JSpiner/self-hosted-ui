@@ -12,7 +12,7 @@ export interface CardProps extends ComponentPropsWithRef<'div'> {
 }
 
 /**
- * A sheet of paper on the canvas (`--shu-color-background-alternative`): one list, one form, one object.
+ * A hairline box on the page: one list, one form, one object. It has no shadow.
  * It holds a whole piece of work, not a single number or sentence.
  */
 export function Card({ as: Tag = 'div', padding = 'lg', variant = 'paper', className, ...rest }: CardProps) {

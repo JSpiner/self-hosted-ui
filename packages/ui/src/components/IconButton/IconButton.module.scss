@@ -10,7 +10,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--shu-radius-full);
+  border-radius: var(--shu-radius-md);
   background: transparent;
   color: var(--shu-color-label-neutral);
   font-size: var(--_icon);
@@ -45,16 +45,16 @@
 }
 
 .sm {
-  --_size: 2rem;
+  --_size: 1.75rem;
   --_icon: 1rem;
 }
 
 .md {
-  --_size: 2.5rem;
-  --_icon: 1.125rem;
+  --_size: 2rem;
+  --_icon: 1rem;
 }
 
 .lg {
-  --_size: 3rem;
+  --_size: 2.75rem;
   --_icon: 1.25rem;
 }

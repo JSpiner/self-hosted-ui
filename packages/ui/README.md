@@ -71,7 +71,7 @@ const style = { color: cssVar('color-label-normal'), padding: cssVar('space-16')
 | Type            | `--shu-typo-{t1…t7,st1…st13}-{size,line-height}`, `--shu-font-weight-*`                            |                            |
 | Space           | `--shu-space-{0,2,4,6,8,10,12,16,20,24,32,40,48,64}`                                               | Named by px, valued in rem |
 | Radius          | `--shu-radius-{xs,sm,md,lg,xl,2xl,full}`                                                           |                            |
-| Shadow          | `--shu-shadow-{sm,md,lg,xl}`                                                                       | Changes per theme          |
+| Shadow          | `--shu-shadow-{xs,sm,md,lg,xl}`                                                                    | Changes per theme          |
 | Motion          | `--shu-duration-*`, `--shu-easing-*`                                                               | Named by role              |
 | Layer           | `--shu-z-{base,raised,overlay,modal,toast}`                                                        |                            |
 

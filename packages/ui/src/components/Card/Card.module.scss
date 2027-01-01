@@ -6,15 +6,13 @@
   font-family: var(--shu-font-family);
 }
 
-// The edge is the soft shadow alone in light; dark surfaces need the hairline to read.
+// A hairline is the whole edge. No shadow: nothing on the page floats unless it is a menu or a dialog.
 .paper {
-  border: var(--shu-border-width) solid var(--shu-color-line-alternative);
+  border: var(--shu-border-width) solid var(--shu-color-line-normal);
   background: var(--shu-color-background-normal);
-  box-shadow: var(--shu-shadow-xs);
 }
 
 .flat {
-  border-radius: var(--shu-radius-lg);
   background: var(--shu-color-fill-alternative);
 }
 
@@ -24,9 +22,9 @@
 }
 
 .padding-md {
-  padding: var(--shu-space-16);
+  padding: var(--shu-space-12) var(--shu-space-16);
 }
 
 .padding-lg {
-  padding: var(--shu-space-24);
+  padding: var(--shu-space-20);
 }

@@ -29,12 +29,12 @@ export const semanticColors = {
   'label-disable': ref('grey', 400),
 
   // Surfaces.
-  // `alternative` is the canvas a desktop page sits on; `normal` is the paper of panels and controls on it.
-  'background-normal': { light: '#ffffff', dark: '#1c1c1c' },
-  'background-alternative': { light: '#f6f6f4', dark: '#111111' },
-  'background-elevated': { light: '#ffffff', dark: '#232323' },
-  'background-elevated-alternative': { light: '#fafaf9', dark: '#2a2a2a' },
-  'background-floating': { light: '#ffffff', dark: '#272727' },
+  // `normal` is the page the work sits on. `alternative` is the quieter surface beside it: a sidebar, a rail.
+  'background-normal': { light: '#ffffff', dark: '#171717' },
+  'background-alternative': { light: '#fafafa', dark: '#111111' },
+  'background-elevated': { light: '#ffffff', dark: '#1f1f1f' },
+  'background-elevated-alternative': { light: '#f7f7f7', dark: '#262626' },
+  'background-floating': { light: '#ffffff', dark: '#242424' },
 
   // Translucent fills for controls sitting on any surface.
   'fill-alternative': ref('greyAlpha', 50),
@@ -48,14 +48,14 @@ export const semanticColors = {
 
   // The main action colour. It is ink, not a hue: black on light, near-white on dark.
   // A project that has a brand colour overrides these six.
-  'primary-normal': ref('grey', 900),
-  'primary-hover': ref('grey', 800),
-  'primary-pressed': ref('grey', 700),
-  'primary-label': { light: '#ffffff', dark: '#141414' },
+  'primary-normal': { light: '#171717', dark: '#ededed' },
+  'primary-hover': { light: '#2b2b2b', dark: '#ffffff' },
+  'primary-pressed': { light: '#3d3d3d', dark: '#d6d6d6' },
+  'primary-label': { light: '#fafafa', dark: '#171717' },
   'primary-subtle': ref('greyAlpha', 100),
   'primary-subtle-label': ref('grey', 900),
 
-  // The one hue a project owns. It marks what is selected, new or in progress; it is never a button fill.
+  // The one hue a project owns. It marks what is new or in progress; it is never a button fill or a selection.
   // A project overrides these four with its own colour.
   'brand-normal': ref('blue', 500),
   'brand-strong': ref('blue', 600),
@@ -99,14 +99,11 @@ export type SemanticColor = keyof typeof semanticColors;
 
 /** Shadows are theme dependent: dark surfaces need a heavier shadow to read. */
 export const shadows = {
-  // The rest state of a panel on the canvas: barely there, it only lifts the paper off the page.
-  xs: {
-    light: '0 1px 2px rgba(20, 20, 20, 0.04), 0 6px 20px rgba(20, 20, 20, 0.035)',
-    dark: '0 1px 2px rgba(0, 0, 0, 0.4)',
-  },
+  // The thumb of a switch or a segmented control. Static surfaces carry no shadow; a hairline is their edge.
+  xs: { light: '0 1px 2px rgba(0, 0, 0, 0.06)', dark: '0 1px 2px rgba(0, 0, 0, 0.4)' },
   sm: { light: '0 1px 2px rgba(0, 0, 0, 0.05)', dark: '0 1px 2px rgba(0, 0, 0, 0.4)' },
   md: {
-    light: '0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)',
+    light: '0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.06)',
     dark: '0 4px 12px rgba(0, 0, 0, 0.48), 0 1px 2px rgba(0, 0, 0, 0.32)',
   },
   lg: {

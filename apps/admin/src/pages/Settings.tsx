@@ -14,7 +14,7 @@ import { type FormEvent, type ReactNode, useState } from 'react';
 import { type Member, memberRoleLabel, won } from '../data';
 import { PageHead } from '../parts';
 
-/** A settings group: its name and what it changes on the left, its controls on a sheet on the right. */
+/** A settings group: its name and what it changes on the left, its controls in a box on the right. */
 function Group({
   title,
   description,
@@ -31,10 +31,10 @@ function Group({
   return (
     <section className="admin-group">
       <div className="admin-group-head">
-        <Text as="h2" level="t5" weight="semibold" color="strong">
+        <Text as="h2" level="t6" weight="semibold" color="strong">
           {title}
         </Text>
-        <Text as="p" level="t6" color="alternative">
+        <Text as="p" level="st10" color="alternative">
           {description}
         </Text>
         {action}

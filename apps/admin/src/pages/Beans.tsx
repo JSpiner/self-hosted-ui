@@ -46,7 +46,7 @@ export function Beans() {
 
   return (
     <div className="admin-page">
-      <PageHead title="원두" description="주문이 들어오면 볶아서 보내기 때문에 재고는 생두 무게로만 세요." />
+      <PageHead title="원두" description="재고는 생두 무게로 세요." />
 
       <Card padding="none">
         <Table>

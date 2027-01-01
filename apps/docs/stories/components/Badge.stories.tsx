@@ -64,8 +64,7 @@ export const Dot: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          '표의 한 열이 전부 상태일 때는 `dot`을 써요. 바탕은 회색이고 색은 점에만 있어서 여러 개가 모여도 조용해요.',
+        story: '표의 한 열이 전부 상태일 때는 `dot`을 써요. 색 점과 단어만 나와서 행이 많아도 어지럽지 않아요.',
       },
     },
   },

@@ -1,7 +1,7 @@
 import { Button, Card, Checkbox, Table, Tabs, Text, TextInput, useToast } from '@jspiner/self-hosted-ui';
 import { useState } from 'react';
 import { describeItems, isLate, type Order, totalsOf, waitingLabel, won } from '../data';
-import { Empty, Lines, PageHead, SearchIcon, StatusBadge } from '../parts';
+import { Empty, PageHead, SearchIcon, StatusBadge } from '../parts';
 import { go } from '../route';
 import { useStore } from '../store';
 
@@ -101,7 +101,6 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
           </Tabs.List>
           <TextInput
             className="admin-search"
-            variant="pill"
             aria-label="주문 찾기"
             type="search"
             leading={<SearchIcon />}
@@ -141,6 +140,7 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
                         />
                       </th>
                     )}
+                    <th>주문</th>
                     <th>받는 분</th>
                     <th>상품</th>
                     <th className="admin-wide">결제 시각</th>
@@ -166,15 +166,12 @@ export function Orders({ tab: tabFromUrl }: { tab?: string }) {
                           />
                         </td>
                       )}
+                      <td className="admin-id">{order.id}</td>
                       <th scope="row">
-                        <Lines
-                          title={
-                            <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
-                              {order.name}
-                            </a>
-                          }
-                          sub={`주문 ${order.id}${order.subscription ? ' · 정기배송' : ''}`}
-                        />
+                        <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
+                          {order.name}
+                        </a>
+                        {order.subscription && <span className="admin-tag">정기배송</span>}
                       </th>
                       <td>{describeItems(order, beans)}</td>
                       <td className="admin-wide">

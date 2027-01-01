@@ -3,8 +3,8 @@
 .root {
   display: inline-flex;
   box-sizing: border-box;
-  padding: 0.1875rem;
-  border-radius: var(--shu-radius-full);
+  padding: 0.125rem;
+  border-radius: var(--shu-radius-md);
   background: var(--shu-color-fill-normal);
   font-family: var(--shu-font-family);
 }
@@ -21,7 +21,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  border-radius: var(--shu-radius-full);
+  border-radius: var(--shu-radius-sm);
   color: var(--shu-color-label-alternative);
   font-weight: var(--shu-font-weight-medium);
   white-space: nowrap;
@@ -34,7 +34,7 @@
 
   &:has(.input:checked) {
     background: var(--shu-color-background-floating);
-    box-shadow: var(--shu-shadow-sm);
+    box-shadow: var(--shu-shadow-xs);
     color: var(--shu-color-label-strong);
   }
 
@@ -53,15 +53,15 @@
 }
 
 .sm .segment {
-  min-height: 1.625rem;
-  padding: 0 var(--shu-space-12);
+  min-height: 1.5rem;
+  padding: 0 var(--shu-space-10);
 
   @include typo(st10);
 }
 
 .md .segment {
-  min-height: 2.125rem;
-  padding: 0 var(--shu-space-16);
+  min-height: 1.75rem;
+  padding: 0 var(--shu-space-12);
 
-  @include typo(t6);
+  @include typo(st10);
 }

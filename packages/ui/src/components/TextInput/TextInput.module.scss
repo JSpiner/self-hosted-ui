@@ -18,25 +18,28 @@
 }
 
 .md {
-  height: 2.5rem;
-  padding: 0 var(--shu-space-12);
+  height: 2rem;
+  padding: 0 var(--shu-space-10);
 
   @include typo(t6);
 }
 
 .lg {
-  height: 3rem;
-  padding: 0 var(--shu-space-16);
+  height: 2.75rem;
+  padding: 0 var(--shu-space-12);
+  border-radius: var(--shu-radius-lg);
 
   @include typo(st9);
 }
 
 .pill.md {
-  padding: 0 var(--shu-space-16);
+  padding: 0 var(--shu-space-12);
+  border-radius: var(--shu-radius-full);
 }
 
 .pill.lg {
-  padding: 0 var(--shu-space-20);
+  padding: 0 var(--shu-space-16);
+  border-radius: var(--shu-radius-full);
 }
 
 .line.md,

@@ -217,7 +217,7 @@ export function OrderDetail({ id }: { id: string }) {
             </dl>
           </Panel>
 
-          <Card className="admin-memo">
+          <Card padding="md" className="admin-memo">
             <Field label="메모" description="직원만 볼 수 있어요">
               <TextArea autoGrow rows={2} value={memo} onChange={(event) => setMemoDraft(event.target.value)} />
             </Field>

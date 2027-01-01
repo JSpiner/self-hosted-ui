@@ -21,7 +21,7 @@ const meta = {
 <IconButton aria-label="닫기"><CloseIcon /></IconButton>
 \`\`\`
 
-- 손가락으로 주로 쓰는 화면에서는 \`lg\`(48px)를 써서 터치 영역을 확보해요.
+- 손가락으로 주로 쓰는 화면에서는 \`lg\`(44px)를 써서 터치 영역을 확보해요.
 - 뜻이 분명하지 않은 아이콘에는 \`Tooltip\`을 함께 써요.`,
   },
 } satisfies Meta<typeof IconButton>;

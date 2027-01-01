@@ -13,7 +13,7 @@ function Figure({ label, value, note, href }: { label: string; value: ReactNode;
         {label}
       </Text>
       <span className="admin-figure-value">{value}</span>
-      <Text level="st10" color="alternative">
+      <Text level="t7" color="assistive">
         {note}
       </Text>
     </>
@@ -58,7 +58,7 @@ export function Today() {
     <div className="admin-page">
       <PageHead
         title={`오늘 보낼 주문 ${open.length}건`}
-        description={`${date} · 택배 기사님이 ${settings.pickupTime}에 와요`}
+        description={`${date} · 택배 수거 ${settings.pickupTime}`}
         action={
           fresh.length > 0 && <Button onClick={() => go('#/orders?tab=paid')}>새 주문 {fresh.length}건 확인</Button>
         }
@@ -73,7 +73,7 @@ export function Today() {
               <small>건</small>
             </>
           }
-          note={fresh.length > 0 ? '확인하면 준비 중으로 넘어가요' : '모두 확인했어요'}
+          note={fresh[0] ? `가장 오래된 주문 ${waitingLabel(fresh[0])}` : '모두 확인했어요'}
           href="#/orders?tab=paid"
         />
         <Figure
@@ -84,7 +84,7 @@ export function Today() {
               <small>건</small>
             </>
           }
-          note="볶아서 포장한 뒤 송장을 입력해요"
+          note="송장 입력 전"
           href="#/orders?tab=preparing"
         />
         <Figure
@@ -95,7 +95,7 @@ export function Today() {
               <small>kg</small>
             </>
           }
-          note={`원두 ${plan.length}종 · 볶으면 15%쯤 가벼워져요`}
+          note={`원두 ${plan.length}종`}
         />
         <Figure
           label="모자란 생두"
@@ -111,16 +111,17 @@ export function Today() {
               </>
             )
           }
-          note={short.length > 0 ? short.map((line) => line.bean.name).join(', ') : '오늘 볶을 만큼 있어요'}
+          note={short.length > 0 ? short.map((line) => line.bean.name).join(', ') : '부족한 원두 없음'}
           href="#/beans"
         />
       </div>
 
       <div className="admin-split">
-        <Panel title="보낼 주문" description="오래 기다린 주문부터예요." flush>
+        <Panel title="보낼 주문" description="오래 기다린 순" flush>
           <Table interactive>
             <thead>
               <tr>
+                <th>주문</th>
                 <th>받는 분</th>
                 <th className="admin-wide">상품</th>
                 <th>결제한 날</th>
@@ -130,15 +131,11 @@ export function Today() {
             <tbody>
               {open.map((order) => (
                 <tr key={order.id} onClick={() => go(`#/orders/${order.id}`)}>
+                  <td className="admin-id">{order.id}</td>
                   <th scope="row">
-                    <Lines
-                      title={
-                        <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
-                          {order.name}
-                        </a>
-                      }
-                      sub={`주문 ${order.id}`}
-                    />
+                    <a href={`#/orders/${order.id}`} onClick={(event) => event.stopPropagation()}>
+                      {order.name}
+                    </a>
                   </th>
                   <td className="admin-wide">{describeItems(order, beans)}</td>
                   <td>
@@ -204,20 +201,23 @@ export function Today() {
             </Panel>
           )}
 
-          <Panel
-            title="볶을 원두"
-            description="보낼 주문을 모두 더한 양이에요. 막대는 남은 생두에서 쓰는 만큼이에요."
-            flush
-          >
+          <Panel title="볶을 원두" description="막대는 남은 생두에서 쓰는 양" flush>
             <ul className="admin-roast">
               {plan.map((line) => (
                 <li key={line.bean.id}>
-                  <BeanChip bean={line.bean} />
                   <div className="admin-roast-body">
                     <div className="admin-roast-row">
-                      <Lines title={line.bean.name} sub={`${line.bean.note} · 주문 ${line.orders}건`} />
+                      <Lines
+                        title={
+                          <span className="admin-bean-cell">
+                            <BeanChip bean={line.bean} />
+                            {line.bean.name}
+                          </span>
+                        }
+                        sub={`${line.bean.note} · 주문 ${line.orders}건`}
+                      />
                       <span className="admin-roast-amount">
-                        <Text level="t5" weight="semibold" color="strong">
+                        <Text level="t6" weight="medium" color="strong">
                           {kg(line.green)}
                         </Text>
                         <Text level="st10" color={line.short > 0 ? 'negative' : 'alternative'}>

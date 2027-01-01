@@ -11,11 +11,11 @@
   min-width: 0;
   margin: 0;
   border: var(--shu-border-width) solid var(--_border, transparent);
-  border-radius: var(--shu-radius-full);
+  border-radius: var(--shu-radius-md);
   background: var(--_bg);
   color: var(--_fg);
   font-family: var(--shu-font-family);
-  font-weight: var(--shu-font-weight-semibold);
+  font-weight: var(--shu-font-weight-medium);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -53,12 +53,12 @@
   &:not(:disabled, [aria-disabled="true"]) {
     @media (hover: hover) {
       &:hover::after {
-        opacity: 0.08;
+        opacity: 0.1;
       }
     }
 
     &:active {
-      transform: scale(0.98);
+      transform: scale(0.985);
 
       &::after {
         opacity: 0.16;
@@ -81,32 +81,34 @@
 }
 
 // Sizes
-// Every size is a pill. sm sits inside rows, md is the default, lg is for touch screens, xl for the mobile bottom action.
+// sm sits inside rows, md is the desktop default, lg is for touch screens, xl for the mobile bottom action.
 .sm {
-  height: 2rem;
-  padding: 0 var(--shu-space-12);
-  font-weight: var(--shu-font-weight-medium);
+  height: 1.75rem;
+  padding: 0 var(--shu-space-10);
+  border-radius: var(--shu-radius-sm);
   font-size: var(--shu-typo-st10-size);
   line-height: var(--shu-typo-st10-line-height);
 }
 
 .md {
-  height: 2.5rem;
+  height: 2rem;
+  padding: 0 var(--shu-space-12);
+  font-size: var(--shu-typo-st10-size);
+  line-height: var(--shu-typo-st10-line-height);
+}
+
+.lg {
+  height: 2.75rem;
   padding: 0 var(--shu-space-16);
+  border-radius: var(--shu-radius-lg);
   font-size: var(--shu-typo-t6-size);
   line-height: var(--shu-typo-t6-line-height);
 }
 
-.lg {
-  height: 3rem;
-  padding: 0 var(--shu-space-20);
-  font-size: var(--shu-typo-st9-size);
-  line-height: var(--shu-typo-st9-line-height);
-}
-
 .xl {
-  height: 3.5rem;
-  padding: 0 var(--shu-space-24);
+  height: 3.25rem;
+  padding: 0 var(--shu-space-20);
+  border-radius: var(--shu-radius-xl);
   font-size: var(--shu-typo-t5-size);
   line-height: var(--shu-typo-t5-line-height);
   font-weight: var(--shu-font-weight-semibold);
@@ -138,7 +140,7 @@
   --_fg: var(--shu-color-label-normal);
 }
 
-// Paper with a hairline: the usual secondary action next to a filled one.
+// The page colour with a hairline: the usual secondary action next to a filled one.
 .outline {
   --_bg: var(--shu-color-background-normal);
   --_border: var(--shu-color-line-normal);

@@ -8,7 +8,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '그림자 토큰은 `--shu-shadow-{sm,md,lg,xl}`이에요. 면이 높이 떠 있을수록 큰 그림자를 써요. 다크모드에서는 그림자가 잘 보이지 않아서, 뜬 면에는 `background-elevated`나 `background-floating`을 함께 써요.',
+          '그림자 토큰은 `--shu-shadow-{xs,sm,md,lg,xl}`이에요. 카드처럼 화면에 놓인 면에는 그림자를 쓰지 않고, 메뉴, 모달, 토스트처럼 뜬 면에만 써요. 높이 떠 있을수록 큰 그림자를 써요. 다크모드에서는 그림자가 잘 보이지 않아서, 뜬 면에는 `background-elevated`나 `background-floating`을 함께 써요.',
       },
     },
   },

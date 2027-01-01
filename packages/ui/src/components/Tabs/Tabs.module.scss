@@ -8,31 +8,41 @@
 }
 
 .line {
-  gap: var(--shu-space-24);
+  gap: var(--shu-space-20);
   border-bottom: var(--shu-border-width) solid var(--shu-color-line-normal);
 }
 
+// Quiet chips for filtering a list: only the current one has a fill.
 .pill {
-  gap: var(--shu-space-6);
+  gap: var(--shu-space-2);
 
   .tab {
-    height: 2.25rem;
-    padding: 0 var(--shu-space-16);
-    border-radius: var(--shu-radius-full);
-    background: var(--shu-color-fill-normal);
-    color: var(--shu-color-label-neutral);
+    height: 1.75rem;
+    padding: 0 var(--shu-space-10);
+    border-radius: var(--shu-radius-sm);
+    color: var(--shu-color-label-alternative);
+    font-weight: var(--shu-font-weight-regular);
     transition:
       background-color var(--shu-duration-feedback) var(--shu-easing-standard),
       color var(--shu-duration-feedback) var(--shu-easing-standard);
 
+    @include typo(st10);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-active]) {
+        background: var(--shu-color-fill-alternative);
+      }
+    }
+
     &[data-active] {
-      background: var(--shu-color-primary-normal);
-      color: var(--shu-color-primary-label);
+      background: var(--shu-color-fill-normal);
+      color: var(--shu-color-label-strong);
+      font-weight: var(--shu-font-weight-medium);
     }
 
     &:focus-visible {
-      outline-offset: 2px;
-      border-radius: var(--shu-radius-full);
+      outline-offset: 1px;
+      border-radius: var(--shu-radius-sm);
     }
   }
 }
@@ -44,7 +54,7 @@
 .tab {
   flex: none;
   margin: 0;
-  padding: var(--shu-space-12) 0;
+  padding: var(--shu-space-8) 0;
   border: 0;
   background: transparent;
   color: var(--shu-color-label-alternative);
@@ -85,7 +95,7 @@
   bottom: 0;
   left: 0;
   width: var(--active-tab-width);
-  height: 2px;
+  height: 1.5px;
   background: var(--shu-color-label-strong);
   transform: translateX(var(--active-tab-left));
   transition:

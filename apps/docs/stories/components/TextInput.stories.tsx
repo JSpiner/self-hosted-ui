@@ -30,7 +30,8 @@ export const Variant: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`box`가 기본이에요. `pill`은 검색창에, `line`은 한 화면에서 질문 하나만 크게 받을 때 써요.',
+        story:
+          '`box`가 기본이에요. `pill`은 양 끝이 둥근 검색창이 필요할 때, `line`은 한 화면에서 질문 하나만 크게 받을 때 써요.',
       },
     },
   },

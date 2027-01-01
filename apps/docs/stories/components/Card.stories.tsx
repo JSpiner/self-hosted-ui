@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '캔버스(`background-alternative`) 위에 놓는 종이 한 장이에요. 목록 하나, 폼 하나, 대상 하나처럼 일의 한 덩어리를 담아요.',
+          '선으로 된 상자예요. 목록 하나, 폼 하나, 대상 하나를 담아요. 그림자는 없고, 묶음의 이름은 상자 위에 적어요.',
       },
     },
     accessibility:
@@ -26,9 +26,6 @@ const Canvas = ({ children }: { children: ReactNode }) => (
       display: 'grid',
       gap: 16,
       maxWidth: 520,
-      padding: 24,
-      borderRadius: 12,
-      background: 'var(--shu-color-background-alternative)',
     }}
   >
     {children}
@@ -41,7 +38,7 @@ export const Basic: Story = {
     <Canvas>
       <Card as="section">
         <div style={{ display: 'grid', gap: 20 }}>
-          <Text as="h3" level="t5" weight="semibold" color="strong">
+          <Text as="h3" level="t6" weight="semibold" color="strong">
             배송
           </Text>
           <Field label="배송비">
@@ -89,7 +86,7 @@ export const Flat: Story = {
     <Canvas>
       <Card>
         <div style={{ display: 'grid', gap: 16 }}>
-          <Text as="h3" level="t5" weight="semibold" color="strong">
+          <Text as="h3" level="t6" weight="semibold" color="strong">
             주문 20430
           </Text>
           <Card variant="flat" padding="md">
