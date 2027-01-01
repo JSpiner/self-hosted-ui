@@ -1,5 +1,12 @@
 # @jspiner/self-hosted-ui
 
+## 1.1.0
+
+### Minor Changes
+
+- 684c3a9: - Toasts can be lifted above a fixed tab bar or bottom action: set `--shu-toast-offset` on `:root`.
+  - `TextArea autoGrow` keeps `rows` as its minimum height. An empty field used to shrink to one line.
+
 ## 1.0.0
 
 ### Major Changes
